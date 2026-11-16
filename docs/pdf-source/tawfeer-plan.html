@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tawfeer — Project Plan</title>
+<style>
+  @font-face { font-family: "TawArabic"; src: url("file:///System/Library/Fonts/SFArabic.ttf"); font-weight: 100 900; }
+  :root {
+    --teal: #0E5A52;
+    --teal-dark: #0A423C;
+    --teal-tint: #EAF3F1;
+    --amber: #F2A516;
+    --amber-dark: #C98306;
+    --amber-tint: #FDF1D8;
+    --sand: #FBF6EC;
+    --ink: #1C2B2A;
+    --muted: #5E6E6C;
+    --line: #D8E3E0;
+  }
+  @page {
+    size: A4;
+    margin: 20mm 18mm 18mm 18mm;
+    @top-left { content: "Tawfeer  ·  Project Plan"; font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; letter-spacing: 0.04em; }
+    @top-right { content: "Version 1 · 16 Nov 2026"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
+    @bottom-right { content: counter(page); font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; }
+    @bottom-left { content: "Tawfeer  —  Smarter energy, smaller bills"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; } @top-right { content: none; }
+    @bottom-left { content: none; } @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #fff;
+  }
+  [lang="ar"] { font-family: "TawArabic", "Geeza Pro", "Arial", sans-serif; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    position: relative;
+    width: 210mm; height: 297mm;
+    background: var(--teal);
+    color: #fff;
+    padding: 26mm 22mm 22mm;
+    overflow: hidden;
+    break-after: page;
+  }
+  .cover .glow {
+    position: absolute; right: -60mm; top: -50mm;
+    width: 170mm; height: 170mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,165,22,0.38) 0%, rgba(242,165,22,0.10) 45%, rgba(242,165,22,0) 70%);
+  }
+  .cover .rings {
+    position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm;
+  }
+  .brand-row { display: flex; align-items: center; gap: 6mm; position: relative; }
+  .brand-row .sym { width: 32mm; height: 32mm; }
+  .brand-row .divider { width: 0.6mm; height: 27mm; background: rgba(251,246,236,0.55); border-radius: 1mm; }
+  .wordmark { font-size: 36pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1; color: #FBF6EC; margin-top: 1mm; }
+  .wordmark-ar { font-family: "TawArabic", "Geeza Pro", sans-serif; font-size: 40pt; font-weight: 800; color: #FBF6EC; line-height: 1.15; text-align: left; }
+  .tagline { margin-top: 12mm; font-size: 14pt; color: rgba(255,255,255,0.86); position: relative; }
+  .tagline .ar { display: block; text-align: left; margin-top: 1mm; font-size: 13pt; color: rgba(255,255,255,0.7); }
+  .cover .rule { width: 18mm; height: 1.4mm; background: var(--amber); border-radius: 1mm; margin: 30mm 0 8mm; position: relative; }
+  .cover h1 { font-size: 34pt; line-height: 1.08; margin: 0; font-weight: 700; position: relative; }
+  .cover .sub { font-size: 13pt; line-height: 1.45; margin-top: 6mm; max-width: 140mm; color: rgba(255,255,255,0.88); position: relative; }
+  .cover .foot {
+    position: absolute; left: 22mm; right: 22mm; bottom: 22mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 9.5pt; color: rgba(255,255,255,0.78);
+    border-top: 0.3mm solid rgba(255,255,255,0.25); padding-top: 5mm;
+  }
+  .cover .foot strong { color: #fff; display: block; font-size: 10.5pt; }
+
+  /* ---------- Body ---------- */
+  .page-break { break-before: page; }
+  h2 {
+    display: flex; align-items: center; gap: 3mm;
+    font-size: 16pt; color: var(--teal-dark);
+    margin: 9mm 0 3mm; break-after: avoid;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 8.5mm; height: 8.5mm; border-radius: 2.2mm;
+    background: var(--amber); color: var(--teal-dark);
+    font-size: 11pt; font-weight: 700; flex: none;
+  }
+  h3 { font-size: 11pt; color: var(--teal); margin: 5mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  .lead { font-size: 10.6pt; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin: 0 0 1.2mm; }
+  strong { color: var(--teal-dark); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 8.8pt; line-height: 1.4; }
+  thead { display: table-header-group; }
+  th { text-align: left; background: var(--teal); color: #fff; font-weight: 600; padding: 2mm 2.4mm; }
+  th:first-child { border-top-left-radius: 1.6mm; }
+  th:last-child { border-top-right-radius: 1.6mm; }
+  td { padding: 1.8mm 2.4mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #F6FAF9; }
+  tr { break-inside: avoid; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.hl td { background: var(--amber-tint) !important; font-weight: 600; }
+  table.small { font-size: 7.9pt; }
+  table.small td, table.small th { padding: 1.5mm 1.8mm; }
+
+  .callout {
+    border-left: 1.2mm solid var(--amber);
+    background: var(--sand);
+    padding: 3mm 4mm; border-radius: 0 2mm 2mm 0;
+    margin: 2mm 0 4mm; break-inside: avoid;
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-tint); }
+  .figure { margin: 2mm 0 3mm; break-inside: avoid; }
+  .figure .cap { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+  .figure svg { width: 100%; height: auto; display: block; }
+  pre {
+    background: var(--teal-tint); border-radius: 2mm; padding: 3mm 4mm;
+    font: 8.4pt/1.5 "SF Mono", Menlo, monospace; color: var(--teal-dark);
+    break-inside: avoid; margin: 1mm 0 4mm;
+  }
+  .formula {
+    text-align: center; font: italic 11.5pt "Times New Roman", Times, serif;
+    background: var(--sand); border-radius: 2mm; padding: 3.5mm; margin: 1mm 0 3mm;
+  }
+  .formula sub { font-size: 7.5pt; font-style: normal; }
+  .checks { list-style: none; padding-left: 0; }
+  .checks li { position: relative; padding-left: 6mm; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 0.8mm;
+    width: 3.2mm; height: 3.2mm; border: 0.35mm solid var(--teal); border-radius: 0.8mm;
+  }
+
+  /* At a glance */
+  .glance-head { display: flex; align-items: center; gap: 4mm; margin-bottom: 6mm; }
+  .glance-head img { width: 14mm; height: 14mm; }
+  .glance-head .t { font-size: 20pt; font-weight: 700; color: var(--teal-dark); line-height: 1.1; }
+  .glance-head .s { color: var(--muted); font-size: 9.5pt; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 7mm; }
+  .tile { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 3.5mm; background: #fff; }
+  .tile .big { font-size: 17pt; font-weight: 700; color: var(--teal); line-height: 1.1; }
+  .tile .big.amber { color: var(--amber-dark); }
+  .tile .lbl { font-size: 8.4pt; color: var(--muted); margin-top: 1mm; line-height: 1.35; }
+  .toc { columns: 2; column-gap: 8mm; padding: 0; list-style: none; margin: 0; }
+  .toc li { display: flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.25mm solid var(--line); break-inside: avoid; }
+  .toc .k { color: var(--amber-dark); font-weight: 700; width: 6mm; }
+  .brandbox { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; break-inside: avoid; }
+  .swatches { display: flex; gap: 2mm; margin-top: 2mm; }
+  .sw { flex: 1; border-radius: 1.6mm; height: 11mm; padding: 1.4mm 2mm; font-size: 7pt; display: flex; align-items: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="glow"></div>
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+  </svg>
+
+  <div class="brand-row">
+    <img class="sym" src="../brand/tawfeer-symbol-reversed.svg" alt="Tawfeer logo">
+    <div class="divider"></div>
+    <div>
+      <div class="wordmark-ar" lang="ar" dir="rtl">توفير</div>
+      <div class="wordmark">Tawfeer</div>
+    </div>
+  </div>
+
+  <div class="tagline">
+    Smarter energy, smaller bills
+    <span class="ar" lang="ar" dir="rtl">طاقة أذكى، فاتورة أقل</span>
+  </div>
+
+  <div class="rule"></div>
+  <h1>Project Plan</h1>
+  <div class="sub">An AI system that lowers the electricity bill of Syrian homes that use both solar power and government electricity.</div>
+
+  <div class="foot">
+    <div><strong>University graduation project</strong>Team of 4 · 6 months · November 2026 – May 2027</div>
+    <div style="text-align:right"><strong>Version 1</strong>16 November 2026</div>
+  </div>
+</section>
+
+<!-- ============ AT A GLANCE ============ -->
+<section>
+  <div class="glance-head">
+    <img src="../brand/tawfeer-app-icon.svg" alt="">
+    <div><div class="t">At a glance</div><div class="s">What we are building, in one page</div></div>
+  </div>
+
+  <p class="lead">We will build a smart system that lowers the electricity bill of Syrian homes that have both government electricity and solar panels. It decides when to use the sun, the battery and the government electricity. We build a safe 12V model, prove the savings with a fair experiment, and present it as a business: a device payment plus 30% of the money saved.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">12V</div><div class="lbl">Safe working model of a Syrian home. No 220V anywhere.</div></div>
+    <div class="tile"><div class="big">5</div><div class="lbl">AI models plus a planner that builds the cheapest 24-hour plan</div></div>
+    <div class="tile"><div class="big amber">~20%</div><div class="lbl">Target bill saving. The real number comes from our experiment.</div></div>
+    <div class="tile"><div class="big">30%</div><div class="lbl">Our share of the money saved, after a one-time device payment</div></div>
+  </div>
+
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li><span class="k">1</span>How we save money</li>
+    <li><span class="k">2</span>The system at a glance</li>
+    <li><span class="k">3</span>The prototype</li>
+    <li><span class="k">4</span>The software</li>
+    <li><span class="k">5</span>The AI</li>
+    <li><span class="k">6</span>The experiment</li>
+    <li><span class="k">7</span>Business model</li>
+    <li><span class="k">8</span>Team</li>
+    <li><span class="k">9</span>Timeline</li>
+    <li><span class="k">10</span>Must-have vs later</li>
+    <li><span class="k">11</span>Risks</li>
+    <li><span class="k">12</span>Still needed</li>
+  </ol>
+
+  <div class="brandbox">
+    <div class="callout teal" style="margin:0">
+      <strong>Why “Tawfeer”</strong><br>
+      <span lang="ar" dir="rtl">توفير</span> means “saving” in Arabic. It is the one promise every customer understands: a smaller bill. The logo is the letter <span lang="ar">ت</span>, the first letter of <span lang="ar">توفير</span>: its body is a teal bowl and its two dots became a rising sun.
+    </div>
+    <div>
+      <strong style="font-size:9pt">Brand colours</strong>
+      <div class="swatches">
+        <div class="sw" style="background:#0E5A52;color:#fff">Teal #0E5A52</div>
+        <div class="sw" style="background:#F2A516;color:#0A423C">Sun #F2A516</div>
+        <div class="sw" style="background:#FBF6EC;color:#0A423C;border:0.25mm solid #D8E3E0">Sand #FBF6EC</div>
+      </div>
+      <div style="font-size:8.2pt;color:#5E6E6C;margin-top:2mm">Teal stands for trust and savings, sun-yellow for solar energy, sand for the warm background.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="page-break">
+  <h2><span class="num">1</span>How we save money</h2>
+  <p>Most Syrian homes waste money by charging the battery from government electricity when the sun would have charged it for free the next day. Homes have solar panels, a battery, an inverter and government electricity that comes at changing times. Today the inverter usually charges the battery fully from the grid whenever electricity comes, without thinking about tomorrow's sun.</p>
+  <p>The AI saves money in 4 ways:</p>
+  <table>
+    <thead><tr><th style="width:6%">#</th><th style="width:32%">Way to save</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Charge from the grid only what is needed</td><td>Tomorrow is sunny, so charge to 40% tonight, not 100%. The sun does the rest.</td></tr>
+      <tr><td>2</td><td>Move flexible devices to sunny hours</td><td>Run the water heater, washing machine or water pump at noon from free sun, not at night from the grid.</td></tr>
+      <tr><td>3</td><td>Stay in the cheaper price level</td><td>The bill is close to a more expensive level, so use less grid this cycle.</td></tr>
+      <tr><td>4</td><td>Never waste sun</td><td>The battery is not already full at noon, so the sun's energy is stored, not lost.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Rule that never changes:</strong> important devices (lights, fridge, router, medical devices) always stay on. We save money only from flexible devices and smart charging.</div>
+
+  <!-- ============ 2 ============ -->
+  <h2><span class="num">2</span>The system at a glance</h2>
+  <div class="figure">
+    <svg viewBox="0 0 760 256" role="img" aria-label="System overview" font-size="13" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA5A1"/></marker>
+      </defs>
+      <g fill="none" stroke="#8FA5A1" stroke-width="1.4">
+        <path d="M172 60H212" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <path d="M360 60H400" marker-end="url(#arw)"/>
+        <path d="M548 60H588" marker-end="url(#arw)"/>
+        <path d="M474 96V168" marker-end="url(#arw)"/>
+        <path d="M286 168V96" marker-end="url(#arw)"/>
+        <path d="M400 204H360" marker-end="url(#arw)"/>
+        <path d="M212 204H172" marker-end="url(#arw)"/>
+        <path d="M588 204H548" marker-end="url(#arw)"/>
+      </g>
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1.3">
+        <rect x="24" y="24" width="148" height="72" rx="8"/>
+        <rect x="212" y="24" width="148" height="72" rx="8"/>
+        <rect x="400" y="24" width="148" height="72" rx="8"/>
+        <rect x="588" y="24" width="148" height="72" rx="8"/>
+        <rect x="24" y="168" width="148" height="72" rx="8"/>
+        <rect x="400" y="168" width="148" height="72" rx="8"/>
+        <rect x="588" y="168" width="148" height="72" rx="8"/>
+      </g>
+      <rect x="212" y="168" width="148" height="72" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="2"/>
+      <g fill="#1C2B2A" font-weight="600">
+        <text x="36" y="48">12V home model</text>
+        <text x="224" y="48">ESP32</text>
+        <text x="412" y="48">Backend</text>
+        <text x="600" y="48">Dashboard</text>
+        <text x="36" y="192">Model 4</text>
+        <text x="224" y="192">Planner (PuLP)</text>
+        <text x="412" y="192">Models 1–3 and 5</text>
+        <text x="600" y="192">Weekly learning</text>
+      </g>
+      <g fill="#5E6E6C" font-size="11.5">
+        <text x="36" y="64">sun, grid, battery,</text><text x="36" y="80">LED and fan</text>
+        <text x="224" y="64">reads 5 sensors,</text><text x="224" y="80">switches devices</text>
+        <text x="412" y="64">FastAPI server +</text><text x="412" y="80">PostgreSQL</text>
+        <text x="600" y="64">money saved, AI</text><text x="600" y="80">decisions, reasons</text>
+        <text x="36" y="208">fast XGBoost copy</text><text x="36" y="224">of the planner</text>
+        <text x="412" y="208">predict sun, use,</text><text x="412" y="224">battery, grid</text>
+        <text x="600" y="208">retrains on this</text><text x="600" y="224">home’s own data</text>
+        <text x="482" y="136">data</text>
+        <text x="294" y="136">decision + reason</text>
+      </g>
+      <g fill="#1C2B2A" font-size="11.5">
+        <text x="224" y="208">cheapest 24-hour</text><text x="224" y="224">plan, every 15 min</text>
+      </g>
+    </svg>
+    <div class="cap">System overview: 8 parts, one loop every 15 minutes.</div>
+  </div>
+  <p>The 12V model and the ESP32 send readings to the backend. Every 15 minutes the planner turns the models' predictions into a decision and sends it back to the ESP32, which switches the devices.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="page-break">
+  <h2><span class="num">3</span>The prototype</h2>
+  <p>We build a small, safe 12V model of a Syrian home. No 220V anywhere. Each small part plays the role of a real part:</p>
+  <table>
+    <thead><tr><th style="width:42%">In a real home</th><th>In our 12V model</th></tr></thead>
+    <tbody>
+      <tr><td>Solar panels on the roof</td><td>One 20W, 12V solar panel</td></tr>
+      <tr><td>Battery bank</td><td>One 12V, 4.5Ah sealed lead-acid battery</td></tr>
+      <tr><td>Government electricity</td><td>A 19V laptop power adapter</td></tr>
+      <tr><td>Power cuts</td><td>A relay that the ESP32 turns on and off</td></tr>
+      <tr><td>Inverter charging the battery from the grid</td><td>XL4015 module that charges the battery safely, turned on and off by the ESP32</td></tr>
+      <tr><td>Important devices (lights, fridge)</td><td>12V LED lamp, 2–3W</td></tr>
+      <tr><td>Flexible devices (water heater, pump)</td><td>Small 12V fan</td></tr>
+      <tr><td>Electricity meter (the bill)</td><td>INA219 sensor on the “grid” wire</td></tr>
+      <tr><td>Smart controller</td><td>ESP32 board + a laptop running the AI</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Simplification:</strong> in our model, all devices run from the battery, and the “grid” only charges the battery. The energy taken from the “grid” is our bill.</p>
+
+  <h3>Shopping list</h3>
+  <table class="small">
+    <thead><tr><th style="width:44%">Part</th><th class="n" style="width:10%">How many</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td>Solar panel 20W, 12V</td><td class="n">1</td><td>The sun source</td></tr>
+      <tr><td>Battery 12V, 4.5Ah (SLA / AGM)</td><td class="n">1</td><td>Stores energy</td></tr>
+      <tr><td>Solar charge controller 10A, 12V, PWM</td><td class="n">1</td><td>Charges the battery from the panel safely. Take a photo of its label before wiring.</td></tr>
+      <tr><td>ESP32 DevKit V1</td><td class="n">2</td><td>The controller (one spare)</td></tr>
+      <tr><td>INA219 sensor</td><td class="n">5</td><td>Measures solar, battery, devices, grid (one spare)</td></tr>
+      <tr><td>BH1750 light sensor</td><td class="n">1</td><td>Measures how much sun is really available</td></tr>
+      <tr><td>BME280 sensor (temperature, humidity)</td><td class="n">1</td><td>Inputs for the solar and consumption models</td></tr>
+      <tr><td>DS18B20 waterproof temperature probe + 4.7kΩ resistor</td><td class="n">1</td><td>Battery temperature for the battery safety model</td></tr>
+      <tr><td>DS3231 clock module (optional)</td><td class="n">1</td><td>Keeps the correct time when there is no internet</td></tr>
+      <tr><td>LM2596 converter (12V to 5V)</td><td class="n">1</td><td>Powers the ESP32</td></tr>
+      <tr><td>Laptop power adapter, about 19V</td><td class="n">1</td><td>Plays the government electricity</td></tr>
+      <tr><td>XL4015 module (voltage and current limit)</td><td class="n">1</td><td>Charges the battery from the “grid”</td></tr>
+      <tr><td>Relay module, 1 channel</td><td class="n">1</td><td>Simulates power cuts</td></tr>
+      <tr><td>MOSFET module (AOD4184 or similar)</td><td class="n">3</td><td>Turns devices on and off</td></tr>
+      <tr><td>Schottky diode, 3A</td><td class="n">2</td><td>Stops current flowing back the wrong way</td></tr>
+      <tr><td>12V LED lamp, 2–3W</td><td class="n">1</td><td>Important device</td></tr>
+      <tr><td>Small 12V fan</td><td class="n">1</td><td>Flexible device</td></tr>
+      <tr><td>Fuse holders + 2–3A fuses</td><td class="n">3</td><td>Safety</td></tr>
+      <tr><td>Wires, terminal blocks, breadboard, jumper wires</td><td class="n">—</td><td>Connections</td></tr>
+      <tr><td>Digital multimeter</td><td class="n">1</td><td>Checking everything</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Safety rules</h3>
+  <ul>
+    <li>Fuses on the battery, the panel and the “grid” wire.</li>
+    <li>Battery current never goes through the breadboard. The breadboard is only for small signals.</li>
+    <li>Check every voltage with the multimeter before connecting the ESP32.</li>
+    <li>The ESP32 has its own simple safety rules, so it stays safe even if the laptop or Wi-Fi stops.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span class="num">4</span>The software</h2>
+  <p>The software has 6 parts, and the same decision-making code runs in the simulator and in the real system. This is the most important design rule: what we test on the computer is exactly what controls the real devices.</p>
+  <table>
+    <thead><tr><th style="width:17%">Part</th><th>What it does</th><th style="width:30%">Technology</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ESP32 firmware</strong></td><td>Reads sensors every second, sends data every 5 seconds, switches devices, keeps local safety rules</td><td>C++ (Arduino with PlatformIO)</td></tr>
+      <tr><td><strong>Backend</strong></td><td>Receives data, saves it, runs the AI and the decision maker every few minutes, sends commands back</td><td>Python + FastAPI</td></tr>
+      <tr><td><strong>Database</strong></td><td>Stores all measurements, predictions, decisions and their reasons</td><td>PostgreSQL</td></tr>
+      <tr><td><strong>AI</strong></td><td>5 models: sun, consumption, battery safety, decision engine, grid times; retrains every week</td><td>Python: Moirai, MOMENT, TimesFM (foundation models), XGBoost, SHAP, pandas</td></tr>
+      <tr><td><strong>Decision maker</strong></td><td>Plans the next 24 hours: when to charge from the grid, when to run flexible devices</td><td>Python + PuLP</td></tr>
+      <tr><td><strong>Dashboard website</strong></td><td>Shows live energy, money saved, AI decisions and their reasons</td><td>React + TypeScript</td></tr>
+    </tbody>
+  </table>
+  <p>The simulator has two jobs:</p>
+  <ul>
+    <li><strong>Fake ESP32.</strong> It sends data to the backend exactly like the real board, so the website and AI can be built before the hardware is ready.</li>
+    <li><strong>Full-size home.</strong> It also simulates a real home (real panel sizes, real battery, real prices in SYP). Our money numbers come from this, not from the small 12V model.</li>
+  </ul>
+  <h3>Code folders</h3>
+<pre>tawfeer/
+  firmware/      ESP32 code
+  backend/       FastAPI server and database
+  core/          shared code: energy model, decision maker, rules
+  ai/            prediction models, training, weekly retraining
+  simulator/     fake ESP32 and full-size home
+  frontend/      React dashboard
+  experiments/   comparison runs and thesis charts
+  docs/          this plan and technical notes</pre>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span class="num">5</span>The AI</h2>
+  <p>The AI is the 5 models from the team's AI study (energy_models_spec_v1_5models.pdf), plus a planner (PuLP) that turns their predictions into a 24-hour plan. Models 1, 2, 3 and 5 predict; the planner and Model 4 decide.</p>
+  <h3>The 5 models</h3>
+  <table class="small">
+    <thead><tr><th style="width:3%">#</th><th style="width:17%">Model</th><th style="width:17%">Job</th><th style="width:24%">Main inputs</th><th style="width:18%">Output</th><th>Training data</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Solar forecast</strong><br>Moirai-1.1-R-Large (Salesforce foundation model)</td><td>Predict solar power for the next 24 hours</td><td>Last 72h solar (INA219), light (BH1750), temperature and humidity (BME280), cloud cover (Open-Meteo), sunrise and sunset</td><td>24 hourly values in W, with a low–high range</td><td>Kaggle solar plants (India), NASA POWER and Open-Meteo for our city</td></tr>
+      <tr><td>2</td><td><strong>Consumption forecast</strong><br>MOMENT (CMU foundation model)</td><td>Predict the home's consumption for the next 24 hours; flag strange consumption</td><td>Last 7 days consumption (INA219), hour, weekend (Fri/Sat), holidays, temperature, grid available now</td><td>24 hourly values in W</td><td>UCI household (France), London smart meters</td></tr>
+      <tr><td>3</td><td><strong>Battery safety</strong><br>TimesFM + XGBoost</td><td>Predict battery voltage, current and temperature 30 minutes ahead, then classify the battery state</td><td>Voltage, current, battery temperature (DS18B20), SoC by current counting, change per minute</td><td>SAFE / WARNING / CRITICAL, SoC now and in 1 hour, recommended action</td><td>NASA PCoE, CALCE and Sandia battery datasets</td></tr>
+      <tr><td>4</td><td><strong>Decision engine</strong><br>XGBoost multi-output</td><td>A fast learned copy of the planner</td><td>Outputs of models 1, 2, 3, 5 + time features</td><td>Main energy source, devices off, devices on</td><td>Cases solved by the planner (PuLP)</td></tr>
+      <tr><td>5</td><td><strong>Grid times</strong><br>XGBoost classifier</td><td>Predict when government electricity comes and goes</td><td>Hour, weekday, last 7 days of grid history, minutes since the last cut and the last return</td><td>Chance of grid for each hour, minutes until it returns</td><td>Our own grid log + generated data with the known Syrian pattern</td></tr>
+    </tbody>
+  </table>
+  <p>Every model is compared with a simple baseline, for example “tomorrow is like today” or plain XGBoost. This shows in numbers that the foundation models really help.</p>
+
+  <h3>How they work together</h3>
+  <ol>
+    <li>Every 15 minutes, models 1, 2, 3 and 5 make fresh predictions.</li>
+    <li>The planner (PuLP) builds the cheapest plan for the next 24 hours, applies only the first step, and plans again 15 minutes later with fresh data.</li>
+    <li>Model 4 learns from the planner's choices. It runs in milliseconds, so a copy can run on the ESP32 itself when the laptop or Wi-Fi is down: a smart fallback instead of fixed rules.</li>
+    <li>Model 3 can always overrule: if the battery is WARNING or CRITICAL, safety comes before money.</li>
+  </ol>
+  <p>The planner's goal, from the AI study (the grid cost now uses the real price levels):</p>
+  <div class="formula">min &nbsp;Σ<sub>t</sub> [ α · Cost<sub>grid</sub>(t) + β · Wear<sub>battery</sub>(t) + γ · Shed(t) ]</div>
+  <p>Rules it must respect: energy in equals energy out at every step; battery between 20% and 95%; important devices are never turned off; flexible devices can be delayed or shed (up to 30% of the load, as in the study).</p>
+  <p>Every decision is saved with a simple reason, for example: <em>“Fan delayed to 12:00. Sun expected at noon. Saves about 40 Wh of grid energy.”</em> SHAP values explain the XGBoost models.</p>
+
+  <h3>Changes to the AI study, and why</h3>
+  <table class="small">
+    <thead><tr><th style="width:28%">The study says</th><th style="width:40%">The plan now</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Model 4 learns from 10,000 random single moments</td><td>Each training case is a full 24-hour situation; the label is the first step of the best 24-hour plan. Add inputs that look ahead: sun expected tomorrow, grid hours expected tonight, position in the price levels</td><td>Saving money depends on the future: “charge less tonight because tomorrow is sunny” needs to see tomorrow</td></tr>
+      <tr><td>Model 4 judged by “more than 85% same decisions as the optimal”</td><td>Judged mainly by the bill it produces in the simulator</td><td>A few wrong decisions can cost a lot; the bill is what the customer pays</td></tr>
+      <tr><td>Grid cost is one price</td><td>Price levels per 2-month cycle</td><td>Syrian bills go up in levels</td></tr>
+      <tr><td>Model 5 predicts only the next hour, yes or no</td><td>Chance of grid for each of the next 24 hours</td><td>The planner needs to see the whole night</td></tr>
+      <tr><td>Model 5 adds generated data (4h off / 2h on)</td><td>Generated data only for pre-training; results reported on real logged data only</td><td>Otherwise the model only learns our invented pattern</td></tr>
+      <tr><td>Model 2 inputs</td><td>Add “grid available now”</td><td>Syrian families run heavy devices when the grid comes</td></tr>
+      <tr><td>Model 3 trained on lithium cell data (2.5–4.2V)</td><td>Kept for real homes with lithium batteries and tested on the public datasets. On our 12V lead-acid prototype it runs on real data but will see only SAFE. Hardware safety stays with the charge controller and the ESP32 rules</td><td>We never create dangerous battery conditions to test it</td></tr>
+      <tr><td>Model 3: danger when temperature rises more than 1°C per second</td><td>Use a much lower rate for the early warning</td><td>1°C per second is the usual sign that runaway has already started, too late to warn</td></tr>
+      <tr><td>“Moment-CMU Base (385M)”</td><td>Check the name: in the MOMENT family, 385M parameters is the Large model</td><td>The thesis must name the exact model</td></tr>
+      <tr><td>Moment chosen over Chronos because Chronos takes no extra inputs</td><td>Test both: MOMENT treats each input series separately and needs a short fine-tune for forecasting; the newer Chronos-2 (2025) does accept extra inputs</td><td>Examiners may ask about this choice</td></tr>
+      <tr><td>ESP32 + Raspberry Pi, MQTT</td><td>Laptop + HTTP first; Raspberry Pi and MQTT later</td><td>Three foundation models need a lot of memory; simpler to start</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How it learns every week</h3>
+  <ol>
+    <li><strong>Day 1:</strong> the foundation models work without our data (zero-shot) or after a short fine-tune on the public datasets.</li>
+    <li><strong>Every week:</strong> every model retrains on the home's own new data.</li>
+    <li><strong>Safety check:</strong> the new version replaces the old one only if it predicts better on the last days. Every version is saved with a number, and every prediction records which version made it.</li>
+  </ol>
+  <h3>If something fails</h3>
+  <ul>
+    <li>A model fails or gives strange results: the planner uses the simple baseline prediction instead.</li>
+    <li>The planner fails: simple fixed rules take over.</li>
+    <li>Laptop or Wi-Fi stops: the ESP32 runs its copy of Model 4, or its fixed safety rules. Commands it receives expire after 1 minute if not renewed.</li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="page-break">
+  <h2><span class="num">6</span>The experiment</h2>
+  <p>The thesis answers one question: <strong>how much does the AI lower the bill compared with how a normal Syrian home works today?</strong> To be fair, every method faces exactly the same sun, consumption and power cuts, so the main comparison runs in the simulator. The real 12V model checks that the simulator is realistic and is used for the live demo.</p>
+  <h3>The 5 levels we compare</h3>
+  <table>
+    <thead><tr><th style="width:8%">Level</th><th>Method</th><th style="width:36%">What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Normal home today: charge the battery fully from the grid whenever it comes</td><td>The starting point (the “before” bill)</td></tr>
+      <tr><td>2</td><td>Planner with simple guesses (“tomorrow is like today”)</td><td>How much smart planning alone saves</td></tr>
+      <tr><td>3</td><td>Planner with the AI models' predictions (models 1, 2, 3, 5)</td><td>How much the AI predictions add on top</td></tr>
+      <tr><td>3b</td><td>Model 4: the fast XGBoost copy of the planner</td><td>How close a fast learned model gets to the planner</td></tr>
+      <tr><td>4</td><td>Planner that knows the future exactly</td><td>The best possible result (impossible in real life)</td></tr>
+    </tbody>
+  </table>
+  <h3>What we measure</h3>
+  <table>
+    <thead><tr><th style="width:45%">Measure</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Bill per 2-month cycle (SYP) and saving in %</td><td>The main result and the business promise</td></tr>
+      <tr><td>Grid energy used (kWh)</td><td>Same result without prices</td></tr>
+      <tr><td>Important devices uptime (%)</td><td>Saving must never turn off important devices</td></tr>
+      <tr><td>Flexible devices delayed (hours)</td><td>How much comfort the customer gives up</td></tr>
+      <tr><td>Solar energy wasted (kWh)</td><td>Should go down</td></tr>
+      <tr><td>Lowest battery level (%)</td><td>Protects the battery's life</td></tr>
+      <tr><td>Prediction errors (sun, consumption, grid times)</td><td>Shows the AI gets better week by week</td></tr>
+    </tbody>
+  </table>
+  <p>We run each method on many test periods: sunny weeks, cloudy weeks, few grid hours, many grid hours, summer and winter. All numbers come from the experiments, never written by hand.</p>
+
+  <!-- ============ 7 ============ -->
+  <h2><span class="num">7</span>Business model</h2>
+  <p>The customer pays once for the device, then pays us 30% of the money we save on each bill. If we save nothing, the customer pays nothing more. Example with a 20% saving (to be replaced by our measured result):</p>
+  <table>
+    <thead><tr><th>Per customer</th><th class="n">Home</th><th class="n">Workshop / small factory</th></tr></thead>
+    <tbody>
+      <tr><td>Bill per 2-month cycle (SYP)</td><td class="n">2,500,000</td><td class="n">40,000,000</td></tr>
+      <tr><td>Saving at 20% (SYP)</td><td class="n">500,000</td><td class="n">8,000,000</td></tr>
+      <tr class="hl"><td>Our share, 30% of the saving, per cycle (SYP)</td><td class="n">150,000</td><td class="n">2,400,000</td></tr>
+      <tr><td>Our share per year, 6 cycles (SYP)</td><td class="n">900,000</td><td class="n">14,400,000</td></tr>
+      <tr><td>Customer keeps per year (SYP)</td><td class="n">2,100,000</td><td class="n">33,600,000</td></tr>
+    </tbody>
+  </table>
+  <p>Our share is 6% of the bill (30% of 20%). One workshop brings about as much as 16 homes.</p>
+  <h3>How we prove the saving</h3>
+  <p>The system calculates every cycle what the bill would have been with the normal settings (Level 1 in the experiment) and compares it with the real bill. The customer sees both numbers on the dashboard. This is the same method as our thesis experiment, so the business and the research support each other.</p>
+  <h3>Customers, in order</h3>
+  <ol>
+    <li>Homes with solar and a battery: many customers, good for starting and marketing.</li>
+    <li>Small shops, clinics and workshops: bigger bills, much more money per customer.</li>
+  </ol>
+  <h3>The real product (after graduation)</h3>
+  <p>The real device connects to the home's inverter through its communication port and changes its charging settings. It measures the home with clamp sensors and switches big flexible devices (water heater, pump) with smart relays. The software stays the same as in our project.</p>
+</section>
+
+<!-- ============ 8 + 9 ============ -->
+<section class="page-break">
+  <h2><span class="num">8</span>Team</h2>
+  <p>The team has 4 people: one on hardware and the website, three on the AI. Names to be filled in by the team.</p>
+  <table>
+    <thead><tr><th style="width:20%">Person</th><th style="width:30%">Main work</th><th style="width:25%">Models</th><th>Also helps with</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hardware + website lead</strong></td><td>ESP32, sensors, wiring, backend, database, dashboard</td><td>—</td><td>Grid log, real data collection</td></tr>
+      <tr><td><strong>AI person 1</strong></td><td>Forecasting with foundation models</td><td>Model 1 (sun), Model 2 (consumption)</td><td>Weather data for our city</td></tr>
+      <tr><td><strong>AI person 2</strong></td><td>Battery and grid</td><td>Model 3 (battery safety), Model 5 (grid times)</td><td>Battery calibration with the hardware lead</td></tr>
+      <tr><td><strong>AI person 3</strong></td><td>Decisions and experiments</td><td>Planner (PuLP), Model 4 (decision engine)</td><td>Simulator, comparison results, business numbers</td></tr>
+    </tbody>
+  </table>
+  <p>Everyone writes their own part of the thesis from day one. One shared Git repository; every change goes in through a short review by one other team member.</p>
+
+  <h2><span class="num">9</span>Timeline</h2>
+  <div class="figure">
+    <svg viewBox="0 0 760 380" role="img" aria-label="Six-month timeline" font-size="11.5" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+      <g stroke="#C9D6D3"><line x1="120" x2="120" y1="30" y2="38"/><line x1="222" x2="222" y1="30" y2="38"/><line x1="324" x2="324" y1="30" y2="38"/><line x1="426" x2="426" y1="30" y2="38"/><line x1="528" x2="528" y1="30" y2="38"/><line x1="630" x2="630" y1="30" y2="38"/><line x1="732" x2="732" y1="30" y2="38"/></g>
+      <g fill="#0A423C" font-weight="600" text-anchor="middle">
+        <text x="171" y="24">M1 · Nov 16</text><text x="273" y="24">M2 · Dec 16</text><text x="375" y="24">M3 · Jan 16</text>
+        <text x="477" y="24">M4 · Feb 16</text><text x="579" y="24">M5 · Mar 16</text><text x="681" y="24">M6 · Apr 16</text>
+      </g>
+      <!-- cells -->
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1">
+        <!-- L1 y=40 -->
+        <rect x="122" y="40" width="98" height="44" rx="8"/><rect x="224" y="40" width="98" height="44" rx="8"/><rect x="326" y="40" width="98" height="44" rx="8"/>
+        <rect x="428" y="40" width="98" height="44" rx="8"/><rect x="530" y="40" width="98" height="44" rx="8"/><rect x="632" y="40" width="98" height="44" rx="8"/>
+        <!-- L2 y=92 -->
+        <rect x="122" y="92" width="98" height="44" rx="8"/><rect x="224" y="92" width="200" height="44" rx="8"/><rect x="428" y="92" width="98" height="44" rx="8"/><rect x="530" y="92" width="98" height="44" rx="8"/>
+        <!-- L3 y=144 -->
+        <rect x="122" y="144" width="98" height="44" rx="8"/><rect x="224" y="144" width="200" height="44" rx="8"/><rect x="428" y="144" width="98" height="44" rx="8"/><rect x="530" y="144" width="98" height="44" rx="8"/>
+        <!-- L4 y=196 -->
+        <rect x="122" y="196" width="98" height="44" rx="8"/><rect x="224" y="196" width="98" height="44" rx="8"/><rect x="326" y="196" width="98" height="44" rx="8"/><rect x="428" y="196" width="200" height="44" rx="8"/>
+        <!-- L5 y=248 -->
+        <rect x="122" y="248" width="506" height="44" rx="8"/>
+      </g>
+      <rect x="428" y="40" width="98" height="44" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="1.6"/>
+      <rect x="632" y="248" width="98" height="44" rx="8" fill="#EAF3F1" stroke="#0E5A52" stroke-width="1.2"/>
+      <!-- lane names -->
+      <g fill="#1C2B2A" font-weight="600" font-size="12">
+        <text x="20" y="59">Hardware</text><text x="20" y="111">AI person 1</text><text x="20" y="163">AI person 2</text><text x="20" y="215">AI person 3</text><text x="20" y="275">Whole team</text>
+      </g>
+      <g fill="#5E6E6C">
+        <text x="20" y="75">+ website</text><text x="20" y="127">Models 1, 2</text><text x="20" y="179">Models 3, 5</text><text x="20" y="231">Planner, M4</text>
+      </g>
+      <!-- cell text -->
+      <g fill="#1C2B2A">
+        <text x="130" y="59">Buy parts,</text><text x="130" y="75">test sensors</text>
+        <text x="232" y="59">ESP32 sends</text><text x="232" y="75">data; backend</text>
+        <text x="334" y="59">Grid relay,</text><text x="334" y="75">device switch</text>
+        <text x="436" y="59">Full loop on</text><text x="436" y="75">the 12V model</text>
+        <text x="538" y="59">Dashboard:</text><text x="538" y="75">money saved</text>
+        <text x="640" y="59">Demo build,</text><text x="640" y="75">polish</text>
+
+        <text x="130" y="111">Weather data,</text><text x="130" y="127">first tests</text>
+        <text x="232" y="111">Fine-tune Moirai and MOMENT,</text><text x="232" y="127">compare with baselines</text>
+        <text x="436" y="111">Weekly</text><text x="436" y="127">retraining</text>
+        <text x="538" y="111">Forecast</text><text x="538" y="127">results</text>
+
+        <text x="130" y="163">Grid log,</text><text x="130" y="179">battery data</text>
+        <text x="232" y="163">Model 5 grid times,</text><text x="232" y="179">Model 3 battery safety</text>
+        <text x="436" y="163">Battery</text><text x="436" y="179">calibration</text>
+        <text x="538" y="163">Model</text><text x="538" y="179">results</text>
+
+        <text x="130" y="215">Simulator,</text><text x="130" y="231">normal rules</text>
+        <text x="232" y="215">Planner with</text><text x="232" y="231">price levels</text>
+        <text x="334" y="215">Train</text><text x="334" y="231">Model 4</text>
+        <text x="436" y="215">Experiments: the 5 levels,</text><text x="436" y="231">all test periods</text>
+
+        <text x="130" y="275">Each person writes their thesis part as they go</text>
+        <text x="640" y="267">Business plan,</text><text x="640" y="283">thesis, demo</text>
+      </g>
+      <!-- checkpoints -->
+      <text x="20" y="324" fill="#1C2B2A" font-weight="600" font-size="12">Checkpoints</text>
+      <path d="M324 312l8 8l-8 8l-8 -8z" fill="#8FA5A1"/>
+      <path d="M528 310l10 10l-10 10l-10 -10z" fill="#F2A516"/>
+      <path d="M630 312l8 8l-8 8l-8 -8z" fill="#8FA5A1"/>
+      <g text-anchor="middle">
+        <text x="324" y="348" fill="#1C2B2A">Data flowing</text><text x="324" y="364" fill="#5E6E6C">Jan 15</text>
+        <text x="528" y="348" fill="#1C2B2A" font-weight="700">Full loop works</text><text x="528" y="364" fill="#5E6E6C">Mar 15</text>
+        <text x="630" y="348" fill="#1C2B2A">Results ready</text><text x="630" y="364" fill="#5E6E6C">Apr 15</text>
+      </g>
+    </svg>
+    <div class="cap">6-month plan by person. The key checkpoint: the full loop works on the 12V model by mid-March.</div>
+  </div>
+  <p>Hardware and the grid log start in week 1, so real data flows by mid-January. Month 6 is kept for the business plan, the thesis and demo practice.</p>
+</section>
+
+<!-- ============ 10-12 ============ -->
+<section class="page-break">
+  <h2><span class="num">10</span>Must-have vs later</h2>
+  <p>The first version is complete when the 12V model runs the full loop: sensors, predictions, planner, decision, devices switched, bill saving shown on the dashboard.</p>
+  <h3>Must-have (graduation)</h3>
+  <ul class="checks">
+    <li>12V model with solar, battery, simulated grid and power cuts, 2 devices</li>
+    <li>ESP32 reads all sensors, sends data, receives commands, keeps local safety rules</li>
+    <li>Backend and database store everything: data, predictions, decisions, reasons</li>
+    <li>Simulator: fake ESP32 and full-size home with real SYP prices</li>
+    <li>Models 1, 2, 3, 5, each compared with a simple baseline</li>
+    <li>Planner (PuLP) with price levels</li>
+    <li>Model 4 trained and compared with the planner</li>
+    <li>Weekly retraining with the safety check</li>
+    <li>Dashboard: live energy, money saved, AI decision and reason, devices, comparison results</li>
+    <li>Experiment: the 5 levels on all test periods, with the bill saving in %</li>
+    <li>Business plan: numbers from our results, marketing strategy</li>
+  </ul>
+  <h3>Later (only if time is left, or after graduation)</h3>
+  <ul>
+    <li>Model 4 running on the ESP32 as the offline brain</li>
+    <li>Raspberry Pi instead of the laptop</li>
+    <li>MQTT instead of HTTP; live dashboard updates (WebSockets)</li>
+    <li>Telegram notifications</li>
+    <li>Mobile app</li>
+    <li>Connection to real inverters and smart relays for 220V devices</li>
+    <li>Reinforcement learning</li>
+  </ul>
+
+  <h2><span class="num">11</span>Risks</h2>
+  <p>The biggest risks are hardware delays and too little real data; we reduce both by starting the hardware and the grid log in the first weeks.</p>
+  <table>
+    <thead><tr><th style="width:40%">Risk</th><th>What we do about it</th></tr></thead>
+    <tbody>
+      <tr><td>Nobody on the team has hardware experience</td><td>Start with sensors only in month 1; build step by step with checks at each step; multimeter on everything</td></tr>
+      <tr><td>Charge controller switches the negative wire, so sensor readings are wrong</td><td>Photo of the label before wiring; test the readings against the multimeter first</td></tr>
+      <tr><td>Too little real data for weekly learning</td><td>Start the grid log in week 1; start real data collection as soon as the sensors work (month 2)</td></tr>
+      <tr><td>Foundation models too heavy or slow on the laptop</td><td>Test all 3 in month 1; keep XGBoost baselines ready as a fallback</td></tr>
+      <tr><td>Model downloads blocked or slow from Syria</td><td>Download all models and datasets in week 1 and keep a copy</td></tr>
+      <tr><td>Power cuts stop the laptop during data collection</td><td>Laptop on a battery or UPS; ESP32 stores data and sends it later</td></tr>
+      <tr><td>Saving turns out smaller than 20%</td><td>Report the real number honestly; adjust the business numbers to it</td></tr>
+      <tr><td>Dashboard takes too much time</td><td>Build the most important pages first; polish only in month 6</td></tr>
+      <tr><td>Thesis writing left to the end</td><td>Everyone writes their part as they go</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">12</span>Still needed</h2>
+  <p>Five pieces of information are missing; the money numbers and the simulator depend on them.</p>
+  <ul class="checks">
+    <li>The home price levels (kWh per level and price per kWh, per 2-month cycle)</li>
+    <li>A real home bill, and a workshop bill if possible</li>
+    <li>Our city: the AI study uses Damascus weather data. Is that our city?</li>
+    <li>A typical home system: panel size (kW), battery size (kWh) and type (lithium or lead-acid), inverter model</li>
+    <li>Team members' names for section 8</li>
+  </ul>
+  <div class="callout"><strong>Start the grid log now,</strong> before any hardware arrives. Simplest way: write down the time each time government electricity comes and goes. Better way, once one ESP32 is bought: plug it into a socket fed only by the government grid and let it send a signal every minute; every gap is a power cut.</div>
+</section>
+
+</body>
+</html>

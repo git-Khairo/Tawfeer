@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Simulation outputs (regenerate with: python -m simulator.run ...)
+experiments/results/
+
+# macOS
+.DS_Store

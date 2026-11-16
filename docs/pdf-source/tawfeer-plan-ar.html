@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>توفير — خطة المشروع</title>
+<style>
+  @font-face { font-family: "TawArabic"; src: url("file:///System/Library/Fonts/SFArabic.ttf"); font-weight: 100 900; }
+  :root {
+    --teal: #0E5A52; --teal-dark: #0A423C; --teal-tint: #EAF3F1;
+    --amber: #F2A516; --amber-dark: #C98306; --amber-tint: #FDF1D8;
+    --sand: #FBF6EC; --ink: #1C2B2A; --muted: #5E6E6C; --line: #D8E3E0;
+  }
+  @page {
+    size: A4;
+    margin: 20mm 18mm 18mm 18mm;
+    @top-right { content: "توفير  ·  خطة المشروع"; font: 600 8.5pt "TawArabic", "Geeza Pro", sans-serif; color: #0E5A52; }
+    @top-left { content: "النسخة 1 · 16 تشرين الثاني 2026"; font: 8.5pt "TawArabic", "Geeza Pro", sans-serif; color: #5E6E6C; }
+    @bottom-left { content: counter(page); font: 600 8.5pt "Avenir Next", sans-serif; color: #0E5A52; }
+    @bottom-right { content: "طاقة أذكى، فاتورة أقل"; font: 8.5pt "TawArabic", "Geeza Pro", sans-serif; color: #5E6E6C; }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; } @top-right { content: none; }
+    @bottom-left { content: none; } @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "TawArabic", "Geeza Pro", sans-serif;
+    font-size: 10.2pt; line-height: 1.75; color: var(--ink); background: #fff;
+  }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* Cover */
+  .cover { position: relative; width: 210mm; height: 297mm; background: var(--teal); color: #fff; padding: 28mm 22mm 22mm; overflow: hidden; break-after: page; }
+  .cover .glow { position: absolute; left: -60mm; top: -50mm; width: 170mm; height: 170mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,165,22,0.38) 0%, rgba(242,165,22,0.10) 45%, rgba(242,165,22,0) 70%); }
+  .cover .rings { position: absolute; left: -40mm; bottom: -40mm; width: 150mm; height: 150mm; }
+  .brand-row { display: flex; align-items: center; gap: 6mm; position: relative; }
+  .brand-row .sym { width: 32mm; height: 32mm; }
+  .brand-row .divider { width: 0.6mm; height: 27mm; background: rgba(251,246,236,0.55); border-radius: 1mm; }
+  .wordmark { font-size: 44pt; font-weight: 800; line-height: 1.1; color: #FBF6EC; }
+  .wordmark-lat { font-family: "Avenir Next", sans-serif; font-size: 30pt; font-weight: 700; color: #FBF6EC; direction: ltr; text-align: right; line-height: 1.1; }
+  .tagline { margin-top: 10mm; font-size: 16pt; color: rgba(255,255,255,0.88); position: relative; }
+  .cover .rule { width: 18mm; height: 1.4mm; background: var(--amber); border-radius: 1mm; margin: 34mm 0 8mm; position: relative; }
+  .cover h1 { font-size: 38pt; line-height: 1.2; margin: 0; font-weight: 800; position: relative; }
+  .cover .sub { font-size: 14pt; line-height: 1.7; margin-top: 5mm; max-width: 150mm; color: rgba(255,255,255,0.9); position: relative; }
+  .cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 10pt; color: rgba(255,255,255,0.8); border-top: 0.3mm solid rgba(255,255,255,0.25); padding-top: 5mm; }
+  .cover .foot strong { color: #fff; display: block; font-size: 11pt; }
+
+  /* Body */
+  .page-break { break-before: page; }
+  h2 { display: flex; align-items: center; gap: 3mm; font-size: 17pt; color: var(--teal-dark); margin: 8mm 0 2.5mm; break-after: avoid; font-weight: 800; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: 2.2mm;
+    background: var(--amber); color: var(--teal-dark); font: 700 11pt "Avenir Next", sans-serif; flex: none; }
+  h3 { font-size: 12pt; color: var(--teal); margin: 5mm 0 1.5mm; break-after: avoid; font-weight: 700; }
+  p { margin: 0 0 2.4mm; }
+  .lead { font-size: 11.2pt; }
+  ul, ol { margin: 0 0 3mm; padding-right: 6mm; padding-left: 0; }
+  li { margin: 0 0 1mm; }
+  strong { color: var(--teal-dark); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 9.2pt; line-height: 1.55; }
+  thead { display: table-header-group; }
+  th { text-align: right; background: var(--teal); color: #fff; font-weight: 700; padding: 2mm 2.4mm; }
+  th:first-child { border-top-right-radius: 1.6mm; }
+  th:last-child { border-top-left-radius: 1.6mm; }
+  td { padding: 1.7mm 2.4mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; text-align: right; }
+  tr:nth-child(even) td { background: #F6FAF9; }
+  tr { break-inside: avoid; }
+  td.n, th.n { text-align: left; white-space: nowrap; font-family: "Avenir Next", sans-serif; }
+  tr.hl td { background: var(--amber-tint) !important; font-weight: 700; }
+  table.small { font-size: 8.4pt; }
+  table.small td, table.small th { padding: 1.4mm 1.8mm; }
+
+  .callout { border-right: 1.2mm solid var(--amber); background: var(--sand); padding: 3mm 4mm; border-radius: 2mm 0 0 2mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  .callout.teal { border-right-color: var(--teal); background: var(--teal-tint); }
+  .figure { margin: 2mm 0 3mm; break-inside: avoid; }
+  .figure .cap { font-size: 9pt; color: var(--muted); margin-top: 1.5mm; }
+  .figure svg { width: 100%; height: auto; display: block; }
+  pre { direction: ltr; text-align: left; background: var(--teal-tint); border-radius: 2mm; padding: 3mm 4mm;
+    font: 8.4pt/1.5 "SF Mono", Menlo, monospace; color: var(--teal-dark); break-inside: avoid; margin: 1mm 0 4mm; }
+  .formula { direction: ltr; text-align: center; font: italic 11.5pt "Times New Roman", Times, serif; background: var(--sand); border-radius: 2mm; padding: 3.5mm; margin: 1mm 0 3mm; }
+  .formula sub { font-size: 7.5pt; font-style: normal; }
+  .checks { list-style: none; padding-right: 0; }
+  .checks li { position: relative; padding-right: 6.5mm; }
+  .checks li::before { content: ""; position: absolute; right: 0; top: 1.6mm; width: 3.2mm; height: 3.2mm; border: 0.35mm solid var(--teal); border-radius: 0.8mm; }
+
+  .glance-head { margin-bottom: 5mm; display: flex; align-items: center; gap: 4mm; }
+  .glance-head img { width: 14mm; height: 14mm; }
+  .glance-head .t { font-size: 22pt; font-weight: 800; color: var(--teal-dark); line-height: 1.2; }
+  .glance-head .s { color: var(--muted); font-size: 10pt; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 7mm; }
+  .tile { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 3.5mm; }
+  .tile .big { font: 700 18pt "Avenir Next", sans-serif; color: var(--teal); line-height: 1.2; direction: ltr; text-align: right; }
+  .tile .big.amber { color: var(--amber-dark); }
+  .tile .lbl { font-size: 8.8pt; color: var(--muted); margin-top: 1mm; line-height: 1.5; }
+  .toc { columns: 2; column-gap: 8mm; padding: 0; list-style: none; margin: 0; }
+  .toc li { display: flex; gap: 3mm; padding: 1.4mm 0; border-bottom: 0.25mm solid var(--line); break-inside: avoid; }
+  .toc .k { color: var(--amber-dark); font: 700 10pt "Avenir Next", sans-serif; width: 6mm; }
+  .brandbox { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; break-inside: avoid; }
+  .swatches { display: flex; gap: 2mm; margin-top: 2mm; }
+  .sw { flex: 1; border-radius: 1.6mm; height: 12mm; padding: 1.4mm 2mm; font-size: 7.6pt; display: flex; align-items: flex-end; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- ============ الغلاف ============ -->
+<section class="cover">
+  <div class="glow"></div>
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+  </svg>
+  <div class="brand-row">
+    <img class="sym" src="../brand/tawfeer-symbol-reversed.svg" alt="لوغو توفير">
+    <div class="divider"></div>
+    <div>
+      <div class="wordmark">توفير</div>
+      <div class="wordmark-lat">Tawfeer</div>
+    </div>
+  </div>
+  <div class="tagline">طاقة أذكى، فاتورة أقل</div>
+
+  <div class="rule"></div>
+  <h1>خطة المشروع</h1>
+  <div class="sub">نظام ذكاء اصطناعي بيخفّف فاتورة الكهربا عن البيوت السورية يلي عندها طاقة شمسية وكهربا دولة.</div>
+
+  <div class="foot">
+    <div><strong>مشروع تخرّج جامعي</strong>فريق من 4 · 6 أشهر · تشرين الثاني 2026 – أيار 2027</div>
+    <div style="text-align:left"><strong>النسخة 1</strong>16 تشرين الثاني 2026</div>
+  </div>
+</section>
+
+<!-- ============ بلمحة سريعة ============ -->
+<section>
+  <div class="glance-head">
+    <img src="../brand/tawfeer-app-icon.svg" alt="">
+    <div><div class="t">بلمحة سريعة</div><div class="s">شو عم نبني، بصفحة وحدة</div></div>
+  </div>
+
+  <p class="lead">رح نبني نظام ذكي بيخفّف فاتورة الكهربا عن البيوت السورية يلي عندها كهربا دولة وألواح شمسية. النظام بيقرّر إيمتى نستعمل الشمس، وإيمتى البطارية، وإيمتى كهربا الدولة. منبني نموذج آمن على 12 فولت، ومنثبت التوفير بتجربة عادلة، ومنقدّم المشروع كبيزنس: دفعة وحدة حق الجهاز، وبعدها 30% من المصاري يلي منوفّرها.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">12V</div><div class="lbl">نموذج آمن لبيت سوري. ما في 220 فولت أبداً.</div></div>
+    <div class="tile"><div class="big">5</div><div class="lbl">موديلات ذكاء اصطناعي، ومعهن مخطِّط بيعمل أرخص خطة لـ24 ساعة</div></div>
+    <div class="tile"><div class="big amber">~20%</div><div class="lbl">التوفير المستهدف بالفاتورة. الرقم الحقيقي بيطلع من تجربتنا.</div></div>
+    <div class="tile"><div class="big">30%</div><div class="lbl">حصتنا من المصاري الموفّرة، بعد دفعة الجهاز</div></div>
+  </div>
+
+  <h3>المحتويات</h3>
+  <ol class="toc">
+    <li><span class="k">1</span>كيف منوفّر مصاري</li>
+    <li><span class="k">2</span>النظام بنظرة وحدة</li>
+    <li><span class="k">3</span>النموذج الأولي</li>
+    <li><span class="k">4</span>السوفتوير</li>
+    <li><span class="k">5</span>الذكاء الاصطناعي</li>
+    <li><span class="k">6</span>التجربة</li>
+    <li><span class="k">7</span>نموذج البيزنس</li>
+    <li><span class="k">8</span>الفريق</li>
+    <li><span class="k">9</span>الجدول الزمني</li>
+    <li><span class="k">10</span>الأساسي وشو بيستنى</li>
+    <li><span class="k">11</span>المخاطر</li>
+    <li><span class="k">12</span>شو لسّا ناقصنا</li>
+  </ol>
+
+  <div class="brandbox">
+    <div class="callout teal" style="margin:0">
+      <strong>ليش «توفير»؟</strong><br>
+      لأنو هاد هو الوعد يلي بيفهمه كل زبون: فاتورة أصغر. الاسم سهل، سوري، وبيحكي شو منعمل بكلمة وحدة. واللوغو هو حرف «ت»، أول حرف من «توفير»: جسمه قوس بترولي، ونقطتيه صاروا شمس طالعة.
+    </div>
+    <div>
+      <strong style="font-size:9.5pt">ألوان الهوية</strong>
+      <div class="swatches">
+        <div class="sw" style="background:#0E5A52;color:#fff"><div>بترولي<br><span class="ltr">#0E5A52</span></div></div>
+        <div class="sw" style="background:#F2A516;color:#0A423C"><div>أصفر الشمس<br><span class="ltr">#F2A516</span></div></div>
+        <div class="sw" style="background:#FBF6EC;color:#0A423C;border:0.25mm solid #D8E3E0"><div>رملي<br><span class="ltr">#FBF6EC</span></div></div>
+      </div>
+      <div style="font-size:8.8pt;color:#5E6E6C;margin-top:2mm">البترولي للثقة والتوفير، الأصفر للطاقة الشمسية، والرملي خلفية دافية.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="page-break">
+  <h2><span class="num">1</span>كيف منوفّر مصاري</h2>
+  <p>أغلب البيوت السورية بتخسر مصاري لأنها بتشحن البطارية من كهربا الدولة، بينما الشمس كانت رح تشحنها ببلاش تاني يوم. البيوت عندها ألواح شمسية وبطارية وإنفرتر، وكهربا دولة بتجي بأوقات متغيّرة. هلق الإنفرتر عادةً بيشحن البطارية لآخرها من الشبكة كل ما إجت الكهربا، بدون ما يفكّر بشمس بكرا.</p>
+  <p>الذكاء الاصطناعي بيوفّر بـ4 طرق:</p>
+  <table>
+    <thead><tr><th style="width:6%">#</th><th style="width:32%">طريقة التوفير</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>نشحن من الشبكة بس قدّ الحاجة</td><td>بكرا مشمس، فمنشحن لـ40% الليلة مو لـ100%. والشمس بتكمّل الباقي.</td></tr>
+      <tr><td>2</td><td>ننقل الأجهزة المرنة لساعات الشمس</td><td>منشغّل السخّان أو الغسالة أو مضخة المي الضهر من الشمس ببلاش، مو بالليل من الشبكة.</td></tr>
+      <tr><td>3</td><td>نضل بشريحة السعر الأرخص</td><td>الفاتورة قرّبت عالشريحة الأغلى، فمنخفّف استعمال الشبكة بهالدورة.</td></tr>
+      <tr><td>4</td><td>ما نضيّع ولا شمس</td><td>البطارية ما بتكون مليانة أصلاً الضهر، فطاقة الشمس بتنخزن وما بتروح عالفاضي.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>قاعدة ما بتتغيّر:</strong> الأجهزة المهمة (الضو، البراد، الراوتر، الأجهزة الطبية) دايماً بتضل شغّالة. منوفّر بس من الأجهزة المرنة ومن الشحن الذكي.</div>
+
+  <!-- ============ 2 ============ -->
+  <h2><span class="num">2</span>النظام بنظرة وحدة</h2>
+  <div class="figure">
+    <svg viewBox="0 0 760 256" role="img" aria-label="نظرة عامة على النظام" font-size="13">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA5A1"/></marker>
+      </defs>
+      <g fill="none" stroke="#8FA5A1" stroke-width="1.4">
+        <path d="M548 60H588" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <path d="M400 60H360" marker-end="url(#arw)"/>
+        <path d="M212 60H172" marker-end="url(#arw)"/>
+        <path d="M286 96V168" marker-end="url(#arw)"/>
+        <path d="M474 168V96" marker-end="url(#arw)"/>
+        <path d="M360 204H400" marker-end="url(#arw)"/>
+        <path d="M548 204H588" marker-end="url(#arw)"/>
+        <path d="M172 204H212" marker-end="url(#arw)"/>
+      </g>
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1.3">
+        <rect x="588" y="24" width="148" height="72" rx="8"/><rect x="400" y="24" width="148" height="72" rx="8"/>
+        <rect x="212" y="24" width="148" height="72" rx="8"/><rect x="24" y="24" width="148" height="72" rx="8"/>
+        <rect x="588" y="168" width="148" height="72" rx="8"/><rect x="212" y="168" width="148" height="72" rx="8"/>
+        <rect x="24" y="168" width="148" height="72" rx="8"/>
+      </g>
+      <rect x="400" y="168" width="148" height="72" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="2"/>
+      <g direction="rtl" text-anchor="start">
+        <g fill="#1C2B2A" font-weight="700">
+          <text x="724" y="48">نموذج البيت 12V</text>
+          <text x="536" y="48">ESP32</text>
+          <text x="348" y="48">الباك إند</text>
+          <text x="160" y="48">لوحة التحكم</text>
+          <text x="724" y="192">الموديل 4</text>
+          <text x="536" y="192">المخطِّط (PuLP)</text>
+          <text x="348" y="192">الموديلات 1–3 و5</text>
+          <text x="160" y="192">التعلّم الأسبوعي</text>
+        </g>
+        <g fill="#5E6E6C" font-size="11.5">
+          <text x="724" y="66">شمس، شبكة، بطارية،</text><text x="724" y="83">لمبة LED ومروحة</text>
+          <text x="536" y="66">بيقرا 5 حساسات،</text><text x="536" y="83">وبيشغّل الأجهزة</text>
+          <text x="348" y="66">سيرفر FastAPI +</text><text x="348" y="83">قاعدة PostgreSQL</text>
+          <text x="160" y="66">المصاري الموفّرة،</text><text x="160" y="83">القرارات وأسبابها</text>
+          <text x="724" y="210">نسخة XGBoost</text><text x="724" y="227">سريعة عن المخطِّط</text>
+          <text x="348" y="210">تنبؤ: شمس، استهلاك،</text><text x="348" y="227">بطارية، شبكة</text>
+          <text x="160" y="210">بيتدرّب من جديد</text><text x="160" y="227">على داتا هالبيت</text>
+          <text x="278" y="136">داتا</text>
+          <text x="466" y="136">قرار + سبب</text>
+        </g>
+        <g fill="#1C2B2A" font-size="11.5">
+          <text x="536" y="210">أرخص خطة لـ24 ساعة،</text><text x="536" y="227">كل 15 دقيقة</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">نظرة عامة: 8 أجزاء، ودورة وحدة كل 15 دقيقة.</div>
+  </div>
+  <p>نموذج الـ12V والـESP32 بيبعتوا القراءات للباك إند. كل 15 دقيقة، المخطِّط بيحوّل تنبؤات الموديلات لقرار وبيرجّعه للـESP32، ويلي بدوره بيشغّل أو بيطفي الأجهزة.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="page-break">
+  <h2><span class="num">3</span>النموذج الأولي (البروتوتايب)</h2>
+  <p>منبني نموذج صغير وآمن على 12 فولت لبيت سوري. ما في 220 فولت أبداً. كل قطعة صغيرة بتلعب دور قطعة حقيقية:</p>
+  <table>
+    <thead><tr><th style="width:42%">ببيت حقيقي</th><th>بنموذجنا على 12V</th></tr></thead>
+    <tbody>
+      <tr><td>ألواح شمسية عالسطح</td><td>لوح شمسي واحد 20W، 12V</td></tr>
+      <tr><td>بنك بطاريات</td><td>بطارية وحدة 12V، 4.5Ah رصاص-أسيد مغلقة</td></tr>
+      <tr><td>كهربا الدولة</td><td>شاحن لابتوب 19V</td></tr>
+      <tr><td>انقطاع الكهربا (التقنين)</td><td>ريليه بيشغّلها ويطفيها الـESP32</td></tr>
+      <tr><td>الإنفرتر وهو عم يشحن البطارية من الشبكة</td><td>موديول XL4015 بيشحن البطارية بأمان، والـESP32 بيشغّله ويطفيه</td></tr>
+      <tr><td>الأجهزة المهمة (الضو، البراد)</td><td>لمبة LED على 12V، 2–3W</td></tr>
+      <tr><td>الأجهزة المرنة (السخّان، المضخة)</td><td>مروحة صغيرة 12V</td></tr>
+      <tr><td>عدّاد الكهربا (الفاتورة)</td><td>حساس INA219 على شريط «الشبكة»</td></tr>
+      <tr><td>المتحكّم الذكي</td><td>بورد ESP32 + لابتوب عليه الـAI</td></tr>
+    </tbody>
+  </table>
+  <p><strong>تبسيط:</strong> بنموذجنا، كل الأجهزة بتشتغل من البطارية، و«الشبكة» بس بتشحن البطارية. الطاقة يلي منسحبها من «الشبكة» هي فاتورتنا.</p>
+
+  <h3>ليستة المشتريات</h3>
+  <table class="small">
+    <thead><tr><th style="width:44%">القطعة</th><th class="n" style="width:9%">العدد</th><th>شو شغلتها</th></tr></thead>
+    <tbody>
+      <tr><td>لوح شمسي 20W، 12V</td><td class="n">1</td><td>مصدر الشمس</td></tr>
+      <tr><td>بطارية 12V، 4.5Ah (SLA / AGM)</td><td class="n">1</td><td>بتخزّن الطاقة</td></tr>
+      <tr><td>منظّم شحن شمسي 10A، 12V، PWM</td><td class="n">1</td><td>بيشحن البطارية من اللوح بأمان. صوّروا الليبل تبعه قبل التوصيل.</td></tr>
+      <tr><td>ESP32 DevKit V1</td><td class="n">2</td><td>المتحكّم (وحدة احتياط)</td></tr>
+      <tr><td>حساس INA219</td><td class="n">5</td><td>بيقيس الشمس والبطارية والأجهزة والشبكة (وحدة احتياط)</td></tr>
+      <tr><td>حساس ضو BH1750</td><td class="n">1</td><td>بيقيس قديش في شمس فعلاً</td></tr>
+      <tr><td>حساس BME280 (حرارة ورطوبة)</td><td class="n">1</td><td>مدخلات لموديلات الشمس والاستهلاك</td></tr>
+      <tr><td>مسبار حرارة DS18B20 ضد المي + مقاومة 4.7kΩ</td><td class="n">1</td><td>حرارة البطارية لموديل أمان البطارية</td></tr>
+      <tr><td>موديول ساعة DS3231 (اختياري)</td><td class="n">1</td><td>بيحافظ عالوقت الصح لما ما في إنترنت</td></tr>
+      <tr><td>محوّل LM2596 (من 12V لـ5V)</td><td class="n">1</td><td>بيغذّي الـESP32</td></tr>
+      <tr><td>شاحن لابتوب، تقريباً 19V</td><td class="n">1</td><td>بيلعب دور كهربا الدولة</td></tr>
+      <tr><td>موديول XL4015 (تحديد جهد وتيار)</td><td class="n">1</td><td>بيشحن البطارية من «الشبكة»</td></tr>
+      <tr><td>موديول ريليه، قناة وحدة</td><td class="n">1</td><td>بيقلّد التقنين</td></tr>
+      <tr><td>موديول MOSFET (AOD4184 أو شي متله)</td><td class="n">3</td><td>بيشغّل ويطفي الأجهزة</td></tr>
+      <tr><td>ديود شوتكي 3A</td><td class="n">2</td><td>بيمنع التيار يرجع بالاتجاه الغلط</td></tr>
+      <tr><td>لمبة LED على 12V، 2–3W</td><td class="n">1</td><td>جهاز مهم</td></tr>
+      <tr><td>مروحة صغيرة 12V</td><td class="n">1</td><td>جهاز مرن</td></tr>
+      <tr><td>حاملات فيوزات + فيوزات 2–3A</td><td class="n">3</td><td>الأمان</td></tr>
+      <tr><td>أشرطة، تيرمينالات، بريدبورد، أشرطة جمبر</td><td class="n">—</td><td>التوصيلات</td></tr>
+      <tr><td>مالتيميتر ديجيتال</td><td class="n">1</td><td>منفحص فيه كل شي</td></tr>
+    </tbody>
+  </table>
+
+  <h3>قواعد الأمان</h3>
+  <ul>
+    <li>فيوزات عالبطارية واللوح وشريط «الشبكة».</li>
+    <li>تيار البطارية أبداً ما بيمرق من البريدبورد. البريدبورد بس للإشارات الصغيرة.</li>
+    <li>افحصوا كل جهد بالمالتيميتر قبل ما توصلوا الـESP32.</li>
+    <li>الـESP32 إلو قواعد أمان بسيطة خاصة فيه، فبيضل آمن حتى لو وقف اللابتوب أو الواي فاي.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span class="num">4</span>السوفتوير</h2>
+  <p>السوفتوير مقسوم لـ6 أجزاء، ونفس كود اتخاذ القرار بيشتغل بالمحاكي وبالنظام الحقيقي. هاي أهم قاعدة بالتصميم: يلي منجرّبه عالكمبيوتر هو نفسه بالضبط يلي بيتحكّم بالأجهزة الحقيقية.</p>
+  <table>
+    <thead><tr><th style="width:17%">الجزء</th><th>شو بيعمل</th><th style="width:30%">التكنولوجيا</th></tr></thead>
+    <tbody>
+      <tr><td><strong>فيرموير الـESP32</strong></td><td>بيقرا الحساسات كل ثانية، بيبعت الداتا كل 5 ثواني، بيشغّل الأجهزة، وبيحافظ على قواعد الأمان المحلية</td><td>C++ (Arduino مع PlatformIO)</td></tr>
+      <tr><td><strong>الباك إند</strong></td><td>بيستقبل الداتا، بيخزّنها، بيشغّل الـAI والمخطِّط كل كم دقيقة، وبيرجّع الأوامر</td><td>Python + FastAPI</td></tr>
+      <tr><td><strong>قاعدة البيانات</strong></td><td>بتخزّن كل القياسات والتنبؤات والقرارات وأسبابها</td><td>PostgreSQL</td></tr>
+      <tr><td><strong>الذكاء الاصطناعي</strong></td><td>5 موديلات: الشمس، الاستهلاك، أمان البطارية، محرّك القرار، أوقات الشبكة؛ وبيتدرّب من جديد كل أسبوع</td><td>Python: Moirai، MOMENT، TimesFM (Foundation&nbsp;Models)، XGBoost، SHAP، pandas</td></tr>
+      <tr><td><strong>المخطِّط</strong></td><td>بيخطّط لـ24 ساعة الجاية: إيمتى نشحن من الشبكة، وإيمتى نشغّل الأجهزة المرنة</td><td>Python + PuLP</td></tr>
+      <tr><td><strong>موقع لوحة التحكم</strong></td><td>بيعرض الطاقة لايف، المصاري الموفّرة، قرارات الـAI وأسبابها</td><td>React + TypeScript</td></tr>
+    </tbody>
+  </table>
+  <p>المحاكي إلو شغلتين:</p>
+  <ul>
+    <li><strong>ESP32 وهمي.</strong> بيبعت داتا للباك إند متل البورد الحقيقي بالضبط، فمنقدر نبني الموقع والـAI قبل ما يجهز الهاردوير.</li>
+    <li><strong>بيت بالحجم الحقيقي.</strong> كمان بيحاكي بيت حقيقي (ألواح بأحجام حقيقية، بطارية حقيقية، أسعار حقيقية بالليرة السورية). أرقام المصاري تبعنا بتطلع من هون، مو من نموذج الـ12V الصغير.</li>
+  </ul>
+  <h3>فولدرات الكود</h3>
+<pre>tawfeer/
+  firmware/      ESP32 code
+  backend/       FastAPI server and database
+  core/          shared code: energy model, decision maker, rules
+  ai/            prediction models, training, weekly retraining
+  simulator/     fake ESP32 and full-size home
+  frontend/      React dashboard
+  experiments/   comparison runs and thesis charts
+  docs/          this plan and technical notes</pre>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span class="num">5</span>الذكاء الاصطناعي</h2>
+  <p>الذكاء الاصطناعي هو الموديلات الخمسة من دراسة الـAI تبع الفريق (<span class="ltr">energy_models_spec_v1_5models.pdf</span>)، ومعهن مخطِّط (PuLP) بيحوّل تنبؤاتهن لخطة لـ24 ساعة. الموديلات 1 و2 و3 و5 بتتنبأ؛ والمخطِّط والموديل 4 بيقرّروا.</p>
+  <h3>الموديلات الخمسة</h3>
+  <table class="small">
+    <thead><tr><th style="width:3%">#</th><th style="width:17%">الموديل</th><th style="width:17%">شغلته</th><th style="width:24%">المدخلات الأساسية</th><th style="width:18%">المخرجات</th><th>داتا التدريب</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>توقّع الشمس</strong><br>Moirai-1.1-R-Large، من شركة Salesforce</td><td>يتنبأ بإنتاج الشمس لـ24 ساعة الجاية</td><td>آخر 72 ساعة من الشمس (INA219)، الضو (BH1750)، الحرارة والرطوبة (BME280)، الغيوم (Open-Meteo)، الشروق والغروب</td><td>24 قيمة ساعية بالواط، مع مجال أدنى–أعلى</td><td>محطات شمسية من Kaggle (الهند)، NASA POWER وOpen-Meteo لمدينتنا</td></tr>
+      <tr><td>2</td><td><strong>توقّع الاستهلاك</strong><br>MOMENT، من جامعة CMU</td><td>يتنبأ باستهلاك البيت لـ24 ساعة الجاية، وينبّه عالاستهلاك الغريب</td><td>آخر 7 أيام استهلاك (INA219)، الساعة، الويكند (جمعة/سبت)، العطل، الحرارة، إذا في كهربا هلق</td><td>24 قيمة ساعية بالواط</td><td>UCI household (فرنسا)، عدادات لندن الذكية</td></tr>
+      <tr><td>3</td><td><strong>أمان البطارية</strong><br>TimesFM + XGBoost</td><td>يتنبأ بجهد وتيار وحرارة البطارية بعد 30 دقيقة، وبعدين يصنّف حالتها</td><td>الجهد، التيار، حرارة البطارية (DS18B20)، الشحن (SoC) بعدّ التيار، التغيّر بالدقيقة</td><td>SAFE / WARNING / CRITICAL، الشحن هلق وبعد ساعة، والإجراء المقترح</td><td>داتا بطاريات NASA PCoE وCALCE وSandia</td></tr>
+      <tr><td>4</td><td><strong>محرّك القرار</strong><br>XGBoost multi-output</td><td>نسخة سريعة متعلّمة عن المخطِّط</td><td>مخرجات الموديلات 1، 2، 3، 5 + معلومات الوقت</td><td>مصدر الطاقة الأساسي، الأجهزة يلي بتنطفي، والأجهزة يلي بتضل شغّالة</td><td>حالات حلّها المخطِّط (PuLP)</td></tr>
+      <tr><td>5</td><td><strong>أوقات الشبكة</strong><br>XGBoost classifier</td><td>يتنبأ إيمتى بتجي كهربا الدولة وإيمتى بتروح</td><td>الساعة، يوم الأسبوع، آخر 7 أيام من سجل الشبكة، الدقايق من آخر قطع ومن آخر رجعة</td><td>احتمال وجود الكهربا لكل ساعة، وقديش باقي لترجع</td><td>سجل الشبكة تبعنا + داتا مولّدة بنمط التقنين السوري المعروف</td></tr>
+    </tbody>
+  </table>
+  <p>كل موديل منقارنه مع baseline بسيط، متل «بكرا متل اليوم» أو XGBoost عادي. هيك منثبت بالأرقام إنو الـFoundation&nbsp;Models عم تفرق فعلاً.</p>
+
+  <h3>كيف بيشتغلوا سوا</h3>
+  <ol>
+    <li>كل 15 دقيقة، الموديلات 1 و2 و3 و5 بيطلّعوا تنبؤات جديدة.</li>
+    <li>المخطِّط (PuLP) بيبني أرخص خطة لـ24 ساعة الجاية، بينفّذ بس أول خطوة، وبعد 15 دقيقة بيرجع يخطّط بداتا جديدة.</li>
+    <li>الموديل 4 بيتعلّم من اختيارات المخطِّط. بيشتغل بأجزاء من الثانية، فنسخة منه بتقدر تشتغل عالـESP32 نفسه لما يوقف اللابتوب أو الواي فاي: بديل ذكي بدل القواعد الثابتة.</li>
+    <li>الموديل 3 دايماً إلو الكلمة الأخيرة: إذا البطارية WARNING أو CRITICAL، الأمان قبل المصاري.</li>
+  </ol>
+  <p>هدف المخطِّط، من دراسة الـAI (كلفة الشبكة صارت تستعمل شرائح الأسعار الحقيقية):</p>
+  <div class="formula">min &nbsp;Σ<sub>t</sub> [ α · Cost<sub>grid</sub>(t) + β · Wear<sub>battery</sub>(t) + γ · Shed(t) ]</div>
+  <p>القواعد يلي لازم يلتزم فيها: الطاقة الداخلة بتساوي الطاقة الطالعة بكل خطوة؛ البطارية بين 20% و95%؛ الأجهزة المهمة أبداً ما بتنطفي؛ والأجهزة المرنة فينا نأجّلها أو نفصلها (لحد 30% من الحمل، متل ما بالدراسة).</p>
+  <p>كل قرار بينحفظ مع سبب بسيط، مثلاً: <em>«تأجّلت المروحة للساعة 12:00. متوقّع في شمس الضهر. بيوفّر تقريباً 40 Wh من كهربا الشبكة.»</em> وقيم SHAP بتشرح قرارات موديلات XGBoost.</p>
+
+  <h3>التعديلات على دراسة الـAI، وليش</h3>
+  <table class="small">
+    <thead><tr><th style="width:28%">الدراسة بتقول</th><th style="width:40%">الخطة هلق</th><th>ليش</th></tr></thead>
+    <tbody>
+      <tr><td>الموديل 4 بيتعلّم من 10,000 لحظة عشوائية منفصلة</td><td>كل حالة تدريب هي وضع كامل لـ24 ساعة، والجواب الصح هو أول خطوة من أفضل خطة لـ24 ساعة. منضيف مدخلات بتتطلّع لقدّام: الشمس المتوقّعة بكرا، ساعات الكهربا المتوقّعة الليلة، ووين نحنا من شرائح الأسعار</td><td>التوفير بيعتمد عالمستقبل: «اشحن أقل الليلة لأنو بكرا مشمس» بدها حدا يشوف بكرا</td></tr>
+      <tr><td>الموديل 4 بينحكم عليه بـ«أكتر من 85% نفس قرارات الحل الأمثل»</td><td>بينحكم عليه أساساً بالفاتورة يلي بيطلّعها بالمحاكي</td><td>كم قرار غلط ممكن يكلّفوا كتير، والفاتورة هي يلي بيدفعها الزبون</td></tr>
+      <tr><td>كلفة الشبكة سعر واحد</td><td>شرائح أسعار لكل دورة شهرين</td><td>الفواتير السورية بتطلع بشرائح</td></tr>
+      <tr><td>الموديل 5 بيتنبأ بس بالساعة الجاية، أي أو لا</td><td>احتمال وجود الكهربا لكل ساعة من الـ24 ساعة الجاية</td><td>المخطِّط لازم يشوف الليل كلّه</td></tr>
+      <tr><td>الموديل 5 بيضيف داتا مولّدة (4 ساعات قطع / 2 وصل)</td><td>الداتا المولّدة بس للتدريب المسبق؛ والنتائج منعرضها على الداتا الحقيقية المسجّلة بس</td><td>غير هيك الموديل بيتعلّم النمط يلي نحنا اخترعناه</td></tr>
+      <tr><td>مدخلات الموديل 2</td><td>منضيف «في كهربا هلق»</td><td>العيل السورية بتشغّل الأجهزة التقيلة لما تجي الكهربا</td></tr>
+      <tr><td>الموديل 3 متدرّب على داتا خلايا ليثيوم (2.5–4.2V)</td><td>منحتفظ فيه للبيوت الحقيقية يلي فيها بطاريات ليثيوم، ومنختبره عالداتا العامة. عالبروتوتايب تبعنا (رصاص-أسيد 12V) بيشتغل على داتا حقيقية بس رح يشوف بس SAFE. أمان الهاردوير بيضل على منظّم الشحن وقواعد الـESP32</td><td>أبداً ما منعمل ظروف خطيرة للبطارية منشان نختبره</td></tr>
+      <tr><td>الموديل 3: الخطر لما تطلع الحرارة أكتر من 1°C بالثانية</td><td>منستعمل معدّل أقل بكتير للإنذار المبكر</td><td>1°C بالثانية عادةً معناها إنو الانفلات الحراري بلّش، يعني تأخّرنا عالإنذار</td></tr>
+      <tr><td>«Moment-CMU Base (385M)»</td><td>تأكّدوا من الاسم: بعيلة MOMENT، الـ385M باراميتر هو الموديل Large</td><td>الأطروحة لازم تسمّي الموديل بالضبط</td></tr>
+      <tr><td>اخترنا Moment بدل Chronos لأنو Chronos ما بياخد مدخلات إضافية</td><td>جرّبوا التنين: MOMENT بيتعامل مع كل سلسلة لحالها وبدو fine-tune قصير للتنبؤ، وChronos-2 الأحدث (2025) بيقبل مدخلات إضافية</td><td>ممكن اللجنة تسأل عن هالاختيار</td></tr>
+      <tr><td>ESP32 + Raspberry Pi، MQTT</td><td>لابتوب + HTTP بالأول؛ والـRaspberry Pi والـMQTT بعدين</td><td>تلات Foundation&nbsp;Models بدهن ذاكرة كتير، والأبسط أحسن للبداية</td></tr>
+    </tbody>
+  </table>
+
+  <h3>كيف بيتعلّم كل أسبوع</h3>
+  <ol>
+    <li><strong>اليوم الأول:</strong> الـFoundation&nbsp;Models بتشتغل بدون داتا تبعنا (zero-shot) أو بعد fine-tune قصير عالداتا العامة.</li>
+    <li><strong>كل أسبوع:</strong> كل موديل بيتدرّب من جديد على داتا البيت الجديدة.</li>
+    <li><strong>فحص الأمان:</strong> النسخة الجديدة بتاخد محل القديمة بس إذا تنبؤاتها أحسن بآخر كم يوم. كل نسخة بتنحفظ برقم، وكل تنبؤ بيسجّل أي نسخة طلّعته.</li>
+  </ol>
+  <h3>إذا صار شي عطل</h3>
+  <ul>
+    <li>موديل خرب أو عطى نتائج غريبة: المخطِّط بيستعمل تنبؤ الـbaseline البسيط بدالو.</li>
+    <li>المخطِّط خرب: القواعد الثابتة البسيطة بتستلم.</li>
+    <li>اللابتوب أو الواي فاي وقف: الـESP32 بيشغّل نسخته من الموديل 4، أو قواعد الأمان الثابتة. والأوامر يلي بتوصله بتنتهي صلاحيتها بعد دقيقة إذا ما تجدّدت.</li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="page-break">
+  <h2><span class="num">6</span>التجربة</h2>
+  <p>الأطروحة بتجاوب على سؤال واحد: <strong>قديش الذكاء الاصطناعي بيخفّف الفاتورة مقارنةً مع طريقة شغل البيت السوري العادي اليوم؟</strong> منشان تكون المقارنة عادلة، كل طريقة لازم تواجه نفس الشمس ونفس الاستهلاك ونفس التقنين بالضبط، لهيك المقارنة الأساسية بتصير بالمحاكي. ونموذج الـ12V الحقيقي منتأكّد فيه إنو المحاكي واقعي، ومنستعمله بالديمو اللايف.</p>
+  <h3>المستويات الخمسة يلي منقارنها</h3>
+  <table>
+    <thead><tr><th style="width:9%">المستوى</th><th>الطريقة</th><th style="width:36%">شو بيورجينا</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>البيت العادي اليوم: يشحن البطارية لآخرها من الشبكة كل ما تجي الكهربا</td><td>نقطة البداية (فاتورة «قبل»)</td></tr>
+      <tr><td>2</td><td>المخطِّط مع تخمينات بسيطة («بكرا متل اليوم»)</td><td>قديش التخطيط الذكي لحالو بيوفّر</td></tr>
+      <tr><td>3</td><td>المخطِّط مع تنبؤات موديلات الـAI (1، 2، 3، 5)</td><td>قديش تنبؤات الـAI بتزيد فوقها</td></tr>
+      <tr><td>3b</td><td>الموديل 4: نسخة XGBoost السريعة عن المخطِّط</td><td>قديش موديل متعلّم وسريع بيقرّب من المخطِّط</td></tr>
+      <tr><td>4</td><td>مخطِّط بيعرف المستقبل بالضبط</td><td>أحسن نتيجة ممكنة (مستحيلة بالواقع)</td></tr>
+    </tbody>
+  </table>
+  <h3>شو منقيس</h3>
+  <table>
+    <thead><tr><th style="width:46%">القياس</th><th>ليش مهم</th></tr></thead>
+    <tbody>
+      <tr><td>الفاتورة لكل دورة شهرين (ل.س) ونسبة التوفير %</td><td>النتيجة الأساسية ووعد البيزنس</td></tr>
+      <tr><td>طاقة الشبكة المستعملة (kWh)</td><td>نفس النتيجة بدون أسعار</td></tr>
+      <tr><td>نسبة تشغيل الأجهزة المهمة (%)</td><td>التوفير أبداً ما لازم يطفي الأجهزة المهمة</td></tr>
+      <tr><td>تأجيل الأجهزة المرنة (ساعات)</td><td>قديش الزبون عم يتنازل عن راحته</td></tr>
+      <tr><td>طاقة شمسية ضايعة (kWh)</td><td>لازم تقل</td></tr>
+      <tr><td>أدنى مستوى للبطارية (%)</td><td>منشان نحافظ على عمر البطارية</td></tr>
+      <tr><td>أخطاء التنبؤ (الشمس، الاستهلاك، أوقات الشبكة)</td><td>بتورجي إنو الـAI عم يتحسّن أسبوع ورا أسبوع</td></tr>
+    </tbody>
+  </table>
+  <p>منجرّب كل طريقة على فترات اختبار كتيرة: أسابيع مشمسة، أسابيع مغيّمة، كهربا قليلة، كهربا كتيرة، صيف وشتي. كل الأرقام بتطلع من التجارب، أبداً ما منكتبها بإيدنا.</p>
+
+  <!-- ============ 7 ============ -->
+  <h2><span class="num">7</span>نموذج البيزنس</h2>
+  <p>الزبون بيدفع مرة وحدة حق الجهاز، وبعدها بيدفعلنا 30% من المصاري يلي منوفّرها بكل فاتورة. إذا ما وفّرنا شي، الزبون ما بيدفع شي زيادة. مثال بتوفير 20% (رح نبدّله بالرقم يلي منقيسه):</p>
+  <table>
+    <thead><tr><th>لكل زبون</th><th class="n">بيت</th><th class="n">ورشة / معمل صغير</th></tr></thead>
+    <tbody>
+      <tr><td>الفاتورة لكل دورة شهرين (ل.س)</td><td class="n">2,500,000</td><td class="n">40,000,000</td></tr>
+      <tr><td>التوفير بنسبة 20% (ل.س)</td><td class="n">500,000</td><td class="n">8,000,000</td></tr>
+      <tr class="hl"><td>حصتنا، 30% من التوفير، بالدورة (ل.س)</td><td class="n">150,000</td><td class="n">2,400,000</td></tr>
+      <tr><td>حصتنا بالسنة، 6 دورات (ل.س)</td><td class="n">900,000</td><td class="n">14,400,000</td></tr>
+      <tr><td>يلي بيضل للزبون بالسنة (ل.س)</td><td class="n">2,100,000</td><td class="n">33,600,000</td></tr>
+    </tbody>
+  </table>
+  <p>حصتنا 6% من الفاتورة (30% من 20%). ورشة وحدة بتجيب تقريباً قدّ 16 بيت.</p>
+  <h3>كيف منثبت التوفير</h3>
+  <p>النظام بيحسب كل دورة قديش كانت رح تكون الفاتورة بالإعدادات العادية (المستوى 1 بالتجربة)، وبيقارنها بالفاتورة الحقيقية. الزبون بيشوف الرقمين على لوحة التحكم. وهي نفس طريقة تجربة الأطروحة، فالبيزنس والبحث بيدعموا بعض.</p>
+  <h3>الزباين، بالترتيب</h3>
+  <ol>
+    <li>البيوت يلي عندها طاقة شمسية وبطارية: زباين كتار، منيحة للبداية وللتسويق.</li>
+    <li>المحلات الصغيرة والعيادات والورش: فواتير أكبر، ومصاري أكتر بكتير من كل زبون.</li>
+  </ol>
+  <h3>المنتج الحقيقي (بعد التخرّج)</h3>
+  <p>الجهاز الحقيقي بينربط بإنفرتر البيت عن طريق منفذ الاتصال تبعه وبيغيّر إعدادات الشحن. بيقيس البيت بحساسات كلامب، وبيشغّل الأجهزة المرنة الكبيرة (السخّان، المضخة) بريليهات ذكية. والسوفتوير بيضل نفسه يلي بمشروعنا.</p>
+</section>
+
+<!-- ============ 8 + 9 ============ -->
+<section class="page-break">
+  <h2><span class="num">8</span>الفريق</h2>
+  <p>الفريق 4 أشخاص: واحد عالهاردوير والموقع، وتلاتة عالذكاء الاصطناعي. الأسامي بيعبّيها الفريق.</p>
+  <table>
+    <thead><tr><th style="width:20%">الشخص</th><th style="width:30%">الشغل الأساسي</th><th style="width:25%">الموديلات</th><th>كمان بيساعد بـ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>مسؤول الهاردوير والموقع</strong></td><td>ESP32، الحساسات، التوصيلات، الباك إند، قاعدة البيانات، لوحة التحكم</td><td>—</td><td>سجل الشبكة، جمع الداتا الحقيقية</td></tr>
+      <tr><td><strong>شخص AI رقم 1</strong></td><td>التنبؤ بالـFoundation&nbsp;Models</td><td>الموديل 1 (الشمس)، الموديل 2 (الاستهلاك)</td><td>داتا الطقس لمدينتنا</td></tr>
+      <tr><td><strong>شخص AI رقم 2</strong></td><td>البطارية والشبكة</td><td>الموديل 3 (أمان البطارية)، الموديل 5 (أوقات الشبكة)</td><td>معايرة البطارية مع مسؤول الهاردوير</td></tr>
+      <tr><td><strong>شخص AI رقم 3</strong></td><td>القرارات والتجارب</td><td>المخطِّط (PuLP)، الموديل 4 (محرّك القرار)</td><td>المحاكي، نتائج المقارنة، أرقام البيزنس</td></tr>
+    </tbody>
+  </table>
+  <p>كل واحد بيكتب قسمه من الأطروحة من أول يوم. ريبو Git واحد مشترك، وكل تعديل بيفوت بعد مراجعة قصيرة من حدا تاني بالفريق.</p>
+
+  <h2><span class="num">9</span>الجدول الزمني</h2>
+  <div class="figure">
+    <svg viewBox="0 0 760 380" role="img" aria-label="الجدول الزمني لستة أشهر" font-size="11.5">
+      <g stroke="#C9D6D3"><line x1="640" x2="640" y1="30" y2="38"/><line x1="538" x2="538" y1="30" y2="38"/><line x1="436" x2="436" y1="30" y2="38"/><line x1="334" x2="334" y1="30" y2="38"/><line x1="232" x2="232" y1="30" y2="38"/><line x1="130" x2="130" y1="30" y2="38"/><line x1="28" x2="28" y1="30" y2="38"/></g>
+      <g fill="#0A423C" font-weight="700" text-anchor="middle" direction="rtl">
+        <text x="589" y="24">شهر 1 · 16/11</text><text x="487" y="24">شهر 2 · 16/12</text><text x="385" y="24">شهر 3 · 16/1</text>
+        <text x="283" y="24">شهر 4 · 16/2</text><text x="181" y="24">شهر 5 · 16/3</text><text x="79" y="24">شهر 6 · 16/4</text>
+      </g>
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1">
+        <rect x="540" y="40" width="98" height="44" rx="8"/><rect x="438" y="40" width="98" height="44" rx="8"/><rect x="336" y="40" width="98" height="44" rx="8"/>
+        <rect x="132" y="40" width="98" height="44" rx="8"/><rect x="30" y="40" width="98" height="44" rx="8"/>
+        <rect x="540" y="92" width="98" height="44" rx="8"/><rect x="336" y="92" width="200" height="44" rx="8"/><rect x="234" y="92" width="98" height="44" rx="8"/><rect x="132" y="92" width="98" height="44" rx="8"/>
+        <rect x="540" y="144" width="98" height="44" rx="8"/><rect x="336" y="144" width="200" height="44" rx="8"/><rect x="234" y="144" width="98" height="44" rx="8"/><rect x="132" y="144" width="98" height="44" rx="8"/>
+        <rect x="540" y="196" width="98" height="44" rx="8"/><rect x="438" y="196" width="98" height="44" rx="8"/><rect x="336" y="196" width="98" height="44" rx="8"/><rect x="132" y="196" width="200" height="44" rx="8"/>
+        <rect x="132" y="248" width="506" height="44" rx="8"/>
+      </g>
+      <rect x="234" y="40" width="98" height="44" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="1.6"/>
+      <rect x="30" y="248" width="98" height="44" rx="8" fill="#EAF3F1" stroke="#0E5A52" stroke-width="1.2"/>
+      <g direction="rtl" text-anchor="start">
+        <g fill="#1C2B2A" font-weight="700" font-size="12">
+          <text x="740" y="59">الهاردوير</text><text x="740" y="111">شخص AI رقم 1</text><text x="740" y="163">شخص AI رقم 2</text><text x="740" y="215">شخص AI رقم 3</text><text x="740" y="275">كل الفريق</text>
+        </g>
+        <g fill="#5E6E6C">
+          <text x="740" y="76">+ الموقع</text><text x="740" y="128">الموديلات 1، 2</text><text x="740" y="180">الموديلات 3، 5</text><text x="740" y="232">المخطِّط، M4</text>
+        </g>
+        <g fill="#1C2B2A">
+          <text x="630" y="59">شرا القطع،</text><text x="630" y="76">تجريب الحساسات</text>
+          <text x="528" y="59">ESP32 بيبعت</text><text x="528" y="76">داتا؛ باك إند</text>
+          <text x="426" y="59">ريليه الشبكة،</text><text x="426" y="76">تشغيل الأجهزة</text>
+          <text x="324" y="59">الحلقة كاملة</text><text x="324" y="76">على نموذج 12V</text>
+          <text x="222" y="59">لوحة التحكم:</text><text x="222" y="76">عرض التوفير</text>
+          <text x="120" y="59">بناء الديمو،</text><text x="120" y="76">والتلميع</text>
+
+          <text x="630" y="111">داتا الطقس،</text><text x="630" y="128">أول تجارب</text>
+          <text x="528" y="111">ضبط الموديلين 1 و2،</text><text x="528" y="128">ومقارنة مع الـbaselines</text>
+          <text x="324" y="111">إعادة تدريب</text><text x="324" y="128">أسبوعية</text>
+          <text x="222" y="111">نتائج</text><text x="222" y="128">التنبؤ</text>
+
+          <text x="630" y="163">سجل الشبكة،</text><text x="630" y="180">داتا البطاريات</text>
+          <text x="528" y="163">الموديل 5: أوقات الشبكة،</text><text x="528" y="180">الموديل 3: أمان البطارية</text>
+          <text x="324" y="163">معايرة</text><text x="324" y="180">البطارية</text>
+          <text x="222" y="163">نتائج</text><text x="222" y="180">الموديلات</text>
+
+          <text x="630" y="215">المحاكي،</text><text x="630" y="232">قواعد عادية</text>
+          <text x="528" y="215">المخطِّط مع</text><text x="528" y="232">شرائح الأسعار</text>
+          <text x="426" y="215">تدريب</text><text x="426" y="232">الموديل 4</text>
+          <text x="324" y="215">التجارب: المستويات الخمسة،</text><text x="324" y="232">كل فترات الاختبار</text>
+
+          <text x="630" y="275">كل واحد بيكتب قسمه من الأطروحة أول بأول</text>
+          <text x="120" y="267">خطة البيزنس،</text><text x="120" y="284">الأطروحة، الديمو</text>
+        </g>
+        <text x="740" y="324" fill="#1C2B2A" font-weight="700" font-size="12">نقاط التحقق</text>
+      </g>
+      <path d="M436 312l8 8l-8 8l-8 -8z" fill="#8FA5A1"/>
+      <path d="M232 310l10 10l-10 10l-10 -10z" fill="#F2A516"/>
+      <path d="M130 312l8 8l-8 8l-8 -8z" fill="#8FA5A1"/>
+      <g text-anchor="middle" direction="rtl">
+        <text x="436" y="350" fill="#1C2B2A">الداتا عم تمشي</text><text x="436" y="367" fill="#5E6E6C">15 كانون الثاني</text>
+        <text x="232" y="350" fill="#1C2B2A" font-weight="700">الحلقة كاملة شغّالة</text><text x="232" y="367" fill="#5E6E6C">15 آذار</text>
+        <text x="130" y="350" fill="#1C2B2A">النتائج جاهزة</text><text x="130" y="367" fill="#5E6E6C">15 نيسان</text>
+      </g>
+    </svg>
+    <div class="cap">خطة الـ6 أشهر لكل شخص. أهم نقطة: الحلقة الكاملة لازم تشتغل على نموذج الـ12V بنص آذار.</div>
+  </div>
+  <p>الهاردوير وسجل الشبكة بيبلّشوا من أول أسبوع، فالداتا الحقيقية بتصير تمشي بنص كانون الثاني. والشهر السادس محجوز لخطة البيزنس والأطروحة وتمرين الديمو.</p>
+</section>
+
+<!-- ============ 10-12 ============ -->
+<section class="page-break">
+  <h2><span class="num">10</span>الأساسي وشو بيستنى</h2>
+  <p>النسخة الأولى بتكون جاهزة لما نموذج الـ12V يشغّل الحلقة كاملة: حساسات، تنبؤات، مخطِّط، قرار، أجهزة بتشتغل وبتطفى، والتوفير بالفاتورة ظاهر على لوحة التحكم.</p>
+  <h3>الأساسي (للتخرّج)</h3>
+  <ul class="checks">
+    <li>نموذج 12V فيه شمس وبطارية وشبكة محاكاة وتقنين، وجهازين</li>
+    <li>الـESP32 بيقرا كل الحساسات، بيبعت الداتا، بيستقبل الأوامر، وبيحافظ على قواعد الأمان المحلية</li>
+    <li>الباك إند وقاعدة البيانات بيخزّنوا كل شي: الداتا، التنبؤات، القرارات، والأسباب</li>
+    <li>المحاكي: ESP32 وهمي وبيت بالحجم الحقيقي بأسعار حقيقية بالليرة</li>
+    <li>الموديلات 1، 2، 3، 5، وكل واحد مقارن مع baseline بسيط</li>
+    <li>المخطِّط (PuLP) مع شرائح الأسعار</li>
+    <li>الموديل 4 متدرّب ومقارن مع المخطِّط</li>
+    <li>إعادة تدريب أسبوعية مع فحص الأمان</li>
+    <li>لوحة التحكم: الطاقة لايف، المصاري الموفّرة، قرار الـAI وسببه، الأجهزة، نتائج المقارنة</li>
+    <li>التجربة: المستويات الخمسة على كل فترات الاختبار، مع نسبة التوفير بالفاتورة</li>
+    <li>خطة البيزنس: أرقام من نتائجنا، واستراتيجية تسويق</li>
+  </ul>
+  <h3>بعدين (إذا ضل وقت، أو بعد التخرّج)</h3>
+  <ul>
+    <li>الموديل 4 شغّال عالـESP32 كعقل أوفلاين</li>
+    <li>Raspberry Pi بدل اللابتوب</li>
+    <li>MQTT بدل HTTP، وتحديثات لايف للوحة التحكم (WebSockets)</li>
+    <li>إشعارات تيليغرام</li>
+    <li>تطبيق موبايل</li>
+    <li>ربط مع إنفرترات حقيقية وريليهات ذكية لأجهزة الـ220V</li>
+    <li>Reinforcement Learning</li>
+  </ul>
+
+  <h2><span class="num">11</span>المخاطر</h2>
+  <p>أكبر خطرين هنن تأخير الهاردوير وقلّة الداتا الحقيقية، ومنخفّفهن التنين لما نبلّش بالهاردوير وسجل الشبكة من أول أسابيع.</p>
+  <table>
+    <thead><tr><th style="width:40%">الخطر</th><th>شو منعمل</th></tr></thead>
+    <tbody>
+      <tr><td>ما حدا بالفريق عندو خبرة بالهاردوير</td><td>منبلّش بالحساسات بس بالشهر الأول؛ منبني خطوة خطوة مع فحص بكل خطوة؛ والمالتيميتر على كل شي</td></tr>
+      <tr><td>منظّم الشحن بيقطع عالسالب، فقراءات الحساسات بتطلع غلط</td><td>منصوّر الليبل قبل التوصيل، ومنقارن القراءات بالمالتيميتر بالأول</td></tr>
+      <tr><td>الداتا الحقيقية ما بتكفي للتعلّم الأسبوعي</td><td>منبلّش سجل الشبكة بأول أسبوع، ومنبلّش نجمع داتا حقيقية أول ما تشتغل الحساسات (الشهر التاني)</td></tr>
+      <tr><td>الـFoundation&nbsp;Models تقيلة أو بطيئة عاللابتوب</td><td>منجرّب التلاتة بالشهر الأول، ومنخلّي baselines الـXGBoost جاهزة كبديل</td></tr>
+      <tr><td>تنزيل الموديلات محجوب أو بطيء من سوريا</td><td>منزّل كل الموديلات والداتا بأول أسبوع ومنحتفظ بنسخة</td></tr>
+      <tr><td>التقنين بيطفي اللابتوب وقت جمع الداتا</td><td>اللابتوب على بطارية أو UPS، والـESP32 بيخزّن الداتا وبيبعتها بعدين</td></tr>
+      <tr><td>التوفير طلع أقل من 20%</td><td>منعرض الرقم الحقيقي بصدق، ومنعدّل أرقام البيزنس عليه</td></tr>
+      <tr><td>لوحة التحكم عم تاخد وقت كتير</td><td>منبني أهم الصفحات بالأول، والتلميع بس بالشهر السادس</td></tr>
+      <tr><td>كتابة الأطروحة تتأجّل للآخر</td><td>كل واحد بيكتب قسمه أول بأول</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">12</span>شو لسّا ناقصنا</h2>
+  <p>في خمس معلومات ناقصة، وأرقام المصاري والمحاكي معتمدين عليهن.</p>
+  <ul class="checks">
+    <li>شرائح أسعار البيوت (كم kWh بكل شريحة وسعر الـkWh، لكل دورة شهرين)</li>
+    <li>فاتورة بيت حقيقية، وفاتورة ورشة إذا بتقدروا</li>
+    <li>مدينتنا: دراسة الـAI بتستعمل داتا طقس دمشق. هي مدينتنا؟</li>
+    <li>منظومة بيت نموذجية: حجم الألواح (kW)، حجم البطارية (kWh) ونوعها (ليثيوم ولا رصاص-أسيد)، وموديل الإنفرتر</li>
+    <li>أسامي أعضاء الفريق للقسم 8</li>
+  </ul>
+  <div class="callout"><strong>بلّشوا سجل الشبكة من هلق،</strong> قبل ما يوصل أي هاردوير. أبسط طريقة: اكتبوا الوقت كل ما إجت كهربا الدولة أو راحت. طريقة أحسن، أول ما تشتروا ESP32: شبكوه على بريزة جاية من كهربا الدولة بس، وخلّوه يبعت إشارة كل دقيقة؛ كل فجوة بالإشارات هي قطعة كهربا.</div>
+</section>
+
+</body>
+</html>

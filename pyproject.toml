@@ -1,0 +1,14 @@
+[project]
+name = "tawfeer"
+version = "0.1.0"
+description = "Tawfeer (توفير): AI that lowers the electricity bill of Syrian homes with solar and government electricity."
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyyaml>=6.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

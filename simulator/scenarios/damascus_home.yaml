@@ -1,0 +1,94 @@
+# A typical Damascus home with solar panels, a battery and government electricity.
+# All numbers marked GUESS are placeholders until the team confirms a real home's system and bill.
+
+name: damascus_home
+description: Typical Damascus home, 4.4 kW panels, 10 kWh lithium battery, rationed grid.
+
+location:
+  latitude: 33.51
+  longitude: 36.29
+  utc_offset_hours: 3          # Syria uses UTC+3 all year
+
+period:
+  start: "2024-01-01"
+  days: 30
+  step_minutes: 15
+
+seed: 1                        # same seed = exactly the same days (fair comparison)
+
+weather:
+  source: csv                  # csv = real Damascus weather; synthetic = clear-sky model + random clouds
+  path: data/weather/damascus_2022_2024.csv
+  sky: mixed                   # only used when source is synthetic: sunny / mixed / cloudy
+
+solar_panels:
+  rated_w: 4400                # GUESS: 8 panels x 550 W
+  derate: 0.80                 # dust, wiring, inverter losses
+
+battery:
+  capacity_wh: 10000           # GUESS: 10 kWh lithium (LiFePO4)
+  initial_soc: 0.5
+  min_soc: 0.15                # the inverter stops discharging below this
+  max_soc: 1.0
+  max_charge_w: 5000
+  max_discharge_w: 5000
+  charge_efficiency: 0.95
+  discharge_efficiency: 0.95
+
+grid:
+  charger_max_w: 2400          # GUESS: inverter charges from the grid at ~50 A x 48 V
+  pattern:                     # GUESS: Damascus rationing; replace with the team's real grid log (grid.log)
+    on_hours: 2
+    off_hours: 4
+    jitter_hours: 0.5
+    skip_probability: 0.10     # 10% of expected "on" periods never come
+  log: null                    # e.g. data/grid/damascus_log.csv (columns: start,end)
+
+important_devices:             # must stay on whenever needed
+  - name: fridge
+    power_w: 120               # average including compressor cycling
+  - name: router_and_chargers
+    power_w: 30
+  - name: lights
+    power_w: 180
+    windows: [[17.5, 23.5], [5.5, 7]]
+  - name: tv_and_laptops
+    power_w: 200
+    windows: [[19, 23.5]]
+  - name: daytime_use         # GUESS: TV, laptops, phone charging, fan during the day
+    power_w: 250
+    windows: [[8, 17]]
+  - name: kitchen             # GUESS: kettle, microwave, mixer (averaged over the hour)
+    power_w: 400
+    windows: [[7, 8], [13, 14.5], [19, 20]]
+
+flexible_devices:              # can be moved in time
+  - name: water_heater
+    power_w: 2000
+    hours_per_run: 2
+    earliest_hour: 6
+    deadline_hour: 23
+    preferred_hour: 19         # families usually heat water in the evening
+  - name: washing_machine
+    power_w: 500
+    hours_per_run: 1.5
+    every_days: 2
+    earliest_hour: 8
+    deadline_hour: 22
+    preferred_hour: 18
+  - name: water_pump
+    power_w: 750
+    hours_per_run: 1
+    earliest_hour: 6
+    deadline_hour: 22
+    preferred_hour: 20
+
+tariff:                        # PLACEHOLDER prices: replace with the real levels from a bill
+  placeholder: true
+  currency: SYP
+  cycle_days: 60
+  tiers:
+    - up_to_kwh: 300
+      price_per_kwh: 600
+    - up_to_kwh: null
+      price_per_kwh: 1400

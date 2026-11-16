@@ -1,0 +1,69 @@
+# Our physical 12V prototype, so the simulator can be compared with real measurements later.
+
+name: model_12v
+description: The 12V prototype - 20 W panel, 12 V 4.5 Ah lead-acid battery, laptop adapter as "grid".
+
+location:
+  latitude: 33.51
+  longitude: 36.29
+  utc_offset_hours: 3
+
+period:
+  start: "2024-01-01"
+  days: 7
+  step_minutes: 15
+
+seed: 1
+
+weather:
+  source: csv
+  path: data/weather/damascus_2022_2024.csv
+  sky: mixed
+
+solar_panels:
+  rated_w: 20
+  derate: 0.75                 # a PWM charge controller loses more than an MPPT inverter
+
+battery:
+  capacity_wh: 54              # 12 V x 4.5 Ah
+  initial_soc: 0.8
+  min_soc: 0.5                 # lead-acid: do not discharge below ~50%
+  max_soc: 1.0
+  max_charge_w: 16             # ~0.3 C for a 4.5 Ah SLA battery
+  max_discharge_w: 30
+  charge_efficiency: 0.90
+  discharge_efficiency: 0.95
+
+grid:
+  charger_max_w: 7             # XL4015 module limited to ~0.5 A
+  pattern:
+    on_hours: 2
+    off_hours: 4
+    jitter_hours: 0.5
+    skip_probability: 0.10
+  log: null
+
+important_devices:
+  - name: esp32_board          # the controller itself uses power all the time
+    power_w: 0.7
+  - name: led_lamp
+    power_w: 2.5
+    windows: [[17, 24], [0, 7]]
+
+flexible_devices:
+  - name: fan
+    power_w: 3
+    hours_per_run: 2
+    earliest_hour: 8
+    deadline_hour: 22
+    preferred_hour: 19
+
+tariff:
+  placeholder: true
+  currency: SYP
+  cycle_days: 60
+  tiers:
+    - up_to_kwh: 300
+      price_per_kwh: 600
+    - up_to_kwh: null
+      price_per_kwh: 1400
