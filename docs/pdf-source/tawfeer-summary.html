@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tawfeer — Project Summary</title>
+<style>
+  @font-face { font-family: "TawArabic"; src: url("file:///System/Library/Fonts/SFArabic.ttf"); font-weight: 100 900; }
+  :root {
+    --teal: #0E5A52; --teal-dark: #0A423C; --teal-tint: #EAF3F1;
+    --amber: #F2A516; --amber-dark: #C98306; --amber-tint: #FDF1D8;
+    --sand: #FBF6EC; --ink: #1C2B2A; --muted: #5E6E6C; --line: #D8E3E0;
+  }
+  @page {
+    size: A4;
+    margin: 20mm 18mm 18mm 18mm;
+    @top-left { content: "Tawfeer  ·  Project Summary"; font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; letter-spacing: 0.04em; }
+    @top-right { content: "November 2026"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
+    @bottom-right { content: counter(page); font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; }
+    @bottom-left { content: "Tawfeer  —  Smarter energy, smaller bills"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; } @top-right { content: none; }
+    @bottom-left { content: none; } @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 9.8pt; line-height: 1.5; color: var(--ink); background: #fff; }
+  [lang="ar"] { font-family: "TawArabic", "Geeza Pro", Arial, sans-serif; }
+
+  /* Cover */
+  .cover { position: relative; width: 210mm; height: 297mm; background: var(--teal); color: #fff; padding: 26mm 22mm 22mm; overflow: hidden; break-after: page; }
+  .cover .glow { position: absolute; right: -60mm; top: -50mm; width: 170mm; height: 170mm; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,165,22,0.38) 0%, rgba(242,165,22,0.10) 45%, rgba(242,165,22,0) 70%); }
+  .cover .rings { position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm; }
+  .brand-row { display: flex; align-items: center; gap: 6mm; position: relative; }
+  .brand-row .sym { width: 32mm; height: 32mm; }
+  .brand-row .divider { width: 0.6mm; height: 27mm; background: rgba(251,246,236,0.55); border-radius: 1mm; }
+  .wordmark { font-size: 36pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1; color: #FBF6EC; margin-top: 1mm; }
+  .wordmark-ar { font-family: "TawArabic", "Geeza Pro", sans-serif; font-size: 40pt; font-weight: 800; color: #FBF6EC; line-height: 1.15; text-align: left; }
+  .tagline { margin-top: 12mm; font-size: 14pt; color: rgba(255,255,255,0.86); position: relative; }
+  .tagline .ar { display: block; text-align: left; margin-top: 1mm; font-size: 13pt; color: rgba(255,255,255,0.7); }
+  .cover .rule { width: 18mm; height: 1.4mm; background: var(--amber); border-radius: 1mm; margin: 30mm 0 8mm; position: relative; }
+  .cover h1 { font-size: 34pt; line-height: 1.08; margin: 0; font-weight: 700; position: relative; }
+  .cover .sub { font-size: 13pt; line-height: 1.45; margin-top: 6mm; max-width: 140mm; color: rgba(255,255,255,0.88); position: relative; }
+  .cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 9.5pt; color: rgba(255,255,255,0.78); border-top: 0.3mm solid rgba(255,255,255,0.25); padding-top: 5mm; }
+  .cover .foot strong { color: #fff; display: block; font-size: 10.5pt; }
+
+  /* Body */
+  .page-break { break-before: page; }
+  h2 { display: flex; align-items: center; gap: 3mm; font-size: 15pt; color: var(--teal-dark); margin: 8mm 0 3mm; break-after: avoid; }
+  section > h2:first-child { margin-top: 0; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 8mm; height: 8mm; border-radius: 2.2mm;
+    background: var(--amber); color: var(--teal-dark); font-size: 10.5pt; font-weight: 700; flex: none; }
+  h3 { font-size: 10.8pt; color: var(--teal); margin: 4.5mm 0 1.8mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  .lead { font-size: 10.8pt; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin: 0 0 1.2mm; }
+  strong { color: var(--teal-dark); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 8.9pt; line-height: 1.4; }
+  th { text-align: left; background: var(--teal); color: #fff; font-weight: 600; padding: 2mm 2.4mm; }
+  th:first-child { border-top-left-radius: 1.6mm; }
+  th:last-child { border-top-right-radius: 1.6mm; }
+  td { padding: 1.8mm 2.4mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #F6FAF9; }
+  tr { break-inside: avoid; }
+  tr.hl td { background: var(--amber-tint) !important; }
+  table.small { font-size: 8.3pt; }
+  table.small td, table.small th { padding: 1.6mm 2mm; }
+
+  .callout { border-left: 1.2mm solid var(--amber); background: var(--sand); padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 2mm 0 4mm; break-inside: avoid; }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-tint); }
+  .note { font-size: 8.4pt; color: var(--muted); }
+
+  .glance-head { display: flex; align-items: center; gap: 4mm; margin-bottom: 5mm; }
+  .glance-head img { width: 14mm; height: 14mm; }
+  .glance-head .t { font-size: 20pt; font-weight: 700; color: var(--teal-dark); line-height: 1.1; }
+  .glance-head .s { color: var(--muted); font-size: 9.5pt; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 2mm; }
+  .tile { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 3.2mm; background: #fff; }
+  .tile .big { font-size: 18pt; font-weight: 700; color: var(--teal); line-height: 1.1; }
+  .tile .big.amber { color: var(--amber-dark); }
+  .tile .lbl { font-size: 8.3pt; color: var(--muted); margin-top: 1mm; line-height: 1.35; }
+
+  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .way { background: var(--teal-tint); border-radius: 2.4mm; padding: 3.2mm; break-inside: avoid; }
+  .way .k { display: inline-flex; width: 6mm; height: 6mm; border-radius: 1.6mm; background: var(--teal); color: #fff; font-weight: 700;
+    font-size: 9pt; align-items: center; justify-content: center; margin-bottom: 1.5mm; }
+  .way .h { font-weight: 700; color: var(--teal-dark); font-size: 9.3pt; line-height: 1.3; margin-bottom: 1mm; }
+  .way .d { font-size: 8.3pt; color: var(--muted); line-height: 1.38; }
+
+  .figure { margin: 2mm 0 3mm; break-inside: avoid; }
+  .figure svg, .figure img { width: 100%; height: auto; display: block; }
+  .figure .cap { font-size: 8.4pt; color: var(--muted); margin-top: 1.5mm; }
+
+  .formula { text-align: center; font: italic 11.5pt "Times New Roman", Times, serif; background: var(--sand); border-radius: 2mm; padding: 3.2mm; margin: 1mm 0 3mm; }
+  .formula sub { font-size: 7.5pt; font-style: normal; }
+
+  .loop { list-style: none; padding: 0; margin: 2mm 0 4mm; counter-reset: s; }
+  .loop li { position: relative; padding: 0 0 0 9mm; margin: 0 0 2.2mm; counter-increment: s; }
+  .loop li::before { content: counter(s); position: absolute; left: 0; top: -0.2mm; width: 6mm; height: 6mm; border-radius: 50%;
+    background: var(--amber); color: var(--teal-dark); font-weight: 700; font-size: 8.8pt; display: flex; align-items: center; justify-content: center; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 3.5mm 4mm; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .card ul:last-child, .card p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="glow"></div>
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+  </svg>
+  <div class="brand-row">
+    <img class="sym" src="../brand/tawfeer-symbol-reversed.svg" alt="Tawfeer logo">
+    <div class="divider"></div>
+    <div>
+      <div class="wordmark-ar" lang="ar" dir="rtl">توفير</div>
+      <div class="wordmark">Tawfeer</div>
+    </div>
+  </div>
+  <div class="tagline">
+    Smarter energy, smaller bills
+    <span class="ar" lang="ar" dir="rtl">طاقة أذكى، فاتورة أقل</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Project Summary</h1>
+  <div class="sub">An AI system that lowers the electricity bill of Syrian homes that use both solar power and government electricity, by deciding when to use the sun, the battery and the grid.</div>
+  <div class="foot">
+    <div><strong>University graduation project</strong>Team of 4 · Damascus</div>
+    <div style="text-align:right"><strong>Approach, system and AI</strong>November 2026</div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: problem + approach ============ -->
+<section>
+  <div class="glance-head">
+    <img src="../brand/tawfeer-app-icon.svg" alt="">
+    <div><div class="t">Tawfeer in one page</div><div class="s">The problem and how we improve it</div></div>
+  </div>
+
+  <p class="lead">Many Syrian homes have solar panels, a battery and government electricity that comes for a few hours at changing times. They still take a lot of energy from the grid, because the battery is filled from the grid even when tomorrow's free sun could fill it. Tawfeer measures the home, predicts the next 24 hours with AI, and decides <strong>when to use the sun, the battery and the grid</strong>, so the home takes less from the grid without losing comfort.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">15 min</div><div class="lbl">A new 24-hour plan is made every 15 minutes</div></div>
+    <div class="tile"><div class="big">5</div><div class="lbl">AI models, plus a planner that finds the cheapest plan</div></div>
+    <div class="tile"><div class="big amber">0</div><div class="lbl">Important devices turned off. Comfort always comes first.</div></div>
+    <div class="tile"><div class="big">12V</div><div class="lbl">Safe working model of a Syrian home, with real sensors</div></div>
+  </div>
+
+  <h2><span class="num">1</span>The problem</h2>
+  <p>To be ready for power cuts, home inverters charge the battery fully from the grid every time electricity comes. When the sun rises the next morning, the battery is already full, so the panels' free energy has nowhere to go and is lost. On top of this, bills go up in price levels, and heavy devices such as the water heater usually run in the evening, when there is no sun.</p>
+  <div class="callout">
+    <strong>First result from our simulator.</strong> We simulated a typical Damascus home with today's settings, using real Damascus weather. In July the home <strong>wasted 71% of its free solar energy</strong>, yet still took 263 kWh from the grid, and <strong>78% of that was only to charge the battery</strong>. In January it wasted 62% of its sun.
+    <div class="note" style="margin-top:1.5mm">The home's system and devices are our estimates until we measure real homes.</div>
+  </div>
+
+  <h2><span class="num">2</span>Our approach: 4 ways to use less grid</h2>
+  <div class="ways">
+    <div class="way"><div class="k">1</div><div class="h">Charge only what is needed</div><div class="d">Tomorrow is sunny, so charge the battery to 40% tonight, not 100%. The sun does the rest.</div></div>
+    <div class="way"><div class="k">2</div><div class="h">Move heavy devices to the sun</div><div class="d">Run the water heater, washing machine and pump at noon from free sun.</div></div>
+    <div class="way"><div class="k">3</div><div class="h">Stay in the cheaper price level</div><div class="d">Use less grid when the cycle gets close to a more expensive level.</div></div>
+    <div class="way"><div class="k">4</div><div class="h">Never waste sun</div><div class="d">Keep room in the battery at noon, so the sun is stored, not lost.</div></div>
+  </div>
+  <p><strong>Rule that never changes:</strong> important devices (lights, fridge, router, medical devices) always stay on. The improvement comes only from smart charging and from moving flexible devices in time. Every decision is saved with a simple reason, for example: <em>“Water heater moved to 12:00. Sun expected at noon. Saves about 2 kWh of grid energy.”</em></p>
+</section>
+
+<!-- ============ PAGE 3: system + flow ============ -->
+<section class="page-break">
+  <h2><span class="num">3</span>The system and how it works</h2>
+  <div class="figure">
+    <svg viewBox="0 0 760 256" role="img" aria-label="System overview" font-size="13" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA5A1"/></marker>
+      </defs>
+      <g fill="none" stroke="#8FA5A1" stroke-width="1.4">
+        <path d="M172 60H212" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <path d="M360 60H400" marker-end="url(#arw)"/>
+        <path d="M548 60H588" marker-end="url(#arw)"/>
+        <path d="M474 96V168" marker-end="url(#arw)"/>
+        <path d="M286 168V96" marker-end="url(#arw)"/>
+        <path d="M400 204H360" marker-end="url(#arw)"/>
+        <path d="M212 204H172" marker-end="url(#arw)"/>
+        <path d="M588 204H548" marker-end="url(#arw)"/>
+      </g>
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1.3">
+        <rect x="24" y="24" width="148" height="72" rx="8"/>
+        <rect x="212" y="24" width="148" height="72" rx="8"/>
+        <rect x="400" y="24" width="148" height="72" rx="8"/>
+        <rect x="588" y="24" width="148" height="72" rx="8"/>
+        <rect x="24" y="168" width="148" height="72" rx="8"/>
+        <rect x="400" y="168" width="148" height="72" rx="8"/>
+        <rect x="588" y="168" width="148" height="72" rx="8"/>
+      </g>
+      <rect x="212" y="168" width="148" height="72" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="2"/>
+      <g fill="#1C2B2A" font-weight="600">
+        <text x="36" y="48">12V home model</text>
+        <text x="224" y="48">ESP32</text>
+        <text x="412" y="48">Backend</text>
+        <text x="600" y="48">Dashboard</text>
+        <text x="36" y="192">Model 4</text>
+        <text x="224" y="192">Planner (PuLP)</text>
+        <text x="412" y="192">Models 1–3 and 5</text>
+        <text x="600" y="192">Weekly learning</text>
+      </g>
+      <g fill="#5E6E6C" font-size="11.5">
+        <text x="36" y="64">sun, grid, battery,</text><text x="36" y="80">LED and fan</text>
+        <text x="224" y="64">reads 5 sensors,</text><text x="224" y="80">switches devices</text>
+        <text x="412" y="64">FastAPI server +</text><text x="412" y="80">PostgreSQL</text>
+        <text x="600" y="64">energy, AI</text><text x="600" y="80">decisions, reasons</text>
+        <text x="36" y="208">fast XGBoost copy</text><text x="36" y="224">of the planner</text>
+        <text x="412" y="208">predict sun, use,</text><text x="412" y="224">battery, grid</text>
+        <text x="600" y="208">retrains on this</text><text x="600" y="224">home’s own data</text>
+        <text x="482" y="136">data</text>
+        <text x="294" y="136">decision + reason</text>
+      </g>
+      <g fill="#1C2B2A" font-size="11.5">
+        <text x="224" y="208">cheapest 24-hour</text><text x="224" y="224">plan, every 15 min</text>
+      </g>
+    </svg>
+    <div class="cap">System overview: one loop every 15 minutes. The same decision code runs in the simulator and in the real system, so what we test on the computer is exactly what controls the real devices.</div>
+  </div>
+
+  <h3>The loop, every 15 minutes</h3>
+  <ol class="loop">
+    <li><strong>Measure.</strong> The ESP32 reads its sensors every second (solar, battery, home use, grid, light, temperature) and sends them to the backend every 5 seconds.</li>
+    <li><strong>Predict.</strong> Four AI models predict the next 24 hours: solar power, home use, battery state and the chance of grid electricity in each hour.</li>
+    <li><strong>Plan.</strong> The planner builds the cheapest 24-hour plan from these predictions, with the price levels and all the safety limits.</li>
+    <li><strong>Act.</strong> Only the first step of the plan is applied: how much to charge from the grid, and which flexible devices run now. The ESP32 switches them.</li>
+    <li><strong>Repeat.</strong> 15 minutes later everything is measured and planned again, so mistakes in the predictions are corrected quickly.</li>
+    <li><strong>Learn.</strong> Every week each model retrains on the home's own new data, so it learns that home's grid times and habits.</li>
+  </ol>
+
+  <h3>The parts and the technology</h3>
+  <table class="small">
+    <thead><tr><th style="width:19%">Part</th><th>What it does</th><th style="width:31%">Technology</th></tr></thead>
+    <tbody>
+      <tr><td><strong>12V home model</strong></td><td>A small, safe copy of a Syrian home: solar panel, battery, “grid” with power cuts, an important and a flexible device</td><td>20W panel, 12V battery, laptop adapter as the grid, relay for power cuts</td></tr>
+      <tr><td><strong>ESP32 firmware</strong></td><td>Reads sensors, switches devices, keeps its own safety rules if the laptop or Wi-Fi stops</td><td>C++ (PlatformIO); INA219, BH1750, BME280, DS18B20 sensors</td></tr>
+      <tr><td><strong>Backend + database</strong></td><td>Receives and stores all data, runs the AI and the planner, sends commands back</td><td>Python, FastAPI, PostgreSQL</td></tr>
+      <tr><td><strong>AI + planner</strong></td><td>5 models predict and decide; the planner finds the cheapest plan</td><td>Moirai, MOMENT, TimesFM, XGBoost, SHAP; PuLP</td></tr>
+      <tr><td><strong>Simulator</strong></td><td>A computer copy of a full-size Damascus home, used to test every decision fairly before the real hardware</td><td>Python, real Damascus weather 2022–2024 (Open-Meteo)</td></tr>
+      <tr><td><strong>Dashboard</strong></td><td>Shows live energy, the AI's decisions and their reasons</td><td>React + TypeScript</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PAGE 4: AI ============ -->
+<section class="page-break">
+  <h2><span class="num">4</span>The AI models</h2>
+  <p>Models 1, 2, 3 and 5 <strong>predict</strong>; the planner and Model 4 <strong>decide</strong>. Three of the models are recent time-series foundation models: they are pre-trained on large amounts of data, so they work from day one and get better as the home's own data grows.</p>
+  <table class="small">
+    <thead><tr><th style="width:3%">#</th><th style="width:21%">Model</th><th style="width:22%">Job</th><th style="width:30%">Main inputs</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Solar forecast</strong><br>Moirai (Salesforce)</td><td>Solar power for the next 24 hours</td><td>Last 72 h of solar power, light, temperature, humidity, cloud forecast, sunrise and sunset</td><td>24 hourly values, with a low–high range</td></tr>
+      <tr><td>2</td><td><strong>Home use forecast</strong><br>MOMENT (CMU)</td><td>The home's use for the next 24 hours; flags strange use</td><td>Last 7 days of use, hour, weekend, holidays, temperature, grid on now</td><td>24 hourly values</td></tr>
+      <tr><td>3</td><td><strong>Battery safety</strong><br>TimesFM + XGBoost</td><td>Battery state 30 minutes ahead</td><td>Voltage, current, battery temperature, charge level</td><td>SAFE / WARNING / CRITICAL, and the charge level in 1 hour</td></tr>
+      <tr><td>4</td><td><strong>Decision engine</strong><br>XGBoost</td><td>A fast learned copy of the planner</td><td>Outputs of models 1, 2, 3, 5 and time</td><td>Energy source and which devices run</td></tr>
+      <tr><td>5</td><td><strong>Grid times</strong><br>XGBoost</td><td>When government electricity will come</td><td>Hour, weekday, last 7 days of grid times, time since the last cut</td><td>Chance of grid in each of the next 24 hours</td></tr>
+    </tbody>
+  </table>
+  <p>Each model is compared with a simple baseline (for example “tomorrow is like today”), to show in numbers that the AI really helps.</p>
+
+  <h3>The planner</h3>
+  <p>The planner (linear optimisation with PuLP) looks at all 24 hours together and chooses, for each 15 minutes, how much to charge from the grid and when to run each flexible device. Its goal:</p>
+  <div class="formula">min &nbsp;Σ<sub>t</sub> [ α · Cost<sub>grid</sub>(t) + β · Wear<sub>battery</sub>(t) + γ · Discomfort(t) ]</div>
+  <p>It must respect: energy in equals energy out at every step; the battery stays within its safe limits; important devices are never turned off; flexible devices finish before their deadline. Grid cost uses the real price levels of the 2-month bill.</p>
+
+  <div class="two">
+    <div class="card">
+      <h3>How the models work together</h3>
+      <ul>
+        <li>The planner is the main decision maker.</li>
+        <li>Model 4 learns from the planner's choices. It runs in milliseconds, so it can run on the ESP32 itself when the laptop or Wi-Fi is down.</li>
+        <li>Model 3 can always overrule: if the battery is in WARNING or CRITICAL, safety comes before saving.</li>
+        <li>SHAP values explain the XGBoost decisions in simple words.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Learning and safety nets</h3>
+      <ul>
+        <li><strong>Every week</strong> the models retrain on the home's own data. A new version replaces the old one only if it predicts better on the last days.</li>
+        <li>A model fails → the planner uses the simple baseline prediction.</li>
+        <li>The planner fails → simple fixed rules take over.</li>
+        <li>No laptop or Wi-Fi → the ESP32 uses Model 4 or its own safety rules.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5: measuring the improvement ============ -->
+<section class="page-break">
+  <h2><span class="num">5</span>How we measure the improvement</h2>
+  <p>The main question: <strong>how much less grid energy, and how much smaller a bill, does the AI give compared with how a normal Syrian home works today?</strong> To be fair, every method faces exactly the same sun, family use and power cuts. So the main comparison runs in the simulator, on a full-size Damascus home with real weather. The 12V model checks that the simulator is realistic, and shows the system working live.</p>
+
+  <h3>The 5 levels we compare</h3>
+  <table>
+    <thead><tr><th style="width:8%">Level</th><th>Method</th><th style="width:38%">What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Normal home today: charge the battery fully from the grid whenever it comes</td><td>The starting point</td></tr>
+      <tr><td>2</td><td>Planner with simple guesses (“tomorrow is like today”)</td><td>How much smart planning alone improves</td></tr>
+      <tr class="hl"><td>3</td><td>Planner with the AI predictions</td><td>How much the AI adds on top: <strong>our main result</strong></td></tr>
+      <tr><td>3b</td><td>Model 4, the fast learned copy of the planner</td><td>How close a fast model gets to the planner</td></tr>
+      <tr><td>4</td><td>Planner that knows the future exactly</td><td>The best possible result (impossible in real life)</td></tr>
+    </tbody>
+  </table>
+  <p>Each level runs on summer and winter months, sunny and cloudy weeks, and many different power-cut patterns. We report the averages, never one lucky week.</p>
+
+  <h3>What we measure</h3>
+  <p>Grid energy and the bill per 2-month cycle (the main result); solar energy wasted; important-device uptime, which must never be lower than in a normal home; delay of flexible devices; lowest battery level and battery cycles; and the prediction errors of each model, week by week.</p>
+
+  <h3>The starting point, already measured</h3>
+  <p>The simulator is built and tested, and Level 1 is already running. The chart shows one simulated July for a normal home: every day, a large part of the sun is wasted (below zero), while the battery is still charged from the grid (light grey). This gap is what Tawfeer is designed to close.</p>
+  <div class="figure">
+    <img src="summary_july_daily.png" alt="Daily energy of a normal Damascus home in July, simulated">
+    <div class="cap">Level 1, a normal home in July (simulated, real Damascus weather). Below zero: sun wasted. Light grey: grid energy used only to charge the battery.</div>
+  </div>
+</section>
+
+</body>
+</html>
