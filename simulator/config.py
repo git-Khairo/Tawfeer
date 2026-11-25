@@ -62,6 +62,9 @@ class Scenario:
     important_devices: tuple[ImportantDevice, ...]
     flexible_devices: tuple[FlexibleDevice, ...]
     tariff: Tariff
+    grid_max_w: float | None = None  # most power the grid can give in total (home + charging); None = no limit
+    grid_charger_efficiency: float = 1.0  # share of the metered grid energy that reaches the battery
+    grid_loads_via_charger: bool = False  # True = devices get grid power only through the charger (12V model)
 
     @property
     def step_hours(self) -> float:
@@ -86,6 +89,10 @@ class Scenario:
             raise ValueError("grid needs a 'pattern' or a 'log'.")
         if self.grid_charger_max_w < 0:
             raise ValueError("grid.charger_max_w cannot be negative.")
+        if self.grid_max_w is not None and self.grid_max_w <= 0:
+            raise ValueError("grid.max_w must be positive (or left out for no limit).")
+        if not 0 < self.grid_charger_efficiency <= 1:
+            raise ValueError("grid.charger_efficiency must be in (0, 1].")
         names = [d.name for d in self.important_devices] + [d.name for d in self.flexible_devices]
         if len(names) != len(set(names)):
             raise ValueError("Device names must be unique.")
@@ -120,6 +127,9 @@ def scenario_from_dict(data: dict[str, Any], **overrides: Any) -> Scenario:
         ),
         flexible_devices=tuple(FlexibleDevice(**d) for d in data.get("flexible_devices", [])),
         tariff=Tariff.from_dict(data["tariff"]),
+        grid_max_w=float(grid["max_w"]) if grid.get("max_w") is not None else None,
+        grid_charger_efficiency=float(grid.get("charger_efficiency", 1.0)),
+        grid_loads_via_charger=bool(grid.get("loads_via_charger", False)),
     )
     clean = {k: v for k, v in overrides.items() if v is not None}
     if "start" in clean:

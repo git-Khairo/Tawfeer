@@ -1,7 +1,7 @@
 # Our physical 12V prototype, so the simulator can be compared with real measurements later.
 
 name: model_12v
-description: The 12V prototype - 20 W panel, 12 V 4.5 Ah lead-acid battery, laptop adapter as "grid".
+description: The 12V prototype - 20 W panel, 12 V 7 Ah lead-acid battery, laptop adapter as "grid".
 
 location:
   latitude: 33.51
@@ -23,19 +23,24 @@ weather:
 solar_panels:
   rated_w: 20
   derate: 0.75                 # a PWM charge controller loses more than an MPPT inverter
+  temp_coeff_per_c: 0.0        # with PWM the panel works near its short-circuit current, which heat hardly
+                               # changes; the derate above already covers the PWM loss
 
 battery:
-  capacity_wh: 54              # 12 V x 4.5 Ah
+  capacity_wh: 84              # 12 V x 7 Ah (4.5 Ah could not keep the lamp and the ESP32 on through a night)
   initial_soc: 0.8
   min_soc: 0.5                 # lead-acid: do not discharge below ~50%
   max_soc: 1.0
-  max_charge_w: 16             # ~0.3 C for a 4.5 Ah SLA battery
+  max_charge_w: 25             # ~0.3 C for a 7 Ah SLA battery
   max_discharge_w: 30
   charge_efficiency: 0.90
   discharge_efficiency: 0.95
 
 grid:
-  charger_max_w: 7             # XL4015 module limited to ~0.5 A
+  charger_max_w: 7             # XL4015 module limited to ~0.5 A (power on the battery side)
+  max_w: 7                     # all "grid" power goes through the same XL4015: devices first, the rest charges
+  loads_via_charger: true      # devices get grid power only through the XL4015: charger on or off, nothing else
+  charger_efficiency: 0.87     # XL4015 loss + diode drop: the grid INA219 (19 V side) counts ~15% more
   pattern:
     on_hours: 2
     off_hours: 4
@@ -46,8 +51,10 @@ grid:
 important_devices:
   - name: esp32_board          # the controller itself uses power all the time
     power_w: 0.7
-  - name: led_lamp
-    power_w: 2.5
+  - name: standby_use          # GUESS: charge controller, LM2596 and module LEDs; measure once built
+    power_w: 0.15
+  - name: led_lamp             # 1 W, not more: from ~1.5 W the battery reaches its 50% floor on some long
+    power_w: 1.0               # winter cuts (tested on 80 months of power-cut patterns)
     windows: [[17, 24], [0, 7]]
 
 flexible_devices:
@@ -58,9 +65,10 @@ flexible_devices:
     deadline_hour: 22
     preferred_hour: 19
 
-tariff:
-  placeholder: true
-  currency: SYP
+tariff:                        # same levels as the full-size home; the 12V model never reaches 300 kWh,
+                               # so the price levels only matter for the full-size home
+  placeholder: false
+  currency: old SYP
   cycle_days: 60
   tiers:
     - up_to_kwh: 300

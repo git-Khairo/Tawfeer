@@ -1,8 +1,12 @@
-# A typical Damascus home with solar panels, a battery and government electricity.
+# An example Damascus home with solar panels, a battery and government electricity.
 # All numbers marked GUESS are placeholders until the team confirms a real home's system and bill.
+# LIGHT USE: no air conditioner and no electric room heater, and the same devices all year. It uses about
+# 15-16 kWh a day, so its bill is about 0.55-0.75 million old SYP per cycle (higher in winter), far below
+# the 2-3 million the owner reports for a typical home. Calibrate the devices to a real bill (kWh per cycle) before
+# calling it "typical".
 
 name: damascus_home
-description: Typical Damascus home, 4.4 kW panels, 10 kWh lithium battery, rationed grid.
+description: Example Damascus home (light use), 4.4 kW panels, 10 kWh lithium battery, rationed grid.
 
 location:
   latitude: 33.51
@@ -36,8 +40,12 @@ battery:
   discharge_efficiency: 0.95
 
 grid:
-  charger_max_w: 2400          # GUESS: inverter charges from the grid at ~50 A x 48 V
-  pattern:                     # GUESS: Damascus rationing; replace with the team's real grid log (grid.log)
+  charger_max_w: 2400          # GUESS: inverter charges from the grid at ~45 A x ~53 V (LiFePO4 charging voltage)
+  charger_efficiency: 0.92     # GUESS: AC-to-DC charger loss; the meter counts it, the battery does not get it
+  # max_w: null                # most power the grid connection can give (home + charging); leave out = no limit
+  pattern:                     # GUESS: Damascus late 2025 (about 7 h a day). Reports for 2026 show longer
+                               # periods and more hours, which change some results. Replace with the team's
+                               # real grid log (grid.log) as soon as it covers a few weeks.
     on_hours: 2
     off_hours: 4
     jitter_hours: 0.5
@@ -45,6 +53,8 @@ grid:
   log: null                    # e.g. data/grid/damascus_log.csv (columns: start,end)
 
 important_devices:             # must stay on whenever needed
+  - name: inverter_self_use    # GUESS: a 5 kVA inverter uses ~30-50 W even with no load
+    power_w: 40
   - name: fridge
     power_w: 120               # average including compressor cycling
   - name: router_and_chargers
@@ -76,6 +86,7 @@ flexible_devices:              # can be moved in time
     earliest_hour: 8
     deadline_hour: 22
     preferred_hour: 18
+    interruptible: false       # a washing programme cannot be paused and continued later
   - name: water_pump
     power_w: 750
     hours_per_run: 1
@@ -83,9 +94,13 @@ flexible_devices:              # can be moved in time
     deadline_hour: 22
     preferred_hour: 20
 
-tariff:                        # PLACEHOLDER prices: replace with the real levels from a bill
-  placeholder: true
-  currency: SYP
+tariff:                        # Official household price levels since 1 Nov 2025 (Ministry of Energy decision,
+                               # 30 Oct 2025; SANA, 15 Aug 2026: 6 and 14 new SYP). Written here in OLD pounds
+                               # (100 old = 1 new since 1 Jan 2026), like the owner's bill figures.
+                               # Still to confirm from a real bill: only the kWh above 300 cost 1,400 (as
+                               # modelled), or the whole bill. Homes without a meter are billed 400 kWh.
+  placeholder: false
+  currency: old SYP
   cycle_days: 60
   tiers:
     - up_to_kwh: 300

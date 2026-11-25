@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import zlib
 from dataclasses import dataclass
 
 import numpy as np
@@ -35,6 +36,7 @@ class FlexibleDevice:
     deadline_hour: float  # job must be finished by this hour (can be > 24 = next day)
     preferred_hour: float  # when the family normally starts it
     every_days: int = 1  # 1 = every day, 2 = every second day, ...
+    interruptible: bool = True  # False = once started it runs to the end (e.g. a washing machine programme)
 
     def __post_init__(self) -> None:
         if self.power_w <= 0 or self.hours_per_run <= 0 or self.every_days < 1:
@@ -60,6 +62,7 @@ class Job:
     earliest: pd.Timestamp
     deadline: pd.Timestamp
     preferred_start: pd.Timestamp
+    interruptible: bool = True
     done_wh: float = 0.0
     first_run: pd.Timestamp | None = None
     finished: pd.Timestamp | None = None
@@ -68,14 +71,23 @@ class Job:
     def remaining_wh(self) -> float:
         return max(0.0, self.energy_wh - self.done_wh)
 
+    @property
+    def must_continue(self) -> bool:
+        """A job that cannot be paused has started and is not finished yet."""
+        return not self.interruptible and self.first_run is not None and self.remaining_wh > 1e-6
+
 
 def important_load_w(
     devices: tuple[ImportantDevice, ...],
     index: pd.DatetimeIndex,
-    rng: np.random.Generator,
+    seed: int,
     daily_variation: float = 0.10,
 ) -> np.ndarray:
-    """Power needed by the important devices at every step (W), with a little day-to-day variation."""
+    """Power needed by the important devices at every step (W), with a little day-to-day variation.
+
+    Each device has its own random numbers (from the seed and its name), so adding a device or making
+    the run longer does not change the other devices or the earlier days.
+    """
     hour = (index.hour + index.minute / 60.0).to_numpy()
     day_codes, days = pd.factorize(index.normalize())
     total = np.zeros(len(index))
@@ -83,6 +95,7 @@ def important_load_w(
         on = np.zeros(len(index), dtype=bool)
         for start, end in dev.windows:
             on |= (hour >= start) & (hour < end)
+        rng = np.random.default_rng([seed, zlib.crc32(dev.name.encode("utf-8"))])
         factor = rng.uniform(1 - daily_variation, 1 + daily_variation, len(days))[day_codes]
         total += dev.power_w * on * factor
     return total
@@ -109,6 +122,7 @@ def make_jobs(devices: tuple[FlexibleDevice, ...], start: pd.Timestamp, days: in
                     earliest=day_start + pd.Timedelta(hours=dev.earliest_hour),
                     deadline=deadline,
                     preferred_start=day_start + pd.Timedelta(hours=dev.preferred_hour),
+                    interruptible=dev.interruptible,
                 )
             )
     return jobs

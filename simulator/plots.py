@@ -13,6 +13,7 @@ import pandas as pd  # noqa: E402
 
 TEAL, TEAL_DARK, SUN, SAND = "#0E5A52", "#0A423C", "#F2A516", "#FBF6EC"
 GRID_GREY, GRID_ON_BG, WASTE = "#5E6E6C", "#E3EEEC", "#F7D58C"
+SUN_LIGHT, GRID_LIGHT = "#F8C966", "#A9BCB8"
 
 plt.rcParams.update({
     "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
@@ -48,20 +49,27 @@ def plot_days(log: pd.DataFrame, path: Path, title: str, start: pd.Timestamp | N
     return _save(fig, path)
 
 
-def plot_daily_energy(log: pd.DataFrame, step_hours: float, path: Path, title: str) -> Path:
-    """One bar per day: where the home's energy came from, and how much sun was wasted."""
-    kwh = (log[["solar_to_home_w", "battery_to_home_w", "grid_to_home_w", "grid_to_battery_w", "solar_wasted_w"]]
+def plot_daily_energy(log: pd.DataFrame, step_hours: float, path: Path, title: str,
+                      figsize: tuple[float, float] = (11, 4.2)) -> Path:
+    """One bar per day: where the energy came from (sun used, grid), and below zero the sun that was wasted.
+
+    Battery-to-home is not stacked, because that energy already came from the sun or the grid earlier;
+    stacking it as well would count it twice.
+    """
+    kwh = (log[["solar_to_home_w", "solar_to_battery_w", "grid_to_home_w", "grid_w", "solar_wasted_w"]]
            .resample("D").sum() * step_hours / 1000)
-    fig, ax = plt.subplots(figsize=(11, 4.2))
+    kwh["grid_to_battery_w"] = kwh.grid_w - kwh.grid_to_home_w  # billed energy for charging, with the charger's loss
+    fig, ax = plt.subplots(figsize=figsize)
     x = kwh.index
     w = 0.8
     ax.bar(x, kwh.solar_to_home_w, w, color=SUN, label="Sun → home")
-    ax.bar(x, kwh.battery_to_home_w, w, bottom=kwh.solar_to_home_w, color=TEAL, label="Battery → home")
-    b2 = kwh.solar_to_home_w + kwh.battery_to_home_w
+    ax.bar(x, kwh.solar_to_battery_w, w, bottom=kwh.solar_to_home_w, color=SUN_LIGHT, label="Sun → battery")
+    b2 = kwh.solar_to_home_w + kwh.solar_to_battery_w
     ax.bar(x, kwh.grid_to_home_w, w, bottom=b2, color=GRID_GREY, label="Grid → home (billed)")
     b3 = b2 + kwh.grid_to_home_w
-    ax.bar(x, kwh.grid_to_battery_w, w, bottom=b3, color="#A9BCB8", label="Grid → battery (billed)")
-    ax.bar(x, -kwh.solar_wasted_w, w, color=WASTE, label="Sun wasted (below zero)")
+    ax.bar(x, kwh.grid_to_battery_w, w, bottom=b3, color=GRID_LIGHT, label="Grid → battery (billed)")
+    ax.bar(x, -kwh.solar_wasted_w, w, color=WASTE, hatch="////", edgecolor="#E0A93A", linewidth=0,
+           label="Sun wasted (below zero)")
     ax.axhline(0, color="#B8C6C3", linewidth=0.8)
     ax.set_ylabel("Energy per day (kWh)")
     ax.set_title(title, loc="left")

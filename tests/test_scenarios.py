@@ -48,3 +48,26 @@ def test_bad_scenarios_are_rejected(scenario_dict, change):
     change(scenario_dict)
     with pytest.raises(ValueError):
         scenario_from_dict(scenario_dict)
+
+
+def test_weather_file_must_cover_the_start():
+    path = REPO_ROOT / "simulator" / "scenarios" / "damascus_home.yaml"
+    sc = load_scenario(path, start="2021-12-30", days=3)
+    with pytest.raises(ValueError, match="covers"):
+        Simulator(sc, NormalHomeController()).run()
+
+
+def test_temperature_is_not_shifted_but_sunlight_is():
+    import pandas as pd
+
+    from simulator.solar import load_weather_csv
+
+    path = REPO_ROOT / "data" / "weather" / "damascus_2022_2024.csv"
+    raw = pd.read_csv(path, parse_dates=["time"]).set_index("time")
+    index = pd.date_range("2024-07-01", periods=96, freq="15min")
+    w = load_weather_csv(path, index, 0.25)
+    t0, t1 = raw.loc["2024-07-01 00:00", "temp_c"], raw.loc["2024-07-01 01:00", "temp_c"]
+    assert w.temp_c.iloc[0] == pytest.approx(t0 + (t1 - t0) * 7.5 / 60)  # 00:07:30, between 00:00 and 01:00
+    g7, g8 = raw.loc["2024-07-01 08:00", "gti_wm2"], raw.loc["2024-07-01 09:00", "gti_wm2"]
+    # the 08:00-08:15 step sits between the hour means centred at 07:30 and 08:30
+    assert w.irradiance_wm2.iloc[32] == pytest.approx(g7 + (g8 - g7) * 37.5 / 60)

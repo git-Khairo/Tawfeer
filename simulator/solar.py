@@ -101,20 +101,28 @@ def load_weather_csv(path: str | Path, index: pd.DatetimeIndex, step_hours: floa
     """Real hourly weather (local time) resampled to the simulation steps.
 
     Uses tilted-panel sunlight (gti_wm2) when the file has it, else flat-ground sunlight (ghi_wm2).
-    Hourly values are averages over the hour *before* each timestamp, so they are centred first.
+    Sunlight values are averages over the hour *before* each timestamp, so they are centred first;
+    temperature is the value *at* the timestamp, so it is not shifted (Open-Meteo conventions).
+    The file covers the hour before its first row up to its last row.
     """
     df = pd.read_csv(path, parse_dates=["time"]).set_index("time").sort_index()
     sun_col = "gti_wm2" if "gti_wm2" in df.columns and df["gti_wm2"].notna().any() else "ghi_wm2"
-    src = df[[sun_col, "temp_c"]].rename(columns={sun_col: "irradiance_wm2"})
-    src.index = src.index - pd.Timedelta(minutes=30)
+    first_row, last_row = df.index[0], df.index[-1]
+    if index[0] < first_row - pd.Timedelta(hours=1) or index[-1] + pd.Timedelta(hours=step_hours) > last_row:
+        raise ValueError(
+            f"Weather file {path} covers {first_row - pd.Timedelta(hours=1):%Y-%m-%d %H:%M} to "
+            f"{last_row:%Y-%m-%d %H:%M}, but the simulation needs {index[0]:%Y-%m-%d %H:%M} to "
+            f"{index[-1] + pd.Timedelta(hours=step_hours):%Y-%m-%d %H:%M}."
+        )
 
     mid = index + pd.Timedelta(hours=step_hours / 2)
-    if mid[0] < src.index[0] or mid[-1] > src.index[-1] + pd.Timedelta(hours=1):
-        raise ValueError(
-            f"Weather file {path} covers {src.index[0]:%Y-%m-%d} to {src.index[-1]:%Y-%m-%d}, "
-            f"but the simulation needs {index[0]:%Y-%m-%d} to {index[-1]:%Y-%m-%d}."
-        )
-    merged = src.reindex(src.index.union(mid)).interpolate(method="time", limit_direction="both").reindex(mid)
-    merged.index = index
+
+    def at_mid(series: pd.Series) -> np.ndarray:
+        both = series.reindex(series.index.union(mid)).interpolate(method="time", limit_direction="both")
+        return both.reindex(mid).to_numpy()
+
+    sun = df[sun_col].copy()
+    sun.index = sun.index - pd.Timedelta(minutes=30)
+    merged = pd.DataFrame({"irradiance_wm2": at_mid(sun), "temp_c": at_mid(df["temp_c"])}, index=index)
     merged["irradiance_wm2"] = merged["irradiance_wm2"].clip(lower=0).fillna(0.0)
     return merged

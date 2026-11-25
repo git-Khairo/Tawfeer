@@ -37,7 +37,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m simulator.run
 ```
 
-That simulates a typical Damascus home for January 2024 with the **normal home** brain (how homes work
+That simulates an example (light-use) Damascus home for January 2024 with the **normal home** brain (how homes work
 today) and prints the bill, grid energy, wasted sun, comfort and battery numbers. More examples:
 
 ```bash
@@ -57,8 +57,9 @@ in `experiments/results/<scenario>__<brain>__<start>__<days>d__seed<seed>/`.
 ```
 
 They check, among other things, that energy is never created or lost by mistake, the battery stays within
-its limits, no grid energy is used during a power cut, important devices are protected, and the same seed
-always gives exactly the same result.
+its limits, no grid energy is used during a power cut, every seed gives real power cuts, important devices
+are served before flexible ones, a washing machine is never paused, and the same seed always gives exactly
+the same result.
 
 ## How the simulator works (short)
 
@@ -66,10 +67,15 @@ A clock ticks every **15 minutes**. On each tick:
 
 1. **Sun** (`simulator/solar.py`): panel power from real Damascus weather (`data/weather/`), or from a
    clear-sky model with random clouds.
-2. **Home** (`simulator/loads.py`): important devices (always on when needed) and flexible jobs that can move
-   in time (water heater, washing machine, pump).
-3. **Grid** (`simulator/grid.py`): when government electricity is on: a random rationing pattern for now,
-   the team's real grid log later.
+2. **Home** (`simulator/loads.py`): important devices (served first whenever they are needed) and flexible
+   jobs that can move in time (water heater, washing machine, pump). A job marked `interruptible: false`
+   (the washing machine) runs to the end once it starts.
+3. **Grid** (`simulator/grid.py`): when government electricity is on: a random rationing pattern for now
+   (about 7 h a day, like Damascus in late 2025), the team's real grid log later. A grid log must record
+   whole days that cover the simulated dates, so it needs weather for the same dates.
+   `grid.charger_efficiency` adds the charger's loss to the metered grid energy. `grid.max_w` limits the total
+   grid power, and `grid.loads_via_charger` says the devices get grid power only through the charger (both used
+   by the 12V model, where the lamp, fan and charging share one 7 W path).
 4. **Brain** (`core/controllers/`): decides whether to charge the battery from the grid, whether to run the
    home from the grid or the battery, and which flexible jobs to run now.
 5. **Engine** (`simulator/environment.py`): moves the energy (sun → home → battery → waste; grid → home →
@@ -77,6 +83,9 @@ A clock ticks every **15 minutes**. On each tick:
 
 Every setting of a home is in one YAML file in `simulator/scenarios/`. No code change is needed to try another
 home, battery, panel size, grid pattern or price.
+
+Use the real weather file for results. `--weather synthetic` is sunlight on flat ground (not on tilted panels),
+so it is only for tests and quick checks; pick sunny and cloudy weeks from the real file instead.
 
 ## For the AI team: adding a new brain
 
@@ -96,10 +105,10 @@ peeking at the simulator.
 
 | Assumption | Where | Replace with |
 |---|---|---|
-| Price levels (600 / 1,400 SYP per kWh, 300 kWh first level) | `tariff:` in the scenario | Real levels from a bill |
+| Price levels: the official household levels since Nov 2025, in **old** SYP (600 per kWh up to 300 kWh per cycle, 1,400 above; 6 / 14 new SYP) | `tariff:` in the scenario | Confirm on a real bill whether only the kWh above 300 cost 1,400 (as modelled) or the whole bill |
 | Home system: 4.4 kW panels, 10 kWh lithium battery, 2.4 kW grid charger | scenario | A typical Damascus system |
-| Devices and their hours | scenario | Measured or surveyed home use |
-| Grid: 2 h on / 4 h off with randomness | `grid.pattern` | Team's grid log (`grid.log`, CSV with `start,end`) |
+| Devices and their hours: a **light-use** home (about 15-16 kWh a day, no air conditioner and no electric room heater, same all year), whose bill is about 0.55-0.75 million old SYP per cycle (higher in winter) | scenario | A real bill's kWh per cycle (the owner reports 2-3 million old SYP for a typical home) and a survey of home devices |
+| Grid: 2 h on / 4 h off with randomness (late 2025; 2026 reports show more hours) | `grid.pattern` | Team's grid log (`grid.log`, CSV with `start,end`) |
 
 ## Data
 

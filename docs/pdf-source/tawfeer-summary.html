@@ -94,6 +94,7 @@
   .way .d { font-size: 8.3pt; color: var(--muted); line-height: 1.38; }
 
   .figure { margin: 2mm 0 3mm; break-inside: avoid; }
+  .measure-h { break-before: auto; }
   .figure svg, .figure img { width: 100%; height: auto; display: block; }
   .figure .cap { font-size: 8.4pt; color: var(--muted); margin-top: 1.5mm; }
 
@@ -109,6 +110,22 @@
   .card { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 3.5mm 4mm; break-inside: avoid; }
   .card h3 { margin-top: 0; }
   .card ul:last-child, .card p:last-child { margin-bottom: 0; }
+
+  table.comp tbody { break-inside: avoid; }
+  table.comp tr.grp td { background: var(--teal-tint) !important; color: var(--teal-dark); font-weight: 700; font-size: 8pt;
+    text-transform: uppercase; letter-spacing: 0.05em; padding-top: 1.4mm; padding-bottom: 1.4mm; }
+  .model { border: 0.3mm solid var(--line); border-radius: 2.4mm; margin: 0 0 3.5mm; break-inside: avoid; overflow: hidden; }
+  .model .mh { display: flex; align-items: center; gap: 2.6mm; background: var(--teal-tint); padding: 1.8mm 3.5mm; }
+  .model .b { display: inline-flex; width: 6.5mm; height: 6.5mm; border-radius: 1.8mm; background: var(--teal); color: #fff;
+    font-weight: 700; font-size: 9.5pt; align-items: center; justify-content: center; flex: none; }
+  .model .b.pl { background: var(--amber); color: var(--teal-dark); }
+  .model .nm { font-weight: 700; color: var(--teal-dark); font-size: 10.6pt; }
+  .model .tc { margin-left: auto; color: var(--muted); font-size: 8.4pt; }
+  .model dl { display: grid; grid-template-columns: 27mm 1fr; column-gap: 3mm; row-gap: 0.9mm; margin: 0; padding: 2.2mm 3.5mm 2.6mm; font-size: 8.5pt; line-height: 1.36; }
+  .model dt { font-weight: 600; color: var(--teal); }
+  .model dd { margin: 0; }
+  .formula-in { font: italic 10.5pt "Times New Roman", Times, serif; }
+  .formula-in sub { font-size: 7pt; font-style: normal; }
 </style>
 </head>
 <body>
@@ -154,25 +171,25 @@
   <div class="tiles">
     <div class="tile"><div class="big">15 min</div><div class="lbl">A new 24-hour plan is made every 15 minutes</div></div>
     <div class="tile"><div class="big">5</div><div class="lbl">AI models, plus a planner that finds the cheapest plan</div></div>
-    <div class="tile"><div class="big amber">0</div><div class="lbl">Important devices turned off. Comfort always comes first.</div></div>
+    <div class="tile"><div class="big amber">0</div><div class="lbl">Important devices switched off by Tawfeer. Comfort comes first.</div></div>
     <div class="tile"><div class="big">12V</div><div class="lbl">Safe working model of a Syrian home, with real sensors</div></div>
   </div>
 
   <h2><span class="num">1</span>The problem</h2>
-  <p>To be ready for power cuts, home inverters charge the battery fully from the grid every time electricity comes. When the sun rises the next morning, the battery is already full, so the panels' free energy has nowhere to go and is lost. On top of this, bills go up in price levels, and heavy devices such as the water heater usually run in the evening, when there is no sun.</p>
+  <p>To be ready for power cuts, home inverters charge the battery fully from the grid every time electricity comes. When the sun rises the next morning, the battery is already full, so the panels' free energy has nowhere to go and is lost. On top of this, the price of each kWh goes up once a home uses more than a set amount in a 2-month bill, and heavy devices such as the water heater usually run in the evening, when there is no sun.</p>
   <div class="callout">
-    <strong>First result from our simulator.</strong> We simulated a typical Damascus home with today's settings, using real Damascus weather. In July the home <strong>wasted 71% of its free solar energy</strong>, yet still took 263 kWh from the grid, and <strong>78% of that was only to charge the battery</strong>. In January it wasted 62% of its sun.
-    <div class="note" style="margin-top:1.5mm">The home's system and devices are our estimates until we measure real homes.</div>
+    <strong>First result from our simulator.</strong> We simulated an example Damascus home working the way homes work today, with real Damascus weather. In July the home <strong>wasted about 70% of its free solar energy</strong>, yet still took about 300 kWh from the grid, and <strong>about 70% of that was used to charge the battery</strong>. In January it wasted about 60% of its sun. On some nights the battery also ran empty after the evening water heater, so the fridge and lights lost power. <strong>Moving only the water heater to noon kept them on every night</strong> and saved about 3–4 kWh of grid energy a day.
+    <div class="note" style="margin-top:1.5mm">Averages of 10 different power-cut patterns. The home is a light-use example (no air conditioner and no electric room heater); its system and devices are our estimates until we measure real homes.</div>
   </div>
 
   <h2><span class="num">2</span>Our approach: 4 ways to use less grid</h2>
   <div class="ways">
     <div class="way"><div class="k">1</div><div class="h">Charge only what is needed</div><div class="d">Tomorrow is sunny, so charge the battery to 40% tonight, not 100%. The sun does the rest.</div></div>
     <div class="way"><div class="k">2</div><div class="h">Move heavy devices to the sun</div><div class="d">Run the water heater, washing machine and pump at noon from free sun.</div></div>
-    <div class="way"><div class="k">3</div><div class="h">Stay in the cheaper price level</div><div class="d">Use less grid when the cycle gets close to a more expensive level.</div></div>
-    <div class="way"><div class="k">4</div><div class="h">Never waste sun</div><div class="d">Keep room in the battery at noon, so the sun is stored, not lost.</div></div>
+    <div class="way"><div class="k">3</div><div class="h">Plan around the grid hours</div><div class="d">Predict when the grid comes back, so the battery keeps only enough to last until then.</div></div>
+    <div class="way"><div class="k">4</div><div class="h">Store the sun, don't lose it</div><div class="d">Keep room in the battery at noon, so the sun is stored, not lost.</div></div>
   </div>
-  <p><strong>Rule that never changes:</strong> important devices (lights, fridge, router, medical devices) always stay on. The improvement comes only from smart charging and from moving flexible devices in time. Every decision is saved with a simple reason, for example: <em>“Water heater moved to 12:00. Sun expected at noon. Saves about 2 kWh of grid energy.”</em></p>
+  <p><strong>Rule that never changes:</strong> Tawfeer never switches off important devices (lights, fridge, router, medical devices), and keeps them powered at least as long as today's home does. The improvement comes only from smart charging and from moving flexible devices in time. Every decision is saved with a simple reason, for example: <em>“Water heater moved to 12:00. Sun expected at noon. Saves about 3.5&nbsp;kWh of grid energy.”</em></p>
 </section>
 
 <!-- ============ PAGE 3: system + flow ============ -->
@@ -215,7 +232,7 @@
       </g>
       <g fill="#5E6E6C" font-size="11.5">
         <text x="36" y="64">sun, grid, battery,</text><text x="36" y="80">LED and fan</text>
-        <text x="224" y="64">reads 5 sensors,</text><text x="224" y="80">switches devices</text>
+        <text x="224" y="64">reads its sensors,</text><text x="224" y="80">switches devices</text>
         <text x="412" y="64">FastAPI server +</text><text x="412" y="80">PostgreSQL</text>
         <text x="600" y="64">energy, AI</text><text x="600" y="80">decisions, reasons</text>
         <text x="36" y="208">fast XGBoost copy</text><text x="36" y="224">of the planner</text>
@@ -228,17 +245,17 @@
         <text x="224" y="208">cheapest 24-hour</text><text x="224" y="224">plan, every 15 min</text>
       </g>
     </svg>
-    <div class="cap">System overview: one loop every 15 minutes. The same decision code runs in the simulator and in the real system, so what we test on the computer is exactly what controls the real devices.</div>
+    <div class="cap">System overview: one loop every 15 minutes. The same decision code will run in the simulator and in the real system, so what we test on the computer is what controls the real devices.</div>
   </div>
 
   <h3>The loop, every 15 minutes</h3>
   <ol class="loop">
     <li><strong>Measure.</strong> The ESP32 reads its sensors every second (solar, battery, home use, grid, light, temperature) and sends them to the backend every 5 seconds.</li>
-    <li><strong>Predict.</strong> Four AI models predict the next 24 hours: solar power, home use, battery state and the chance of grid electricity in each hour.</li>
+    <li><strong>Predict.</strong> Three AI models predict the next 24 hours: solar power, home use and the chance of grid electricity in each hour. A fourth checks the battery's safety 30 minutes ahead.</li>
     <li><strong>Plan.</strong> The planner builds the cheapest 24-hour plan from these predictions, with the price levels and all the safety limits.</li>
-    <li><strong>Act.</strong> Only the first step of the plan is applied: how much to charge from the grid, and which flexible devices run now. The ESP32 switches them.</li>
+    <li><strong>Act.</strong> Only the first step of the plan is applied: whether the grid or the battery runs the home, how much to charge from the grid, and which flexible devices run now. The ESP32 switches them.</li>
     <li><strong>Repeat.</strong> 15 minutes later everything is measured and planned again, so mistakes in the predictions are corrected quickly.</li>
-    <li><strong>Learn.</strong> Every week each model retrains on the home's own new data, so it learns that home's grid times and habits.</li>
+    <li><strong>Learn.</strong> Every week the prediction models retrain on the home's own new data, so they learn that home's grid times and habits.</li>
   </ol>
 
   <h3>The parts and the technology</h3>
@@ -255,52 +272,191 @@
   </table>
 </section>
 
-<!-- ============ PAGE 4: AI ============ -->
+<!-- ============ COMPONENTS ============ -->
 <section class="page-break">
-  <h2><span class="num">4</span>The AI models</h2>
-  <p>Models 1, 2, 3 and 5 <strong>predict</strong>; the planner and Model 4 <strong>decide</strong>. Three of the models are recent time-series foundation models: they are pre-trained on large amounts of data, so they work from day one and get better as the home's own data grows.</p>
-  <table class="small">
-    <thead><tr><th style="width:3%">#</th><th style="width:21%">Model</th><th style="width:22%">Job</th><th style="width:30%">Main inputs</th><th>Output</th></tr></thead>
+  <h2><span class="num">4</span>The components</h2>
+  <p>We build a small, safe 12-volt working model of a Syrian home: no 220V anywhere. Each small part plays the role of a real part in a home (shown in the last column), so the same software that controls the model could control a real home.</p>
+
+  <h3>Components list</h3>
+  <table class="small comp">
+    <thead><tr><th style="width:42%">Component</th><th class="n" style="width:8%">Qty</th><th>Role in the system</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><strong>Solar forecast</strong><br>Moirai (Salesforce)</td><td>Solar power for the next 24 hours</td><td>Last 72 h of solar power, light, temperature, humidity, cloud forecast, sunrise and sunset</td><td>24 hourly values, with a low–high range</td></tr>
-      <tr><td>2</td><td><strong>Home use forecast</strong><br>MOMENT (CMU)</td><td>The home's use for the next 24 hours; flags strange use</td><td>Last 7 days of use, hour, weekend, holidays, temperature, grid on now</td><td>24 hourly values</td></tr>
-      <tr><td>3</td><td><strong>Battery safety</strong><br>TimesFM + XGBoost</td><td>Battery state 30 minutes ahead</td><td>Voltage, current, battery temperature, charge level</td><td>SAFE / WARNING / CRITICAL, and the charge level in 1 hour</td></tr>
-      <tr><td>4</td><td><strong>Decision engine</strong><br>XGBoost</td><td>A fast learned copy of the planner</td><td>Outputs of models 1, 2, 3, 5 and time</td><td>Energy source and which devices run</td></tr>
-      <tr><td>5</td><td><strong>Grid times</strong><br>XGBoost</td><td>When government electricity will come</td><td>Hour, weekday, last 7 days of grid times, time since the last cut</td><td>Chance of grid in each of the next 24 hours</td></tr>
+      <tr class="grp"><td colspan="3">Power</td></tr>
+      <tr><td>Solar panel, 20W, 12V</td><td class="n">1</td><td>The sun source (the roof panels of a real home)</td></tr>
+      <tr><td>Battery, 12V 7Ah (sealed lead-acid / AGM)</td><td class="n">1</td><td>Stores energy for the night and for power cuts (the home battery bank)</td></tr>
+      <tr><td>Solar charge controller, 10A, 12V, PWM, negative ground</td><td class="n">1</td><td>Charges the battery from the panel safely</td></tr>
+      <tr><td>Laptop power adapter, about 19V</td><td class="n">1</td><td>Plays the government electricity</td></tr>
+      <tr><td>XL4015 module (voltage and current limit)</td><td class="n">1</td><td>Plays the inverter's grid charger: charges the battery from the “grid” (set to about 13.7V and 0.5A, measured at the battery). Its input minus wire must not touch the common ground, or the current limit stops working.</td></tr>
+      <tr><td>LM2596 converter, 12V to 5V</td><td class="n">1</td><td>Powers the ESP32 from the battery</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="3">Sensors</td></tr>
+      <tr><td>INA219 voltage and current sensor</td><td class="n">5</td><td>Measures solar, battery, devices and grid (one spare). The one on the grid wire is our electricity meter.</td></tr>
+      <tr><td>BH1750 light sensor</td><td class="n">1</td><td>Measures how much sun is really available (see the note below)</td></tr>
+      <tr><td>BME280 temperature and humidity sensor</td><td class="n">1</td><td>Inputs for the solar and home use models</td></tr>
+      <tr><td>DS18B20 waterproof temperature probe + 4.7kΩ resistor</td><td class="n">1</td><td>Battery temperature, for the battery safety model</td></tr>
+      <tr><td>DS3231 clock module</td><td class="n">1</td><td>Keeps the correct time when there is no internet</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="3">Control and devices</td></tr>
+      <tr><td>ESP32 DevKit V1</td><td class="n">2</td><td>The controller: reads sensors, switches devices, local safety rules (one spare)</td></tr>
+      <tr><td>Relay module, 2 channels (works with 3.3V signals)</td><td class="n">1</td><td>Channel 1 creates the power cuts on the “grid” line; channel 2 turns the grid charger on and off on its + wire</td></tr>
+      <tr><td>MOSFET module for 3.3V logic (AOD4184 or similar, tested with the real load)</td><td class="n">2</td><td>Turn the lamp and the fan on and off</td></tr>
+      <tr><td>12V LED lamp, 1W (not more)</td><td class="n">1</td><td>Plays the important devices, such as lights and fridge (must always stay on)</td></tr>
+      <tr><td>Small 12V fan</td><td class="n">1</td><td>Plays the flexible devices, such as water heater and pump (can be moved in time)</td></tr>
+      <tr><td>Laptop</td><td class="n">1</td><td>Runs the backend, the database, the AI models and the planner</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="3">Protection and tools</td></tr>
+      <tr><td>Schottky diode, 3A</td><td class="n">2</td><td>One on the charger output, so the battery cannot feed back into the charger during a power cut; one across the fan motor</td></tr>
+      <tr><td>Fuse holders + fuses</td><td class="n">3</td><td>3A on the battery wire, 2A on the panel wire, 1A on the “grid” wire (19V side)</td></tr>
+      <tr><td>Wires, terminal blocks, breadboard, jumper wires</td><td class="n">—</td><td>Connections (battery current never goes through the breadboard)</td></tr>
+      <tr><td>Digital multimeter</td><td class="n">1</td><td>Checking every voltage before connecting the ESP32</td></tr>
     </tbody>
   </table>
-  <p>Each model is compared with a simple baseline (for example “tomorrow is like today”), to show in numbers that the AI really helps.</p>
+  <div class="callout"><strong>Why a light sensor?</strong> When the battery is full, the charge controller cuts the panel, so the panel's reading drops even though the sun is still there. The BH1750 tells us how much sun was <em>really</em> available. We set its shortest measurement time (MTreg = 31) and put a thin diffuser over it, so it still measures in strong midday sun. That hidden, wasted sun is exactly what Tawfeer tries to use.</div>
+</section>
 
-  <h3>The planner</h3>
-  <p>The planner (linear optimisation with PuLP) looks at all 24 hours together and chooses, for each 15 minutes, how much to charge from the grid and when to run each flexible device. Its goal:</p>
-  <div class="formula">min &nbsp;Σ<sub>t</sub> [ α · Cost<sub>grid</sub>(t) + β · Wear<sub>battery</sub>(t) + γ · Discomfort(t) ]</div>
-  <p>It must respect: energy in equals energy out at every step; the battery stays within its safe limits; important devices are never turned off; flexible devices finish before their deadline. Grid cost uses the real price levels of the 2-month bill.</p>
+<!-- ============ AI ============ -->
+<section>
+  <h2><span class="num">5</span>The AI models</h2>
+  <p>The AI has two jobs. <strong>Predict</strong>: Models 1, 2 and 5 predict the next 24 hours, and Model 3 watches the battery 30 minutes ahead. <strong>Decide</strong> what to do now: the planner, and Model 4 as its fast copy. Three models are recent <strong>time-series foundation models</strong>. They are pre-trained on very large amounts of data, so they need little data from the home: some work from day one, others after a short training on public data, and all improve as the home's own data grows.</p>
+  <div class="figure">
+    <svg viewBox="0 0 760 118" role="img" aria-label="How the models connect" font-size="12" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8FA5A1"/></marker></defs>
+      <g fill="#fff" stroke="#A9BCB8" stroke-width="1.2">
+        <rect x="4" y="4" width="200" height="24" rx="6"/><rect x="4" y="32" width="200" height="24" rx="6"/>
+        <rect x="4" y="60" width="200" height="24" rx="6"/><rect x="4" y="88" width="200" height="24" rx="6"/>
+        <rect x="580" y="30" width="176" height="56" rx="8"/>
+      </g>
+      <rect x="300" y="18" width="200" height="80" rx="8" fill="#FDF1D8" stroke="#F2A516" stroke-width="2"/>
+      <g fill="none" stroke="#8FA5A1" stroke-width="1.3">
+        <path d="M204 16C250 16 250 58 298 58" marker-end="url(#a2)"/><path d="M204 44C250 44 250 58 298 58"/>
+        <path d="M204 72C250 72 250 58 298 58"/><path d="M204 100C250 100 250 58 298 58"/>
+        <path d="M500 58H578" marker-end="url(#a2)"/>
+      </g>
+      <g fill="#1C2B2A">
+        <text x="14" y="21"><tspan font-weight="600">1 Solar</tspan> · next 24 h, with range</text>
+        <text x="14" y="49"><tspan font-weight="600">2 Home use</tspan> · next 24 h</text>
+        <text x="14" y="77"><tspan font-weight="600">3 Battery</tspan> · state in 30 min</text>
+        <text x="14" y="105"><tspan font-weight="600">5 Grid</tspan> · chance per hour</text>
+        <text x="314" y="46" font-weight="600" font-size="13">Planner (PuLP)</text>
+        <text x="314" y="66" fill="#5E6E6C">cheapest 24-hour plan</text>
+        <text x="314" y="84" fill="#5E6E6C">Model 4 learns to copy it</text>
+        <text x="592" y="54" font-weight="600">Decision now</text>
+        <text x="592" y="72" fill="#5E6E6C">charge? which devices?</text>
+        <text x="514" y="50" fill="#5E6E6C" font-size="10.5">first step</text>
+      </g>
+    </svg>
+  </div>
 
   <div class="two">
     <div class="card">
-      <h3>How the models work together</h3>
+      <h3>Rules between the models</h3>
       <ul>
-        <li>The planner is the main decision maker.</li>
-        <li>Model 4 learns from the planner's choices. It runs in milliseconds, so it can run on the ESP32 itself when the laptop or Wi-Fi is down.</li>
+        <li>The planner is the main decision maker; Model 4 is its fast backup.</li>
         <li>Model 3 can always overrule: if the battery is in WARNING or CRITICAL, safety comes before saving.</li>
-        <li>SHAP values explain the XGBoost decisions in simple words.</li>
+        <li>Every decision is saved with a simple reason. SHAP values explain the XGBoost decisions.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Learning and safety nets</h3>
       <ul>
-        <li><strong>Every week</strong> the models retrain on the home's own data. A new version replaces the old one only if it predicts better on the last days.</li>
+        <li><strong>Every week</strong> the prediction models retrain on the home's own data. A new version replaces the old one only if it predicts better on the last days.</li>
         <li>A model fails → the planner uses the simple baseline prediction.</li>
         <li>The planner fails → simple fixed rules take over.</li>
-        <li>No laptop or Wi-Fi → the ESP32 uses Model 4 or its own safety rules.</li>
+        <li>No laptop or Wi-Fi → the ESP32 keeps its own safety rules. Later, if time allows: a small copy of Model 4 on the ESP32, using the last forecasts it received.</li>
       </ul>
     </div>
   </div>
+
+  <h3 style="break-before: page; margin-top:0">Predicting the next 24 hours</h3>
+
+  <div class="model">
+    <div class="mh"><span class="b">1</span><span class="nm">Solar forecast</span><span class="tc">Moirai-1.1-R-Large · Salesforce · foundation model</span></div>
+    <dl>
+      <dt>Job</dt><dd>Predict how much power the panels could give in each of the next 24 hours: the sun that is available, even when the battery is full and the panel is cut.</dd>
+      <dt>Why this model</dt><dd>Pre-trained on a huge collection of time series; accepts extra inputs (weather) next to the solar history; gives a low–high range, not only one number.</dd>
+      <dt>Inputs</dt><dd>Last 72 h of available sun: the light sensor (BH1750), and the panel's power (INA219) at times when the battery can still take charge; temperature and humidity (BME280); cloud cover forecast (Open-Meteo); sunrise and sunset.</dd>
+      <dt>Output</dt><dd>24 hourly values in watts, each with a low–high range, so the planner can be careful on uncertain, cloudy days.</dd>
+      <dt>Training data</dt><dd>Kaggle solar plant data (India), NASA POWER, Open-Meteo weather for Damascus; then the home's own data every week.</dd>
+      <dt>Compared with</dt><dd>“Tomorrow is like today”, and plain XGBoost on the same inputs.</dd>
+      <dt>Measured by</dt><dd>Average error in daylight hours (MAE, RMSE); how often the real value falls inside the predicted range, and how wide the range is.</dd>
+    </dl>
+  </div>
+
+  <div class="model">
+    <div class="mh"><span class="b">2</span><span class="nm">Home use forecast</span><span class="tc">MOMENT · Carnegie Mellon University · foundation model</span></div>
+    <dl>
+      <dt>Job</dt><dd>Predict the home's base use in each of the next 24 hours (everything except the devices Tawfeer moves, which the planner decides), and flag strange use (a device left on, a fault).</dd>
+      <dt>Why this model</dt><dd>Pre-trained on many kinds of time series and good at finding strange patterns. Its forecasting layer is first trained on public home data.</dd>
+      <dt>Inputs</dt><dd>Last 7 days of home use (INA219). MOMENT reads one series at a time, so hour, weekend (Friday, Saturday), public holidays, temperature and whether the grid is on (Syrian families run heavy devices when the grid comes) go into a small XGBoost layer on top.</dd>
+      <dt>Output</dt><dd>24 hourly values in watts, and a strange-use flag.</dd>
+      <dt>Training data</dt><dd>UCI household power data (France) and London smart meter data; then the home's own data.</dd>
+      <dt>Compared with</dt><dd>“Same hour last week”, plain XGBoost, and Chronos-2 (Amazon, 2025), a foundation model that uses these extra inputs directly.</dd>
+      <dt>Measured by</dt><dd>Average error (MAE, RMSE); for strange use, how many test cases are caught (known faults, such as a heater left on, added to real data).</dd>
+    </dl>
+  </div>
+
+  <div class="model">
+    <div class="mh"><span class="b">3</span><span class="nm">Battery safety</span><span class="tc">TimesFM 2.5 (Google) + XGBoost</span></div>
+    <dl>
+      <dt>Job</dt><dd>Predict battery voltage, current and temperature 30 minutes ahead, then classify the battery's state.</dd>
+      <dt>How it works</dt><dd>TimesFM forecasts the next 30 minutes from the recent history and the charging the planner has planned; XGBoost turns the forecast into a clear safety class.</dd>
+      <dt>Inputs</dt><dd>Voltage, current, battery temperature (DS18B20), charge level (counted from the current), change per minute.</dd>
+      <dt>Output</dt><dd>SAFE / WARNING / CRITICAL; charge level now and in 30 minutes; a recommended action, for example “stop charging”.</dd>
+      <dt>Training data</dt><dd>NASA PCoE, CALCE and Sandia public battery datasets.</dd>
+      <dt>Compared with</dt><dd>Fixed voltage and temperature limits.</dd>
+      <dt>Measured by</dt><dd>How often WARNING and CRITICAL are caught (recall), false alarms (precision), and how early the warning comes.</dd>
+      <dt>Note</dt><dd>The public data is from lithium cells, so the model is tested on those datasets; on our lead-acid model it will mostly see SAFE. We never create dangerous conditions to test it: hardware safety stays with the charge controller and the ESP32 rules.</dd>
+    </dl>
+  </div>
+
+  <div class="model">
+    <div class="mh"><span class="b">5</span><span class="nm">Grid times</span><span class="tc">XGBoost classifier</span></div>
+    <dl>
+      <dt>Job</dt><dd>Predict when government electricity will come and go.</dd>
+      <dt>Why this model</dt><dd>Syrian grid times have no fixed schedule, but they do have patterns by hour and day. XGBoost learns them from little data and is easy to explain.</dd>
+      <dt>Inputs</dt><dd>Hour, weekday, last 7 days of grid on/off history, minutes since the last cut and since the last return.</dd>
+      <dt>Output</dt><dd>The chance of grid electricity in each of the next 24 hours, and the minutes until it returns.</dd>
+      <dt>Training data</dt><dd>Our own grid log, recorded by the team. Made-up data with the known Syrian pattern is used only for pre-training; results are reported on real data only.</dd>
+      <dt>Compared with</dt><dd>“Same as yesterday at this hour”.</dd>
+      <dt>Measured by</dt><dd>Brier score (how good the chances are), accuracy compared with always guessing “off”, and error in minutes.</dd>
+    </dl>
+  </div>
+
+  <h3>Deciding what to do now</h3>
+
+  <div class="model">
+    <div class="mh"><span class="b pl">P</span><span class="nm">The planner</span><span class="tc">Linear optimisation with on/off choices (MILP) · PuLP</span></div>
+    <dl>
+      <dt>Job</dt><dd>Build the cheapest plan for the next 24 hours: 96 steps of 15 minutes.</dd>
+      <dt>Decides</dt><dd>How much to charge the battery from the grid, when the battery runs the home, and when each flexible device runs.</dd>
+      <dt>Uses</dt><dd>The predictions of Models 1, 2, 3 and 5; the bill's price levels and the energy used so far this cycle; battery limits; device deadlines.</dd>
+      <dt>Goal</dt><dd><span class="formula-in">min Σ<sub>t</sub> [ α·Cost<sub>grid</sub>(t) + β·Wear<sub>battery</sub>(t) + γ·Discomfort(t) ]</span><br>The lowest total of grid cost, battery wear and waiting for devices; α, β and γ set how much each one counts.</dd>
+      <dt>Rules</dt><dd>Energy in equals energy out at every step; the battery stays within its safe limits; important devices are never turned off; flexible devices finish before their deadline; a washing machine, once started, runs to the end.</dd>
+      <dt>How it runs</dt><dd>Only the first step of the plan is applied. 15 minutes later it plans again with fresh data (“receding horizon”), so prediction mistakes are corrected quickly.</dd>
+    </dl>
+  </div>
+
+  <div class="model">
+    <div class="mh"><span class="b">4</span><span class="nm">Decision engine</span><span class="tc">XGBoost multi-output</span></div>
+    <dl>
+      <dt>Job</dt><dd>A fast learned copy of the planner.</dd>
+      <dt>Why</dt><dd>The planner needs a computer and a few seconds. Model 4 decides in milliseconds, so it is a fast backup when the planner is slow or fails. Later, if time allows, a small copy could run on the ESP32 itself.</dd>
+      <dt>Inputs</dt><dd>The outputs of Models 1, 2, 3 and 5; time; battery level; look-ahead inputs: sun expected tomorrow, grid hours expected tonight, position in the price levels.</dd>
+      <dt>Output</dt><dd>The main energy source, how much to charge from the grid, and which flexible devices run now.</dd>
+      <dt>Training data</dt><dd>Thousands of 24-hour situations from the simulator, each solved by the planner; the label is the first step of the best plan.</dd>
+      <dt>Compared with</dt><dd>The planner itself (Level 3 against Level 3b in section 6).</dd>
+      <dt>Measured by</dt><dd>Mainly the grid energy and the bill it gives in the simulator; also how often it agrees with the planner.</dd>
+    </dl>
+  </div>
+
 </section>
 
 <!-- ============ PAGE 5: measuring the improvement ============ -->
 <section class="page-break">
-  <h2><span class="num">5</span>How we measure the improvement</h2>
+  <h2><span class="num">6</span>How we measure the improvement</h2>
   <p>The main question: <strong>how much less grid energy, and how much smaller a bill, does the AI give compared with how a normal Syrian home works today?</strong> To be fair, every method faces exactly the same sun, family use and power cuts. So the main comparison runs in the simulator, on a full-size Damascus home with real weather. The 12V model checks that the simulator is realistic, and shows the system working live.</p>
 
   <h3>The 5 levels we compare</h3>
@@ -317,13 +473,13 @@
   <p>Each level runs on summer and winter months, sunny and cloudy weeks, and many different power-cut patterns. We report the averages, never one lucky week.</p>
 
   <h3>What we measure</h3>
-  <p>Grid energy and the bill per 2-month cycle (the main result); solar energy wasted; important-device uptime, which must never be lower than in a normal home; delay of flexible devices; lowest battery level and battery cycles; and the prediction errors of each model, week by week.</p>
+  <p>Grid energy and the bill per 2-month cycle (the main result); solar energy wasted; important-device uptime, which must never be lower than in a normal home; how late flexible devices start, and how far they are moved; lowest battery level and battery cycles; and the prediction errors of each model, week by week.</p>
 
-  <h3>The starting point, already measured</h3>
-  <p>The simulator is built and tested, and Level 1 is already running. The chart shows one simulated July for a normal home: every day, a large part of the sun is wasted (below zero), while the battery is still charged from the grid (light grey). This gap is what Tawfeer is designed to close.</p>
+  <h3>The starting point, already simulated</h3>
+  <p>The simulator is built and tested, and Level 1 is already running. In one simulated July, a normal home wastes a large part of its sun every day, while still charging the battery from the grid. This gap is what Tawfeer is designed to close.</p>
   <div class="figure">
-    <img src="summary_july_daily.png" alt="Daily energy of a normal Damascus home in July, simulated">
-    <div class="cap">Level 1, a normal home in July (simulated, real Damascus weather). Below zero: sun wasted. Light grey: grid energy used only to charge the battery.</div>
+    <img style="width:100%;margin:0 auto" src="summary_july_daily.png" alt="Daily energy of a normal Damascus home in July, simulated">
+    <div class="cap">Level 1 in July (simulated, one power-cut pattern). Above zero: energy taken from the sun and the grid; the lighter parts went into the battery for later, so a bar is not the day's use (about 15–16 kWh). Below zero: sun wasted.</div>
   </div>
 </section>
 

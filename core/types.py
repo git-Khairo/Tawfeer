@@ -17,6 +17,9 @@ class FlexibleJob:
     earliest: datetime  # the job may not start before this time
     deadline: datetime  # the job must be finished by this time
     preferred_start: datetime  # when the family would normally start it
+    interruptible: bool = True  # False = once started, it runs to the end whatever the brain says
+    must_continue: bool = False  # True = it cannot be paused and has already started, so it runs this step
+    latest_start: datetime | None = None  # a job that cannot be paused must start by then to finish in time
 
 
 @dataclass(frozen=True)
@@ -35,6 +38,8 @@ class Observation:
     grid_charger_max_w: float  # how fast the inverter can charge the battery from the grid
     jobs: tuple[FlexibleJob, ...]  # flexible jobs that may run now
     cycle_grid_kwh: float  # grid energy used so far in this 2-month billing cycle
+    grid_max_w: float | None = None  # most power the grid connection can give (home + charging); None = no limit
+    grid_loads_via_charger: bool = False  # True = the grid reaches the home only through the charger (12V model)
 
 
 @dataclass(frozen=True)

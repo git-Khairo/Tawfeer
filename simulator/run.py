@@ -44,7 +44,7 @@ def save(result: SimulationResult, out_root: Path, plots: bool = True) -> Path:
 
 
 def format_summary(s: dict) -> str:
-    cur = "SYP"
+    cur = s.get("currency", "SYP")
     note = "  (PLACEHOLDER prices - replace with the real price levels)" if s["tariff_is_placeholder"] else ""
     lines = [
         f"Scenario {s['scenario']} | brain: {s['controller']} | {s['start']} + {s['days']} days | weather: {s['weather']}",
@@ -52,7 +52,7 @@ def format_summary(s: dict) -> str:
         "MONEY",
         f"  Grid energy used            {s['grid_kwh']:>10,.1f} kWh  ({s['grid_kwh_per_day']:.1f} kWh/day)",
         f"    to run the home           {s['grid_to_home_kwh']:>10,.1f} kWh",
-        f"    to charge the battery     {s['grid_to_battery_kwh']:>10,.1f} kWh",
+        f"    to charge the battery     {s['grid_for_charging_kwh']:>10,.1f} kWh  (with the charger's loss)",
         f"  Bill for this period        {s['bill_for_period_syp']:>10,.0f} {cur}{note}",
         f"  Bill per 2-month cycle      {s['bill_per_cycle_syp']:>10,.0f} {cur}",
         "",
@@ -64,7 +64,9 @@ def format_summary(s: dict) -> str:
         "COMFORT",
         f"  Important devices on        {s['important_uptime_pct']:>10.1f} % of the time",
         f"  Flexible jobs done          {s['flexible_jobs_completed']:>6} / {s['flexible_jobs']}",
-        f"  Average job start delay     {s['flexible_avg_start_delay_h']:>10.1f} h",
+        f"  Average late start          {s['flexible_avg_late_start_h']:>10.1f} h",
+        f"  Average move (early/late)   {s['flexible_avg_moved_h']:>10.1f} h",
+        f"  Average late finish         {s['flexible_avg_late_finish_h']:>10.1f} h",
         "",
         "BATTERY & GRID",
         f"  Lowest battery level        {s['battery_min_soc_pct']:>10.0f} %",
