@@ -1,152 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1070" viewBox="0 0 1760 1070" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1615" viewBox="0 0 1170 1615" font-family="Helvetica, Arial, sans-serif">
 <defs>
 <marker id="open" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15" fill="none" stroke="#3D4B4F" stroke-width="1.8"/></marker>
 <marker id="solid" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#0E5A52"/></marker>
 </defs>
-<rect width="1760" height="1070" fill="#FFFFFF"/>
-<rect x="190" y="12" width="1265" height="1046" rx="6" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.2"/>
-<text x="822.0" y="48.0" font-size="24" font-weight="bold" fill="#0E5A52" text-anchor="middle">Tawfeer — Smart Energy Management System</text>
-<ellipse cx="400" cy="115" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="110.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC1</text>
-<text x="400.0" y="133.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Log In</text>
-<ellipse cx="400" cy="200" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="195.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC2</text>
-<text x="400.0" y="218.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Dashboard</text>
-<ellipse cx="400" cy="285" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="280.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC3</text>
-<text x="400.0" y="303.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Monitor Live Energy</text>
-<ellipse cx="400" cy="370" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="365.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC4</text>
-<text x="400.0" y="388.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Energy Forecasts</text>
-<ellipse cx="400" cy="455" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="450.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC5</text>
-<text x="400.0" y="473.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Bill &amp; Savings</text>
-<ellipse cx="400" cy="540" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="535.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC6</text>
-<text x="400.0" y="558.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View AI Decisions</text>
-<ellipse cx="400" cy="665" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="660.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC7</text>
-<text x="400.0" y="683.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Decision Explanation</text>
-<ellipse cx="400" cy="770" rx="172.5" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="400.0" y="765.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC8</text>
-<text x="400.0" y="788.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Performance Comparison</text>
-<ellipse cx="790" cy="115" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="122.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Validate &amp; Store Readings</text>
-<ellipse cx="790" cy="255" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="262.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Apply Local Safety Rules</text>
-<ellipse cx="790" cy="325" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="332.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Run Backup Model (later)</text>
-<ellipse cx="790" cy="430" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="437.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Solar Energy</text>
-<ellipse cx="790" cy="493" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="500.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Home Usage</text>
-<ellipse cx="790" cy="556" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="563.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Predict Battery State</text>
-<ellipse cx="790" cy="619" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="626.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Grid Availability</text>
-<ellipse cx="790" cy="682" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="689.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Optimize Energy Cost</text>
-<ellipse cx="790" cy="745" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="752.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Manage Battery Charging</text>
-<ellipse cx="790" cy="808" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="815.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Schedule Flexible Devices</text>
-<ellipse cx="790" cy="871" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="878.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Keep Critical Devices Powered</text>
-<ellipse cx="790" cy="925" rx="175.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
-<text x="790.0" y="932.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Validate New Model Version</text>
-<ellipse cx="1265" cy="115" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="110.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC9</text>
-<text x="1265.0" y="133.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Send Sensor Data</text>
-<ellipse cx="1265" cy="195" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="190.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC11</text>
-<text x="1265.0" y="213.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Receive Control Commands</text>
-<ellipse cx="1265" cy="275" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="270.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC12</text>
-<text x="1265.0" y="293.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Control Home Devices</text>
-<ellipse cx="1265" cy="355" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="350.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC13</text>
-<text x="1265.0" y="373.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Maintain Local Operation</text>
-<ellipse cx="1265" cy="650" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="645.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC10  (every 15 min)</text>
-<text x="1265.0" y="668.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Generate Energy Plan</text>
-<ellipse cx="1265" cy="925" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="920.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC14  (weekly)</text>
-<text x="1265.0" y="943.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Retrain AI Models</text>
-<ellipse cx="1265" cy="1005" rx="160.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
-<text x="1265.0" y="1000.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC15  (hourly)</text>
-<text x="1265.0" y="1023.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Fetch Weather Forecast</text>
-<polyline points="1105.0,115.0 965.0,115.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<g transform="rotate(0.0 1035.0 115.0)">
-<text x="1035.0" y="109.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<rect width="1170" height="1615" fill="#FFFFFF"/>
+<rect x="170" y="12" width="775" height="1588" rx="6" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.2"/>
+<text x="557.0" y="50.0" font-size="23" font-weight="bold" fill="#0E5A52" text-anchor="middle">Tawfeer — Smart Energy Management System</text>
+<ellipse cx="385" cy="110" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="105.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC1</text>
+<text x="385.0" y="128.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Log In</text>
+<ellipse cx="385" cy="188" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="183.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC2</text>
+<text x="385.0" y="206.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Dashboard</text>
+<ellipse cx="385" cy="266" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="261.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC3</text>
+<text x="385.0" y="284.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Monitor Live Energy</text>
+<ellipse cx="385" cy="344" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="339.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC4</text>
+<text x="385.0" y="362.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Energy Forecasts</text>
+<ellipse cx="385" cy="422" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="417.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC5</text>
+<text x="385.0" y="440.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Bill &amp; Savings</text>
+<ellipse cx="385" cy="500" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="495.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC6</text>
+<text x="385.0" y="518.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View AI Decisions</text>
+<ellipse cx="385" cy="578" rx="165.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="385.0" y="573.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC8</text>
+<text x="385.0" y="596.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Performance Comparison</text>
+<ellipse cx="780" cy="500" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="495.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC7</text>
+<text x="780.0" y="518.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">View Decision Explanation</text>
+<polyline points="630.0,500.0 550.0,500.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<g transform="rotate(0.0 590.0 500.0)">
+<text x="590.0" y="493.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«extend»</text>
 </g>
-<polyline points="1105.0,355.0 965.0,255.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<g transform="rotate(35.5 1007.0 285.0)">
-<text x="1007.0" y="279.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<rect x="625" y="95" width="305" height="80" rx="2" fill="#FBF6EC" stroke="#4F5F64" stroke-width="1.4"/>
+<text x="777.0" y="128.0" font-size="17" font-weight="normal" fill="#1F2A2E" text-anchor="middle">UC2 – UC8 need the homeowner</text>
+<text x="777.0" y="152.0" font-size="17" font-weight="normal" fill="#1F2A2E" text-anchor="middle">to be logged in (UC1).</text>
+<ellipse cx="360" cy="670" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="677.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Validate &amp; Store Readings</text>
+<ellipse cx="360" cy="826" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="833.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Apply Local Safety Rules</text>
+<ellipse cx="360" cy="904" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="911.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Run Backup Model (later)</text>
+<ellipse cx="360" cy="995" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1002.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Solar Energy</text>
+<ellipse cx="360" cy="1053" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1060.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Home Usage</text>
+<ellipse cx="360" cy="1111" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1118.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Predict Battery State</text>
+<ellipse cx="360" cy="1169" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1176.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Forecast Grid Availability</text>
+<ellipse cx="360" cy="1227" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1234.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Optimize Energy Cost</text>
+<ellipse cx="360" cy="1285" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1292.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Manage Battery Charging</text>
+<ellipse cx="360" cy="1343" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1350.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Schedule Flexible Devices</text>
+<ellipse cx="360" cy="1401" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1408.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Keep Critical Devices Powered</text>
+<ellipse cx="360" cy="1480" rx="170.0" ry="22.0" fill="#FFFFFF" stroke="#0E5A52" stroke-width="2"/>
+<text x="360.0" y="1487.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Validate New Model Version</text>
+<ellipse cx="780" cy="670" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="665.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC9</text>
+<text x="780.0" y="688.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Send Sensor Data</text>
+<ellipse cx="780" cy="748" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="743.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC11</text>
+<text x="780.0" y="766.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Receive Control Commands</text>
+<ellipse cx="780" cy="826" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="821.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC12</text>
+<text x="780.0" y="844.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Control Home Devices</text>
+<ellipse cx="780" cy="904" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="899.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC13</text>
+<text x="780.0" y="922.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Maintain Local Operation</text>
+<ellipse cx="780" cy="1198" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="1193.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC10  (every 15 min)</text>
+<text x="780.0" y="1216.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Generate Energy Plan</text>
+<ellipse cx="780" cy="1480" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="1475.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC14  (weekly)</text>
+<text x="780.0" y="1498.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Retrain AI Models</text>
+<ellipse cx="780" cy="1558" rx="150.0" ry="33.0" fill="#E7F2F0" stroke="#0E5A52" stroke-width="2"/>
+<text x="780.0" y="1553.0" font-size="16" font-weight="bold" fill="#0E5A52" text-anchor="middle">UC15  (hourly)</text>
+<text x="780.0" y="1576.0" font-size="19" font-weight="normal" fill="#1F2A2E" text-anchor="middle">Fetch Weather Forecast</text>
+<polyline points="630.0,670.0 530.0,670.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<g transform="rotate(0.0 580.0 670.0)">
+<text x="580.0" y="663.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
 </g>
-<polyline points="965.0,325.0 1105.0,355.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<g transform="rotate(12.1 1035.0 340.0)">
-<text x="1035.0" y="334.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«extend»</text>
+<polyline points="630.0,904.0 530.0,826.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<g transform="rotate(38.0 570.0 857.2)">
+<text x="570.0" y="850.2" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
 </g>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,430.0 965.0,430.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,493.0 965.0,493.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,556.0 965.0,556.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,619.0 965.0,619.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,682.0 965.0,682.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,745.0 965.0,745.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,808.0 965.0,808.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<polyline points="1105.0,650.0 1035.0,650.0 1035.0,871.0 965.0,871.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<text x="1072.0" y="640.0" font-size="15" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
-<polyline points="1105.0,925.0 965.0,925.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<g transform="rotate(0.0 1035.0 925.0)">
-<text x="1035.0" y="919.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="530.0,904.0 630.0,904.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<g transform="rotate(0.0 580.0 904.0)">
+<text x="580.0" y="897.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«extend»</text>
 </g>
-<polyline points="400.0,632.0 400.0,573.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
-<text x="412.0" y="608.5" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="start">«extend»</text>
-<rect x="240" y="870" width="315" height="80" rx="2" fill="#FBF6EC" stroke="#4F5F64" stroke-width="1.4"/>
-<text x="397.0" y="903.0" font-size="17" font-weight="normal" fill="#1F2A2E" text-anchor="middle">UC2 – UC8 need the homeowner</text>
-<text x="397.0" y="927.0" font-size="17" font-weight="normal" fill="#1F2A2E" text-anchor="middle">to be logged in (UC1).</text>
-<polyline points="120.0,420.0 227.5,115.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,200.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,285.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,370.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,455.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,540.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="120.0,420.0 227.5,770.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<rect x="28" y="498" width="128" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
-<circle cx="92" cy="385" r="17" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.2"/>
-<polyline points="92.0,402.0 92.0,450.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="64.0,420.0 120.0,420.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="68.0,490.0 92.0,450.0 116.0,490.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="92.0" y="518.0" font-size="20" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Homeowner</text>
-<rect x="1490.0" y="190.0" width="250.0" height="90.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
-<circle cx="1720.0" cy="206.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
-<polyline points="1720.0,210.5 1720.0,220.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1713.0,214.0 1727.0,214.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1714.0,228.0 1720.0,220.0 1726.0,228.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="1615.0" y="215.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«device»</text>
-<text x="1615.0" y="241.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">ESP32</text>
-<text x="1615.0" y="265.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Controller</text>
-<polyline points="1490.0,235.0 1425.0,115.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="1490.0,235.0 1425.0,195.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="1490.0,235.0 1425.0,275.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="1490.0,235.0 1425.0,355.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<rect x="1490.0" y="757.0" width="250.0" height="66.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
-<circle cx="1720.0" cy="773.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
-<polyline points="1720.0,777.5 1720.0,787.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1713.0,781.0 1727.0,781.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1714.0,795.0 1720.0,787.0 1726.0,795.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="1615.0" y="782.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«timer»</text>
-<text x="1615.0" y="808.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Scheduler</text>
-<polyline points="1490.0,790.0 1425.0,650.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="1490.0,790.0 1425.0,925.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="1490.0,790.0 1425.0,1005.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
-<rect x="1490.0" y="955.0" width="250.0" height="90.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
-<circle cx="1720.0" cy="971.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
-<polyline points="1720.0,975.5 1720.0,985.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1713.0,979.0 1727.0,979.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="1714.0,993.0 1720.0,985.0 1726.0,993.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="1615.0" y="980.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«external system»</text>
-<text x="1615.0" y="1006.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Weather Service</text>
-<text x="1615.0" y="1030.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">(Open-Meteo)</text>
-<polyline points="1490.0,1000.0 1425.0,1005.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="630.0,1480.0 530.0,1480.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<g transform="rotate(0.0 580.0 1480.0)">
+<text x="580.0" y="1473.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
+</g>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,995.0 530.0,995.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1053.0 530.0,1053.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1111.0 530.0,1111.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1169.0 530.0,1169.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1227.0 530.0,1227.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1285.0 530.0,1285.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1343.0 530.0,1343.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<polyline points="630.0,1198.0 580.0,1198.0 580.0,1401.0 530.0,1401.0" fill="none" stroke="#3D4B4F" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#open)"/>
+<text x="606.0" y="1188.0" font-size="15" font-weight="normal" fill="#4F5F64" text-anchor="middle" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="113.0,324.0 220.0,110.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,188.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,266.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,344.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,422.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,500.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="113.0,324.0 220.0,578.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="21" y="402" width="128" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<circle cx="85" cy="289" r="17" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.2"/>
+<polyline points="85.0,306.0 85.0,354.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="57.0,324.0 113.0,324.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="61.0,394.0 85.0,354.0 109.0,394.0" fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="85.0" y="422.0" font-size="20" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Homeowner</text>
+<rect x="962.0" y="742.0" width="200.0" height="90.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
+<circle cx="1142.0" cy="758.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
+<polyline points="1142.0,762.5 1142.0,772.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1135.0,766.0 1149.0,766.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1136.0,780.0 1142.0,772.0 1148.0,780.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1062.0" y="767.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«device»</text>
+<text x="1062.0" y="793.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">ESP32</text>
+<text x="1062.0" y="817.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Controller</text>
+<polyline points="962.0,787.0 930.0,670.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="962.0,787.0 930.0,748.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="962.0,787.0 930.0,826.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="962.0,787.0 930.0,904.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="962.0" y="1307.0" width="200.0" height="66.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
+<circle cx="1142.0" cy="1323.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
+<polyline points="1142.0,1327.5 1142.0,1337.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1135.0,1331.0 1149.0,1331.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1136.0,1345.0 1142.0,1337.0 1148.0,1345.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1062.0" y="1332.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«timer»</text>
+<text x="1062.0" y="1358.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Scheduler</text>
+<polyline points="962.0,1340.0 930.0,1198.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="962.0,1340.0 930.0,1480.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="962.0,1340.0 930.0,1558.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="962.0" y="1507.0" width="200.0" height="90.0" rx="4" fill="#FBF6EC" stroke="#1F2A2E" stroke-width="2"/>
+<circle cx="1142.0" cy="1523.0" r="4.5" fill="none" stroke="#1F2A2E" stroke-width="1.4"/>
+<polyline points="1142.0,1527.5 1142.0,1537.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1135.0,1531.0 1149.0,1531.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1136.0,1545.0 1142.0,1537.0 1148.0,1545.0" fill="none" stroke="#1F2A2E" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1062.0" y="1532.0" font-size="16" font-weight="normal" fill="#4F5F64" text-anchor="middle">«external system»</text>
+<text x="1062.0" y="1558.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">Weather Service</text>
+<text x="1062.0" y="1582.0" font-size="19" font-weight="bold" fill="#1F2A2E" text-anchor="middle">(Open-Meteo)</text>
+<polyline points="962.0,1552.0 930.0,1558.0" fill="none" stroke="#1F2A2E" stroke-width="1.7" stroke-linejoin="round"/>
 </svg>

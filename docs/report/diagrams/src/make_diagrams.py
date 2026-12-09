@@ -4,8 +4,8 @@ Run:  python3 docs/report/diagrams/src/make_diagrams.py
 It writes use-case-diagram.svg, block-diagram.svg and component-diagram.svg
 next to this file. Uses the Python standard library only.
 
-Each diagram is sized for a full landscape A4 page in the report (about 9.3 in
-wide), so the text prints at 7 pt or more.
+Each diagram is drawn in portrait shape for the full width of a portrait A4 page
+in the report (about 6.3 in), so the text prints at 7 pt or more.
 """
 import math
 import os
@@ -128,10 +128,10 @@ def ball_edge(bx, by, fx, fy, r=12):
 
 
 # =====================================================================
-# 1. Use case diagram
+# 1. Use case diagram (portrait)
 # =====================================================================
 def use_case():
-    s = SVG(1760, 1070)
+    s = SVG(1170, 1615)
     UC = {}
 
     def uc(key, cx, cy, w, name, uid=None, note=None, fill=TINT):
@@ -159,88 +159,78 @@ def use_case():
         side = "left" if p_from[0] < UC[key][0] else "right"
         s.line([p_from, tip(key, side)], color=INK, sw=1.7)
 
-    def dep(a, b, label, at=0.3, side=None):
-        """Dashed «include»/«extend» arrow from use case a to use case b."""
+    def dep(a, b, label, at=0.5):
+        """Dashed «include»/«extend» arrow from use case a to use case b, tip to tip."""
         ax, bx = UC[a][0], UC[b][0]
-        if abs(ax - bx) > 50:          # different columns: tip to tip
-            pa = tip(a, "left" if bx < ax else "right")
-            pb = tip(b, "right" if bx < ax else "left")
-        else:                           # same column: border to border
-            pa = ell_edge(*UC[a], *centre(b))
-            pb = ell_edge(*UC[b], *centre(a))
+        pa = tip(a, "left" if bx < ax else "right")
+        pb = tip(b, "right" if bx < ax else "left")
         s.line([pa, pb], dash="8 6", head="open")
         lx = pb[0] + (pa[0] - pb[0]) * at
         ly = pb[1] + (pa[1] - pb[1]) * at
-        if side == "right":
-            s.text(lx + 12, ly + 6, label, size=16, fill=GREY, anchor="start")
-            return
         ang = math.degrees(math.atan2(pa[1] - pb[1], pa[0] - pb[0]))
         if ang > 90:
             ang -= 180
         elif ang < -90:
             ang += 180
         s.add(f'<g transform="rotate({ang:.1f} {lx:.1f} {ly:.1f})">')
-        s.text(lx, ly - 6, label, size=16, fill=GREY, halo=True)
+        s.text(lx, ly - 7, label, size=16, fill=GREY, halo=True)
         s.add("</g>")
 
     # system boundary
-    s.rect(190, 12, 1455, 1058, fill="#FFFFFF", stroke=INK, sw=2.2, rx=6)
-    s.text(822, 48, "Tawfeer — Smart Energy Management System", size=24, weight="bold",
+    s.rect(170, 12, 945, 1600, fill="#FFFFFF", stroke=INK, sw=2.2, rx=6)
+    s.text(557, 50, "Tawfeer — Smart Energy Management System", size=23, weight="bold",
            fill=TEAL)
 
-    # column A: homeowner use cases
-    A, WA = 400, 345
-    for key, y, name in [("UC1", 115, "Log In"), ("UC2", 200, "View Dashboard"),
-                         ("UC3", 285, "Monitor Live Energy"),
-                         ("UC4", 370, "View Energy Forecasts"),
-                         ("UC5", 455, "View Bill & Savings"), ("UC6", 540, "View AI Decisions"),
-                         ("UC7", 665, "View Decision Explanation"),
-                         ("UC8", 770, "View Performance Comparison")]:
-        uc(key, A, y, WA, name, key)
+    # top part: the homeowner's use cases
+    A, WA = 385, 330
+    rows = [("UC1", "Log In"), ("UC2", "View Dashboard"), ("UC3", "Monitor Live Energy"),
+            ("UC4", "View Energy Forecasts"), ("UC5", "View Bill & Savings"),
+            ("UC6", "View AI Decisions")]
+    for i, (key, name) in enumerate(rows):
+        uc(key, A, 110 + i * 78, WA, name, key)
+    uc("UC8", A, 578, WA, "View Performance Comparison", "UC8")
+    uc("UC7", 780, 500, 300, "View Decision Explanation", "UC7")
+    dep("UC7", "UC6", "«extend»")
 
-    # column B: included / extending sub use cases
-    B, WB = 790, 350
-    uc("VAL", B, 115, WB, "Validate & Store Readings", fill="#FFFFFF")
-    uc("SAFE", B, 255, WB, "Apply Local Safety Rules", fill="#FFFFFF")
-    uc("BACK", B, 325, WB, "Run Backup Model (later)", fill="#FFFFFF")
+    s.rect(625, 95, 930, 175, fill=SAND, stroke=GREY, sw=1.4, rx=2)
+    s.lines(777, 128, ["UC2 – UC8 need the homeowner", "to be logged in (UC1)."],
+            size=17, fill=INK, gap=24)
+
+    # bottom part: device, planning and scheduled use cases
+    B, WB = 360, 340
+    C, WC = 780, 300
+    uc("VAL", B, 670, WB, "Validate & Store Readings", fill="#FFFFFF")
+    uc("SAFE", B, 826, WB, "Apply Local Safety Rules", fill="#FFFFFF")
+    uc("BACK", B, 904, WB, "Run Backup Model (later)", fill="#FFFFFF")
     inc10 = ["Forecast Solar Energy", "Forecast Home Usage", "Predict Battery State",
              "Forecast Grid Availability", "Optimize Energy Cost", "Manage Battery Charging",
              "Schedule Flexible Devices", "Keep Critical Devices Powered"]
     for i, name in enumerate(inc10):
-        uc(f"P{i}", B, 430 + i * 63, WB, name, fill="#FFFFFF")
-    uc("VER", B, 925, WB, "Validate New Model Version", fill="#FFFFFF")
+        uc(f"P{i}", B, 995 + i * 58, WB, name, fill="#FFFFFF")
+    uc("VER", B, 1480, WB, "Validate New Model Version", fill="#FFFFFF")
 
-    # column C: system-side use cases
-    C, WC = 1265, 320
-    uc("UC9", C, 115, WC, "Send Sensor Data", "UC9")
-    uc("UC11", C, 195, WC, "Receive Control Commands", "UC11")
-    uc("UC12", C, 275, WC, "Control Home Devices", "UC12")
-    uc("UC13", C, 355, WC, "Maintain Local Operation", "UC13")
-    uc("UC10", C, 650, WC, "Generate Energy Plan", "UC10", note="every 15 min")
-    uc("UC14", C, 925, WC, "Retrain AI Models", "UC14", note="weekly")
-    uc("UC15", C, 1005, WC, "Fetch Weather Forecast", "UC15", note="hourly")
+    uc("UC9", C, 670, WC, "Send Sensor Data", "UC9")
+    uc("UC11", C, 748, WC, "Receive Control Commands", "UC11")
+    uc("UC12", C, 826, WC, "Control Home Devices", "UC12")
+    uc("UC13", C, 904, WC, "Maintain Local Operation", "UC13")
+    uc("UC10", C, 1198, WC, "Generate Energy Plan", "UC10", note="every 15 min")
+    uc("UC14", C, 1480, WC, "Retrain AI Models", "UC14", note="weekly")
+    uc("UC15", C, 1558, WC, "Fetch Weather Forecast", "UC15", note="hourly")
 
-    # include / extend relations
-    dep("UC9", "VAL", "«include»", at=0.5)
-    dep("UC13", "SAFE", "«include»", at=0.3)
-    dep("BACK", "UC13", "«extend»", at=0.5)
+    dep("UC9", "VAL", "«include»")
+    dep("UC13", "SAFE", "«include»", at=0.4)
+    dep("BACK", "UC13", "«extend»")
+    dep("UC14", "VER", "«include»")
     # UC10's eight includes share one trunk (UML shorthand for several dependencies)
     src = tip("UC10", "left")
     trunk = (src[0] + tip("P0", "right")[0]) / 2
     for i in range(len(inc10)):
         tx, ty = tip(f"P{i}", "right")
         s.line([src, (trunk, src[1]), (trunk, ty), (tx, ty)], dash="8 6", head="open")
-    s.text((src[0] + trunk) / 2 + 2, src[1] - 10, "«include»", size=15, fill=GREY, halo=True)
-    dep("UC14", "VER", "«include»", at=0.5)
-    dep("UC7", "UC6", "«extend»", at=0.5, side="right")
-
-    # note: login precondition
-    s.rect(240, 870, 555, 950, fill=SAND, stroke=GREY, sw=1.4, rx=2)
-    s.lines(397, 903, ["UC2 – UC8 need the homeowner", "to be logged in (UC1)."],
-            size=17, fill=INK, gap=24)
+    s.text((src[0] + trunk) / 2 + 1, src[1] - 10, "«include»", size=15, fill=GREY, halo=True)
 
     # actors
-    hx, hy = 92, 440
+    hx, hy = 85, 344
     for k in ["UC1", "UC2", "UC3", "UC4", "UC5", "UC6", "UC8"]:
         assoc((hx + 28, hy - 20), k)
     s.rect(hx - 64, hy + 58, hx + 64, hy + 86, fill="#FFFFFF", stroke="none", sw=0, rx=0)
@@ -249,20 +239,21 @@ def use_case():
     def left_mid(box):
         return (box[0], (box[1] + box[3]) / 2)
 
-    esp = s.actor_box(1615, 235, ["ESP32", "Controller"], "«device»")
+    esp = s.actor_box(1062, 787, ["ESP32", "Controller"], "«device»", w=200)
     for k in ["UC9", "UC11", "UC12", "UC13"]:
         assoc(left_mid(esp), k)
-    sch = s.actor_box(1615, 790, ["Scheduler"], "«timer»")
+    sch = s.actor_box(1062, 1340, ["Scheduler"], "«timer»", w=200)
     for k in ["UC10", "UC14", "UC15"]:
         assoc(left_mid(sch), k)
-    wea = s.actor_box(1615, 1000, ["Weather Service", "(Open-Meteo)"], "«external system»")
+    wea = s.actor_box(1062, 1552, ["Weather Service", "(Open-Meteo)"], "«external system»",
+                      w=200)
     assoc(left_mid(wea), "UC15")
 
     s.save("use-case-diagram.svg")
 
 
 # =====================================================================
-# 2. Architecture (block) diagram
+# 2. Architecture (block) diagram (portrait)
 # =====================================================================
 def block(s, x1, y1, x2, title, body, fill="#FFFFFF", dash=None, note=None, h=None):
     n = len(body) + (1 if note else 0)
@@ -276,75 +267,83 @@ def block(s, x1, y1, x2, title, body, fill="#FFFFFF", dash=None, note=None, h=No
     return (x1, y1, x2, y2)
 
 
-def architecture():
-    s = SVG(1760, 870)
-    s.text(880, 38, "Tawfeer — System Architecture", size=26, weight="bold", fill=TEAL)
+def zone(s, x1, y1, x2, y2, name):
+    s.rect(x1, y1, x2, y2, fill=SAND, stroke="#C9BFA9", sw=1.6, rx=14, dash="8 6")
+    s.text(x1 + 18, y1 + 28, name, size=16, weight="bold", fill=GREY, anchor="start")
 
-    zones = [(15, 445, "HOME  ·  12 V MODEL"), (590, 1290, "SERVER  ·  TEAM LAPTOP"),
-             (1370, 1745, "OUTSIDE")]
-    for x1, x2, name in zones:
-        s.rect(x1, 60, x2, 785, fill=SAND, stroke="#C9BFA9", sw=1.6, rx=14, dash="8 6")
-        s.text(x1 + 18, 88, name, size=16, weight="bold", fill=GREY, anchor="start")
+
+def architecture():
+    s = SVG(1180, 1375)
+    s.text(590, 38, "Tawfeer — System Architecture", size=26, weight="bold", fill=TEAL)
+
+    zone(s, 40, 60, 790, 525, "HOME  ·  12 V MODEL")
+    zone(s, 820, 60, 1160, 525, "TESTING  ·  ON THE LAPTOP")
+    zone(s, 40, 575, 1160, 1040, "SERVER  ·  TEAM LAPTOP")
+    zone(s, 40, 1095, 1160, 1310, "OUTSIDE")
 
     # home
-    block(s, 40, 105, 420, "Sensors",
+    block(s, 60, 105, 400, "Sensors",
           ["INA219 ×4 — voltage & current", "BH1750 — light", "BME280 — air temp & humidity",
            "DS18B20 — battery temperature", "DS3231 — real-time clock"])
-    block(s, 40, 360, 420, "ESP32 Controller",
-          ["reads sensors · drives relays", "local safety rules"], h=115)
-    block(s, 40, 540, 420, "Power & Devices",
+    block(s, 440, 105, 770, "Power & Devices",
           ["20 W panel + PWM controller", "12 V 7 Ah battery",
            "19 V adapter = “grid” (relay 1)", "XL4015 grid charger (relay 2)",
-           "LED lamp (critical) · fan (flexible)"])
-    s.flow([(230, 300), (230, 360)], "readings", dx=12, dy=6, anchor="start")
-    s.flow([(230, 475), (230, 540)], "on / off", dx=12, dy=6, anchor="start")
+           "LED lamp (critical)", "fan (flexible)"])
+    block(s, 220, 395, 620, "ESP32 Controller",
+          ["reads sensors · drives relays", "local safety rules"], h=110)
+    s.flow([(300, 300), (300, 395)], "readings", dx=12, dy=6, anchor="start")
+    s.flow([(580, 395), (580, 325)], "on / off", dx=12, dy=6, anchor="start")
+
+    # testing
+    block(s, 840, 105, 1140, "Simulator",
+          ["virtual ESP32 for testing", "real Damascus weather", "2022–2024"], dash="8 6")
 
     # server
-    block(s, 615, 105, 915, "AI Prediction Models",
+    block(s, 100, 630, 1140, "FastAPI Backend",
+          ["device gateway · control loop · bill calculator",
+           "scheduler · dashboard REST API"], h=110)
+    s.flow([(380, 505), (380, 630)], ["readings every 5 s", "HTTP / JSON"], dx=-12, dy=-24,
+           anchor="end")
+    s.flow([(520, 630), (520, 505)], ["commands + reason", "every 15 min"], dx=12, dy=-24,
+           anchor="start")
+    s.flow([(990, 250), (990, 630)], "same device API", both=True, at=0.45, dx=-12,
+           anchor="end")
+
+    block(s, 100, 820, 380, "AI Prediction Models",
           ["Moirai · MOMENT", "TimesFM + XGBoost", "XGBoost (grid, decision)"],
           note="retrained weekly")
-    block(s, 995, 105, 1265, "Energy Planner",
+    block(s, 460, 820, 740, "Energy Planner",
           ["PuLP optimizer", "24 h least-cost plan", "re-planned every 15 min"], h=170)
-    block(s, 615, 360, 1265, "FastAPI Backend",
-          ["device gateway · control loop · bill calculator",
-           "scheduler · dashboard REST API"], h=115)
-    block(s, 615, 565, 915, "Simulator",
-          ["virtual ESP32 for testing", "real Damascus weather", "2022–2024"], dash="8 6")
-    block(s, 995, 565, 1265, "PostgreSQL",
-          ["readings · forecasts", "plans with reasons", "model versions · bills"])
-
-    s.flow([(915, 190), (995, 190)], "forecasts", dy=-12)
-    s.flow([(765, 360), (765, 275)], "input data", dx=12, dy=6, anchor="start")
-    s.flow([(1130, 275), (1130, 360)], "plan + reason", dx=12, dy=6, anchor="start")
-    s.flow([(1130, 475), (1130, 565)], "store / read", both=True, dx=12, dy=6, anchor="start")
-    s.flow([(765, 475), (765, 565)], "same device API", both=True, dx=12, dy=6,
+    block(s, 860, 820, 1140, "PostgreSQL",
+          ["readings · forecasts", "plans with reasons", "model versions · bills"], h=170)
+    s.flow([(240, 740), (240, 820)], "input data", dx=12, dy=6, anchor="start")
+    s.flow([(380, 905), (460, 905)], "forecasts", dy=-12, size=16)
+    s.flow([(600, 820), (600, 740)], "plan + reason", dx=12, dy=6, anchor="start")
+    s.flow([(1000, 740), (1000, 820)], "store / read", both=True, dx=12, dy=6,
            anchor="start")
-
-    # ESP32 <-> backend
-    s.flow([(420, 395), (615, 395)], ["readings every 5 s", "HTTP / JSON"], dy=-36)
-    s.flow([(615, 442), (420, 442)], ["commands + reason", "every 15 min"], dy=30)
 
     # outside
-    block(s, 1395, 105, 1720, "Open-Meteo", ["weather forecast API"])
-    block(s, 1395, 360, 1720, "Web Dashboard", ["React + TypeScript"], h=115)
-    s.flow([(1395, 180), (1265, 370)], "hourly forecast", at=0.42, dx=14, dy=-2,
-           anchor="start")
-    s.flow([(1265, 417), (1395, 417)], "REST", both=True, dy=-12)
-    s.stick(1557, 620, "Homeowner")
-    s.line([(1557, 548), (1557, 475)], color=INK, sw=1.8)
+    block(s, 60, 1145, 380, "Open-Meteo", ["weather forecast API"], h=95)
+    block(s, 620, 1145, 980, "Web Dashboard", ["React + TypeScript"], h=95)
+    s.flow([(75, 1145), (75, 685), (100, 685)])
+    s.text(90, 1072, "hourly forecast", size=17, fill=GREY, anchor="start", halo=True)
+    s.flow([(800, 1145), (800, 740)], both=True)
+    s.text(812, 1072, "REST API", size=17, fill=GREY, anchor="start", halo=True)
+    s.stick(1085, 1205, "Homeowner")
+    s.line([(980, 1192), (1057, 1185)], color=INK, sw=1.8)
 
     # legend
-    s.flow([(30, 830), (95, 830)])
-    s.text(108, 836, "data flow", size=17, fill=GREY, anchor="start")
-    s.rect(255, 816, 310, 844, fill="#FFFFFF", stroke=TEAL, sw=2.4, rx=4, dash="8 6")
-    s.text(324, 836, "used for testing before the hardware is ready", size=17, fill=GREY,
+    s.flow([(40, 1350), (105, 1350)])
+    s.text(118, 1356, "data flow", size=17, fill=GREY, anchor="start")
+    s.rect(265, 1336, 320, 1364, fill="#FFFFFF", stroke=TEAL, sw=2.4, rx=4, dash="8 6")
+    s.text(334, 1356, "used for testing before the hardware is ready", size=17, fill=GREY,
            anchor="start")
 
     s.save("block-diagram.svg")
 
 
 # =====================================================================
-# 3. Component diagram
+# 3. Component diagram (portrait)
 # =====================================================================
 def component(s, x1, y1, x2, name, tech, stereo="«component»", items=None):
     y2 = y1 + (112 + 28 * len(items) if items else 105)
@@ -367,69 +366,71 @@ def component(s, x1, y1, x2, name, tech, stereo="«component»", items=None):
 
 def ball(s, x, y, label, lx=0, ly=-20, anchor="middle"):
     s.add(f'<circle cx="{x}" cy="{y}" r="12" fill="#FFFFFF" stroke="{TEAL}" stroke-width="2.4"/>')
-    s.text(x + lx, y + ly, label, size=17, weight="bold", fill=TEAL, anchor=anchor, halo=True)
+    for i, ln in enumerate(label if isinstance(label, list) else [label]):
+        s.text(x + lx, y + ly + i * 20, ln, size=17, weight="bold", fill=TEAL, anchor=anchor,
+               halo=True)
 
 
 def components():
-    s = SVG(1800, 950)
+    s = SVG(1180, 1010)
     R = 12
 
     # legend
-    s.rect(20, 20, 480, 140, fill="#FFFFFF", stroke="#C9BFA9", sw=1.3, rx=6)
-    s.line([(45, 60), (85, 60)], color=TEAL, sw=2.4)
-    s.add(f'<circle cx="97" cy="60" r="12" fill="#FFFFFF" stroke="{TEAL}" stroke-width="2.4"/>')
-    s.text(128, 66, "interface provided by a component", size=17, fill=INK, anchor="start")
-    s.line([(45, 108), (107, 108)], dash="8 6", head="open")
-    s.text(128, 114, "uses (depends on) an interface", size=17, fill=INK, anchor="start")
+    s.rect(690, 25, 1135, 145, fill="#FFFFFF", stroke="#C9BFA9", sw=1.3, rx=6)
+    s.line([(712, 65), (752, 65)], color=TEAL, sw=2.4)
+    s.add(f'<circle cx="764" cy="65" r="12" fill="#FFFFFF" stroke="{TEAL}" stroke-width="2.4"/>')
+    s.text(792, 71, "interface provided by a component", size=17, fill=INK, anchor="start")
+    s.line([(712, 113), (774, 113)], dash="8 6", head="open")
+    s.text(792, 119, "uses (depends on) an interface", size=17, fill=INK, anchor="start")
 
-    # Open-Meteo
-    component(s, 720, 25, 1080, "Open-Meteo", "weather forecast API",
-              stereo="«external system»")
-    s.line([(900, 130), (900, 210 - R)], color=TEAL, sw=2.4)
-    ball(s, 900, 210, "IWeather", lx=22, ly=6, anchor="start")
+    # top row: web dashboard and the weather service
+    component(s, 30, 30, 310, "Web Dashboard", "React + TypeScript")
+    component(s, 350, 30, 650, "Open-Meteo", "weather forecast API", stereo="«external system»")
 
     # backend
-    back = component(s, 680, 295, 1120, "FastAPI Backend", "Python · FastAPI",
+    back = component(s, 300, 290, 750, "FastAPI Backend", "Python · FastAPI",
                      items=["Device gateway", "Control loop (every 15 min)", "Bill calculator",
                             "Scheduler (hourly weather, weekly retraining)", "Dashboard API"])
-    s.line([(900, 295), (900, 210 + R)], dash="8 6", head="open")
     yb = back[3]
 
-    # IDashboard
-    yi = 440
-    s.line([(680, yi), (580 + R, yi)], color=TEAL, sw=2.4)
-    ball(s, 580, yi, "IDashboard (REST)", ly=-22)
-    component(s, 30, yi - 52, 390, "Web Dashboard", "React + TypeScript")
-    s.line([(390, yi), (580 - R, yi)], dash="8 6", head="open")
+    # IWeather: provided by Open-Meteo, used by the backend
+    s.line([(500, 135), (500, 215 - R)], color=TEAL, sw=2.4)
+    ball(s, 500, 215, "IWeather", lx=22, ly=6, anchor="start")
+    s.line([(500, 290), (500, 215 + R)], dash="8 6", head="open")
 
-    # IDevice: firmware and simulator use the same interface
-    s.line([(1120, yi), (1225 - R, yi)], color=TEAL, sw=2.4)
-    ball(s, 1225, yi, "IDevice (HTTP/JSON)", ly=-22)
-    component(s, 1450, 290, 1780, "ESP32 Firmware", "C++ · Arduino / PlatformIO")
-    component(s, 1450, 485, 1780, "Simulator", "Python · virtual ESP32")
-    for y in (342, 537):
-        s.line([(1450, y), (1360, y), (1360, yi), (1225 + R, yi)], dash="8 6", head="open")
+    # IDashboard: provided by the backend, used by the web dashboard
+    s.line([(300, 330), (170, 330), (170, 215 + R)], color=TEAL, sw=2.4)
+    ball(s, 170, 215, "IDashboard (REST)", lx=22, ly=6, anchor="start")
+    s.line([(170, 135), (170, 215 - R)], dash="8 6", head="open")
 
-    # bottom row
-    rowy1, by = 760, 680
-    component(s, 175, rowy1, 625, "Forecasting Models", "Moirai · MOMENT · TimesFM · XGBoost")
-    component(s, 685, rowy1, 995, "Energy Planner", "Python · PuLP")
-    component(s, 1055, rowy1, 1385, "PostgreSQL", "relational database")
-    tr = component(s, 1450, rowy1, 1780, "Model Trainer", "Python · runs weekly")
-    rowy2 = tr[3]
+    # IDevice: provided by the backend, used by the firmware and the simulator
+    s.line([(750, 410), (815 - R, 410)], color=TEAL, sw=2.4)
+    ball(s, 815, 410, ["IDevice", "(HTTP/JSON)"], ly=-42)
+    component(s, 915, 290, 1165, "ESP32 Firmware", "C++ · PlatformIO")
+    component(s, 915, 440, 1165, "Simulator", "Python · virtual ESP32")
+    for y in (342, 492):
+        s.line([(915, y), (890, y), (890, 410), (815 + R, 410)], dash="8 6", head="open")
 
-    for x, name in [(400, "IForecast"), (840, "IPlan"), (1220, "SQL")]:
-        s.line([(x, rowy1), (x, by + R)], color=TEAL, sw=2.4)
+    # models, planner, database
+    by, row1 = 625, 700
+    component(s, 30, row1, 380, "Forecasting Models", "Moirai · MOMENT · TimesFM · XGBoost")
+    component(s, 410, row1, 680, "Energy Planner", "Python · PuLP")
+    component(s, 740, row1, 1060, "PostgreSQL", "relational database")
+    for x, name in [(205, "IForecast"), (545, "IPlan")]:
+        s.line([(x, row1), (x, by + R)], color=TEAL, sw=2.4)
         ball(s, x, by, name, lx=-20, ly=6, anchor="end")
+    s.line([(900, row1), (900, by + R)], color=TEAL, sw=2.4)
+    ball(s, 900, by, "SQL", lx=20, ly=-14, anchor="start")
 
-    # backend uses IForecast, IPlan, SQL
-    s.line([(720, yb), ball_edge(400, by, 720, yb)], dash="8 6", head="open")
-    s.line([(840, yb), (840, by - R)], dash="8 6", head="open")
-    s.line([(1090, yb), ball_edge(1220, by, 1090, yb)], dash="8 6", head="open")
-    # trainer uses SQL and updates the forecasting models
-    s.line([(1500, rowy1), (1500, by), (1220 + R, by)], dash="8 6", head="open")
-    s.line([(1615, rowy2), (1615, 915), (400, 915), (400, rowy2)], dash="8 6", head="open")
-    s.text(1008, 909, "«updates»  new model versions, weekly", size=17, fill=GREY, halo=True)
+    s.line([(330, yb), ball_edge(205, by, 330, yb)], dash="8 6", head="open")
+    s.line([(545, yb), (545, by - R)], dash="8 6", head="open")
+    s.line([(720, yb), ball_edge(900, by, 720, yb)], dash="8 6", head="open")
+
+    # model trainer: uses SQL, updates the forecasting models
+    tr = component(s, 30, 880, 380, "Model Trainer", "Python · runs weekly")
+    s.line([(205, 880), (205, 805)], dash="8 6", head="open")
+    s.text(217, 848, "«updates» weekly", size=17, fill=GREY, anchor="start")
+    s.line([(380, 932), (1100, 932), (1100, by), (900 + R, by)], dash="8 6", head="open")
 
     s.save("component-diagram.svg")
 

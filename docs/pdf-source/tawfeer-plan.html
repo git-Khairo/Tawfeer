@@ -21,7 +21,7 @@
     size: A4;
     margin: 20mm 18mm 18mm 18mm;
     @top-left { content: "Tawfeer  ·  Project Plan"; font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; letter-spacing: 0.04em; }
-    @top-right { content: "Version 1 · 16 Nov 2026"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
+    @top-right { content: "Version 2 · 10 Dec 2026"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
     @bottom-right { content: counter(page); font: 600 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #0E5A52; }
     @bottom-left { content: "Tawfeer  —  Smarter energy, smaller bills"; font: 8pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #5E6E6C; }
   }
@@ -187,7 +187,7 @@
 
   <div class="foot">
     <div><strong>University graduation project</strong>Team of 4 · 6 months · November 2026 – May 2027</div>
-    <div style="text-align:right"><strong>Version 1</strong>16 November 2026</div>
+    <div style="text-align:right"><strong>Version 2</strong>10 December 2026</div>
   </div>
 </section>
 
@@ -216,11 +216,12 @@
     <li><span class="k">5</span>The AI</li>
     <li><span class="k">6</span>The experiment</li>
     <li><span class="k">7</span>Business model</li>
-    <li><span class="k">8</span>Team</li>
-    <li><span class="k">9</span>Timeline</li>
-    <li><span class="k">10</span>Must-have vs later</li>
-    <li><span class="k">11</span>Risks</li>
-    <li><span class="k">12</span>Still needed</li>
+    <li><span class="k">8</span>From one house to many</li>
+    <li><span class="k">9</span>Team</li>
+    <li><span class="k">10</span>Timeline</li>
+    <li><span class="k">11</span>Must-have vs later</li>
+    <li><span class="k">12</span>Risks</li>
+    <li><span class="k">13</span>Still needed</li>
   </ol>
 
   <div class="brandbox">
@@ -514,12 +515,51 @@
     <li>Small shops, clinics and workshops: bigger bills, much more money per customer.</li>
   </ol>
   <h3>The real product (after graduation)</h3>
-  <p>The real device connects to the home's inverter through its communication port and changes its charging settings. It measures the home with clamp sensors and switches big flexible devices (water heater, pump) with smart relays. The software stays the same as in our project.</p>
+  <p>The real device connects to the home's inverter instead of the home's wiring, so a new house takes about 30 minutes to install instead of a month. Section 8 explains how. The software stays the same as in our project.</p>
 </section>
 
-<!-- ============ 8 + 9 ============ -->
+<!-- ============ 8 ============ -->
+<section>
+  <h2><span class="num">8</span>From one house to many</h2>
+  <p class="lead">In the real market the hard part is not the AI, it is the installation. Studying how a house is wired, adding sensors and testing them can take about a month per house, and no two houses are wired the same way. The real product removes that work.</p>
+
+  <h3>Connect to the inverter, not to the wiring</h3>
+  <p>Almost every solar home already has a hybrid or off-grid inverter: the one box where the panels, the battery, the grid and the home's devices meet. It already measures solar power, battery voltage, current and charge, grid voltage and home use. Its communication port (RS485 or RS232, usually Modbus) also accepts the settings our planner changes: charge from the grid or not, grid charging current, charge source priority and battery cut-off levels.</p>
+  <p>So the real device is a small ESP32 dongle plugged into that port. Nothing is rewired, and it no longer matters how each house is wired.</p>
+
+  <h3>A new house in about 30 minutes</h3>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th>Step</th><th style="width:19%">Who</th><th class="n" style="width:13%">Time</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Plug the dongle into the inverter's port. Pick the inverter model in the installer app, or scan its label.</td><td>Installer</td><td class="n">~10 min</td></tr>
+      <tr><td>2</td><td>Self-test: the app reads every value, checks that the energy adds up (sun + grid + battery ≈ home use) and switches grid charging on and off once.</td><td>App, automatic</td><td class="n">~10 min</td></tr>
+      <tr><td>3</td><td>Smart plugs or Wi-Fi relays on the flexible devices (water heater, pump), and a short questionnaire about the house.</td><td>Installer and owner</td><td class="n">~10 min</td></tr>
+      <tr><td>4</td><td>Watch-only mode: Tawfeer recommends but controls nothing. It learns the home's use, the grid hours, the real battery size and the panels' real output.</td><td>System, automatic</td><td class="n">1–2 weeks</td></tr>
+      <tr class="hl"><td>5</td><td>Control on. The weekly retraining keeps it adapting.</td><td>System</td><td class="n">—</td></tr>
+    </tbody>
+  </table>
+  <div class="callout teal"><strong>Why our AI makes this possible:</strong> the foundation models (Moirai, MOMENT) give useful forecasts from day one with little data from the house, and Model 5 learns the grid hours from the grid voltage the inverter measures. The system learns the house, instead of an engineer studying it for a month.</div>
+
+  <h3>Houses that are different</h3>
+  <ul>
+    <li><strong>An inverter we don't support yet, or only part of the house on the inverter:</strong> clip-on current sensors (CT clamps) around the wires, with no cutting.</li>
+    <li><strong>Different setups</strong> (a generator “ampere” subscription, two inverters together, critical and normal circuits apart): the questionnaire picks one of a few standard house types.</li>
+    <li><strong>Safety:</strong> we only write settings inside safe limits, and never override the inverter's own protections.</li>
+  </ul>
+
+  <h3>How we grow</h3>
+  <ul>
+    <li><strong>Few protocols, many brands.</strong> Many inverter brands are the same inverter under a different name, sharing one protocol. We ask 2–3 local installers which models they fit most, and support those first.</li>
+    <li><strong>Solar installers as partners.</strong> They already visit every house and install the inverters. Tawfeer becomes an add-on they fit in the same visit, and they become our sales channel.</li>
+  </ul>
+
+  <h3>What changes in the graduation project</h3>
+  <p>Nothing in the plan. The 12V model stays our demo. In the software, the ESP32 and the simulator already use the same device interface (IDevice). An inverter adapter is one more version of it, so the backend, the AI and the planner stay the same. The thesis presents this as Tawfeer's path to the market.</p>
+</section>
+
+<!-- ============ 9 + 10 ============ -->
 <section class="page-break">
-  <h2><span class="num">8</span>Team</h2>
+  <h2><span class="num">9</span>Team</h2>
   <p>The team has 4 people: one on hardware and the website, three on the AI. Names to be filled in by the team.</p>
   <table>
     <thead><tr><th style="width:20%">Person</th><th style="width:30%">Main work</th><th style="width:25%">Models</th><th>Also helps with</th></tr></thead>
@@ -532,7 +572,7 @@
   </table>
   <p>Everyone writes their own part of the thesis from day one. One shared Git repository; every change goes in through a short review by one other team member.</p>
 
-  <h2><span class="num">9</span>Timeline</h2>
+  <h2><span class="num">10</span>Timeline</h2>
   <div class="figure">
     <svg viewBox="0 0 760 380" role="img" aria-label="Six-month timeline" font-size="11.5" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
       <g stroke="#C9D6D3"><line x1="120" x2="120" y1="30" y2="38"/><line x1="222" x2="222" y1="30" y2="38"/><line x1="324" x2="324" y1="30" y2="38"/><line x1="426" x2="426" y1="30" y2="38"/><line x1="528" x2="528" y1="30" y2="38"/><line x1="630" x2="630" y1="30" y2="38"/><line x1="732" x2="732" y1="30" y2="38"/></g>
@@ -606,9 +646,9 @@
   <p>Hardware and the grid log start in week 1, so real data flows by mid-January. Month 6 is kept for the business plan, the thesis and demo practice.</p>
 </section>
 
-<!-- ============ 10-12 ============ -->
+<!-- ============ 11-13 ============ -->
 <section class="page-break">
-  <h2><span class="num">10</span>Must-have vs later</h2>
+  <h2><span class="num">11</span>Must-have vs later</h2>
   <p>The first version is complete when the 12V model runs the full loop: sensors, predictions, planner, decision, devices switched, bill saving shown on the dashboard.</p>
   <h3>Must-have (graduation)</h3>
   <ul class="checks">
@@ -631,11 +671,11 @@
     <li>MQTT instead of HTTP; live dashboard updates (WebSockets)</li>
     <li>Telegram notifications</li>
     <li>Mobile app</li>
-    <li>Connection to real inverters and smart relays for 220V devices</li>
+    <li>Inverter adapter, smart plugs and the installer app for real homes (section 8)</li>
     <li>Reinforcement learning</li>
   </ul>
 
-  <h2><span class="num">11</span>Risks</h2>
+  <h2><span class="num">12</span>Risks</h2>
   <p>The biggest risks are hardware delays and too little real data; we reduce both by starting the hardware and the grid log in the first weeks.</p>
   <table>
     <thead><tr><th style="width:40%">Risk</th><th>What we do about it</th></tr></thead>
@@ -652,14 +692,14 @@
     </tbody>
   </table>
 
-  <h2><span class="num">12</span>Still needed</h2>
+  <h2><span class="num">13</span>Still needed</h2>
   <p>Five pieces of information are missing; the money numbers and the simulator depend on them.</p>
   <ul class="checks">
     <li>The home price levels (kWh per level and price per kWh, per 2-month cycle)</li>
     <li>A real home bill, and a workshop bill if possible</li>
     <li>Our city: the AI study uses Damascus weather data. Is that our city?</li>
-    <li>A typical home system: panel size (kW), battery size (kWh) and type (lithium or lead-acid), inverter model</li>
-    <li>Team members' names for section 8</li>
+    <li>A typical home system: panel size (kW), battery size (kWh) and type (lithium or lead-acid), inverter model, and which inverter models local installers fit most (for section 8)</li>
+    <li>Team members' names for section 9</li>
   </ul>
   <div class="callout"><strong>Start the grid log now,</strong> before any hardware arrives. Simplest way: write down the time each time government electricity comes and goes. Better way, once one ESP32 is bought: plug it into a socket fed only by the government grid and let it send a signal every minute; every gap is a power cut.</div>
 </section>
