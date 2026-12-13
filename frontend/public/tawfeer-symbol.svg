@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 630" >
+<path d="M185 335H80Q18 335 18 397V410A200 200 0 0 0 218 610H412A200 200 0 0 0 612 410V397Q612 335 550 335H445V405H500V455A50 50 0 0 1 450 505H180A50 50 0 0 1 130 455V405H185Z" fill="#0E5A52"/>
+<path d="M191 298A124 124 0 0 1 439 298Z" fill="#F2A516"/>
+<g stroke="#F2A516" stroke-width="50" stroke-linecap="round"><path d="M315 42V104"/><path d="M160 107L216 163"/><path d="M470 107L414 163"/><path d="M100 248H150"/><path d="M480 248H530"/></g>
+</svg>

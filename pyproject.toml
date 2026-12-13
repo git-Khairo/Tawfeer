@@ -3,7 +3,7 @@ name = "tawfeer"
 version = "0.1.0"
 description = "Tawfeer (توفير): AI that lowers the electricity bill of Syrian homes with solar and government electricity."
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "pandas>=2.1", "pyyaml>=6.0", "matplotlib>=3.8"]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyyaml>=6.0", "matplotlib>=3.8", "fastapi>=0.115", "uvicorn[standard]>=0.30", "httpx>=0.27"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
@@ -12,3 +12,4 @@ dev = ["pytest>=8.0"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]

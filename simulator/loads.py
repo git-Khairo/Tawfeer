@@ -77,27 +77,40 @@ class Job:
         return not self.interruptible and self.first_run is not None and self.remaining_wh > 1e-6
 
 
-def important_load_w(
+def important_load_by_device(
     devices: tuple[ImportantDevice, ...],
     index: pd.DatetimeIndex,
     seed: int,
     daily_variation: float = 0.10,
-) -> np.ndarray:
-    """Power needed by the important devices at every step (W), with a little day-to-day variation.
+) -> dict[str, np.ndarray]:
+    """Power needed by each important device at every step (W), with a little day-to-day variation.
 
     Each device has its own random numbers (from the seed and its name), so adding a device or making
     the run longer does not change the other devices or the earlier days.
     """
     hour = (index.hour + index.minute / 60.0).to_numpy()
     day_codes, days = pd.factorize(index.normalize())
-    total = np.zeros(len(index))
+    out: dict[str, np.ndarray] = {}
     for dev in devices:
         on = np.zeros(len(index), dtype=bool)
         for start, end in dev.windows:
             on |= (hour >= start) & (hour < end)
         rng = np.random.default_rng([seed, zlib.crc32(dev.name.encode("utf-8"))])
         factor = rng.uniform(1 - daily_variation, 1 + daily_variation, len(days))[day_codes]
-        total += dev.power_w * on * factor
+        out[dev.name] = dev.power_w * on * factor
+    return out
+
+
+def important_load_w(
+    devices: tuple[ImportantDevice, ...],
+    index: pd.DatetimeIndex,
+    seed: int,
+    daily_variation: float = 0.10,
+) -> np.ndarray:
+    """Total power needed by the important devices at every step (W)."""
+    total = np.zeros(len(index))
+    for arr in important_load_by_device(devices, index, seed, daily_variation).values():
+        total += arr
     return total
 
 

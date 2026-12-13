@@ -9,3 +9,8 @@ experiments/results/
 
 # macOS
 .DS_Store
+
+# Dashboard
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo

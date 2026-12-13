@@ -1,7 +1,10 @@
-# Tawfeer — Python dependencies for the simulator and tests (Phase 1).
+# Tawfeer — Python dependencies for the simulator, the backend and the tests.
 # Install:  .venv/bin/pip install -r requirements.txt
 numpy>=1.26
 pandas>=2.1
 pyyaml>=6.0
 matplotlib>=3.8
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
 pytest>=8.0

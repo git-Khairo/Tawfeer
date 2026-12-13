@@ -4,7 +4,9 @@ AI that lowers the electricity bill of Syrian homes that have both solar panels 
 University graduation project, November 2026 – May 2027. The full plan is in [`docs/`](docs/)
 (English and Arabic PDFs).
 
-> **Status: Phase 1 (simulator) is built and tested.** Hardware, backend, AI models and dashboard come next.
+> **Status: Phase 1 (simulator) is built and tested. The live simulation (backend + animated dashboard with full
+> live control and a circuit view) works.** Hardware, the database and the AI models come next.
+> Everything we know and decided is in [`docs/notes/`](docs/notes/README.md); the AI work plan is in [`ai/`](ai/README.md).
 
 ## Folders
 
@@ -16,20 +18,47 @@ University graduation project, November 2026 – May 2027. The full plan is in [
 | `data/weather/` | Real hourly Damascus weather 2022–2024 | 1 ✅ |
 | `scripts/` | Helper scripts (weather download) | 1 ✅ |
 | `experiments/` | Comparison runs and thesis charts (results are regenerated, not committed) | 1 → 5 |
-| `ai/` | The 5 AI models | 2+ |
-| `backend/` | FastAPI server and database | 2+ |
+| `ai/` | The 5 AI models + planner: one folder each, with a README on what to build | 2+ |
+| `backend/` | FastAPI server: device API, the brain, live feed (database later) | 2 🟡 |
 | `firmware/` | ESP32 code | 2+ |
-| `frontend/` | React dashboard | 2+ |
-| `docs/` | Project plan PDFs, brand/logo files, Phase 1 charts | — |
+| `frontend/` | React dashboard: the animated live home | 2 🟡 |
+| `docs/` | Project plan PDFs, report, brand/logo files, Phase 1 charts, **project notes** (`docs/notes/`) | — |
 
 ## Setup (once)
 
-Needs Python 3.11 or newer (3.12 recommended).
+Needs Python 3.11 or newer (3.12 recommended), and Node.js 20+ for the dashboard.
 
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+npm --prefix frontend install
 ```
+
+## Watch the live simulation
+
+Two terminals:
+
+```bash
+.venv/bin/uvicorn backend.main:app --port 8000
+```
+
+```bash
+npm --prefix frontend run dev
+```
+
+Open http://localhost:5173, pick a home, a brain, a day and a speed, and press **Start**. The backend starts the
+simulated home (`simulator/live.py`) as its own process. It behaves like the real ESP32: every 15 simulated
+minutes it sends what it sees to the backend, the brain (running on the backend) answers with a command, and
+the home reports what it measured. The dashboard shows the house (sun, panels, battery, grid, every device and the
+power flowing between them), the brain's reason for each decision, the bill, and the last 24 hours. At the end
+it shows the run's summary, which is exactly the same as a batch run of the same days (a test checks this).
+
+You control everything while it runs: a switch (Auto / On / Off + power) on every device, the breakers of the
+panels, battery and grid, the sun strength, a power cut or the grid forced on, how much the family uses, the
+battery level, and the brain's choices (grid charging, home supply). Pause and press **+1 step** to move 15
+minutes at a time. The **Circuit** tab shows every component (panels, MPPT/PWM, battery, charger, inverter,
+transfer switch, meter, breakers, a relay per device, the ESP32) with live volts, amps and watts, and the six
+sensors the ESP32 reads.
 
 ## Run the simulator
 
@@ -50,7 +79,7 @@ today) and prints the bill, grid energy, wasted sun, comfort and battery numbers
 Each run saves `summary.json`, `log.csv` (every 15 minutes, with the brain's reason), `jobs.csv` and two charts
 in `experiments/results/<scenario>__<brain>__<start>__<days>d__seed<seed>/`.
 
-## Run the checks
+## Run the checks (all of them, including the backend)
 
 ```bash
 .venv/bin/python -m pytest

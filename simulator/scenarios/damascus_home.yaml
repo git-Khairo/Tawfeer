@@ -52,6 +52,39 @@ grid:
     skip_probability: 0.10     # 10% of expected "on" periods never come
   log: null                    # e.g. data/grid/damascus_log.csv (columns: start,end)
 
+circuit:                       # for the dashboard's circuit view and the simulated sensors only;
+                               # the energy model above does not use these numbers
+  kind: hybrid_inverter        # one box holds the MPPT, the battery charger, the inverter and the transfer switch
+  battery_chemistry: lifepo4
+  battery_nominal_v: 51.2      # 16 LiFePO4 cells in series
+  battery_resistance_ohm: 0.03 # GUESS: pack + cables
+  pv_vmp_v: 334                # GUESS: one string of 8 x 550 W panels (~41.7 V each at max power)
+  pv_voc_v: 400                # open-circuit voltage of the string (panels in sun, nothing drawn)
+  grid_v: 230
+  ac_v: 230
+  labels:
+    pv: 8 x 550 W panels
+    pv_breaker: DC isolator
+    controller: MPPT
+    charger: Grid charger
+    inverter: Inverter 230 V
+    transfer: Transfer switch
+    box: Hybrid inverter 5 kVA
+    battery: LiFePO4 51.2 V 10 kWh
+    battery_breaker: Battery breaker + BMS
+    grid: Government grid 230 V
+    meter: kWh meter
+    grid_breaker: Grid breaker
+    main_breaker: Main breaker
+    controller_board: Tawfeer ESP32
+  sensors:                     # what the ESP32 reads in the full-size home (the real product reads most of
+    pv: PV current + voltage   # these from the inverter's RS485 port instead)
+    battery: Battery shunt
+    grid: Grid CT clamp + voltage sensor
+    load: Load CT clamp
+    light: BH1750 light sensor
+    temp: DS18B20 on the battery
+
 important_devices:             # must stay on whenever needed
   - name: inverter_self_use    # GUESS: a 5 kVA inverter uses ~30-50 W even with no load
     power_w: 40
@@ -97,8 +130,8 @@ flexible_devices:              # can be moved in time
 tariff:                        # Official household price levels since 1 Nov 2025 (Ministry of Energy decision,
                                # 30 Oct 2025; SANA, 15 Aug 2026: 6 and 14 new SYP). Written here in OLD pounds
                                # (100 old = 1 new since 1 Jan 2026), like the owner's bill figures.
-                               # Still to confirm from a real bill: only the kWh above 300 cost 1,400 (as
-                               # modelled), or the whole bill. Homes without a meter are billed 400 kWh.
+                               # Confirmed by the team (Dec 2026): the first 300 kWh of a cycle cost 600 each,
+                               # and only the kWh above 300 cost 1,400. Homes without a meter are billed 400 kWh.
   placeholder: false
   currency: old SYP
   cycle_days: 60

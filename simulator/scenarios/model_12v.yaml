@@ -48,6 +48,38 @@ grid:
     skip_probability: 0.10
   log: null
 
+circuit:                       # for the dashboard's circuit view and the simulated sensors only
+  kind: dc_12v                 # everything is 12 V DC: no inverter
+  battery_chemistry: lead_acid
+  battery_nominal_v: 12
+  battery_resistance_ohm: 0.05 # GUESS: 7 Ah SLA + wires and fuse
+  pv_vmp_v: 17.5               # 20 W panel at max power; with PWM it is pulled down to the battery voltage
+  pv_voc_v: 21.5
+  grid_v: 19                   # the laptop adapter stands in for the grid
+  ac_v: null
+  labels:
+    pv: 20 W panel
+    pv_breaker: Fuse 2 A
+    controller: PWM controller
+    charger: XL4015 buck 0.5 A
+    inverter: 12 V DC bus
+    transfer: Relay ch2 (+ side)
+    box: 12 V board
+    battery: SLA 12 V 7 Ah
+    battery_breaker: Fuse 3 A
+    grid: Laptop adapter 19 V
+    meter: INA219 (19 V side)
+    grid_breaker: Fuse 1 A
+    main_breaker: Load fuse
+    controller_board: ESP32 DevKit
+  sensors:
+    pv: INA219 (panel)
+    battery: INA219 (battery)
+    grid: INA219 (19 V side)
+    load: INA219 (loads)
+    light: BH1750 (MTreg 31, diffuser)
+    temp: DS18B20 on the battery
+
 important_devices:
   - name: esp32_board          # the controller itself uses power all the time
     power_w: 0.7

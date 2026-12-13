@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +65,7 @@ class Scenario:
     grid_max_w: float | None = None  # most power the grid can give in total (home + charging); None = no limit
     grid_charger_efficiency: float = 1.0  # share of the metered grid energy that reaches the battery
     grid_loads_via_charger: bool = False  # True = devices get grid power only through the charger (12V model)
+    circuit: dict = field(default_factory=dict, compare=False)  # circuit picture + sensor model (not the energy model)
 
     @property
     def step_hours(self) -> float:
@@ -130,6 +131,7 @@ def scenario_from_dict(data: dict[str, Any], **overrides: Any) -> Scenario:
         grid_max_w=float(grid["max_w"]) if grid.get("max_w") is not None else None,
         grid_charger_efficiency=float(grid.get("charger_efficiency", 1.0)),
         grid_loads_via_charger=bool(grid.get("loads_via_charger", False)),
+        circuit=dict(data.get("circuit") or {}),
     )
     clean = {k: v for k, v in overrides.items() if v is not None}
     if "start" in clean:
@@ -139,6 +141,39 @@ def scenario_from_dict(data: dict[str, Any], **overrides: Any) -> Scenario:
     return scenario
 
 
-def load_scenario(path: str | Path, **overrides: Any) -> Scenario:
+# Settings the dashboard may change before a run (name -> where it lives in the YAML, and a scale).
+SETTINGS = {
+    "battery_start_pct": (("battery", "initial_soc"), 0.01),
+    "battery_min_pct": (("battery", "min_soc"), 0.01),
+    "battery_wh": (("battery", "capacity_wh"), 1.0),
+    "pv_w": (("solar_panels", "rated_w"), 1.0),
+    "charger_w": (("grid", "charger_max_w"), 1.0),
+    "grid_on_hours": (("grid", "pattern", "on_hours"), 1.0),
+    "grid_off_hours": (("grid", "pattern", "off_hours"), 1.0),
+    "grid_skip_pct": (("grid", "pattern", "skip_probability"), 0.01),
+}
+
+
+def apply_settings(data: dict[str, Any], settings: dict[str, Any] | None) -> dict[str, Any]:
+    """A copy of the YAML content with the dashboard's start settings put in (see SETTINGS)."""
+    import copy
+
+    out = copy.deepcopy(data)
+    for name, value in (settings or {}).items():
+        if value is None:
+            continue
+        if name not in SETTINGS:
+            raise ValueError(f"Unknown setting '{name}'. Known: {', '.join(SETTINGS)}")
+        path, scale = SETTINGS[name]
+        if path[:2] == ("grid", "pattern") and not out["grid"].get("pattern"):
+            raise ValueError("This home uses a real grid log, so its grid hours cannot be changed.")
+        node = out
+        for key in path[:-1]:
+            node = node.setdefault(key, {})
+        node[path[-1]] = float(value) * scale
+    return out
+
+
+def load_scenario(path: str | Path, settings: dict[str, Any] | None = None, **overrides: Any) -> Scenario:
     with open(path, encoding="utf-8") as f:
-        return scenario_from_dict(yaml.safe_load(f), **overrides)
+        return scenario_from_dict(apply_settings(yaml.safe_load(f), settings), **overrides)
