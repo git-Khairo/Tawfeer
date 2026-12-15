@@ -18,3 +18,6 @@
 - **2026-12-13** Live run shown. Then: full control (device switches, breakers, what-if, battery level, brain
   overrides, one-step), circuit view with components and sensors, simulated sensors, start settings, step details,
   one README per AI model in `ai/`, these notes. Tariff confirmed (300 kWh at 600, above at 1,400).
+  Commit `c89ed75` (pushed 14 Dec).
+- **15 Dec 2026**: Form 2 filled from Form 1 (names, title) and the project files; team roles recorded in 01-project.md.
+- **15 Dec 2026**: Form 2 changed on request: page 1 only points to the attachments for users, requirements and tools; new users attachment; the Gantt chart now runs 1 Dec 2026 – 31 May 2027 (checkpoints 31 Jan, 31 Mar, 30 Apr).

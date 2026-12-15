@@ -41,13 +41,17 @@ flexible devices + a questionnaire, 1–2 weeks watch-only mode, then control. C
 inverters. Grow through solar installers as partners. Nothing changes in the graduation project: the 12V model
 stays the demo; an inverter adapter is one more version of the device interface.
 
-## Team (plan section 9)
+## Team (Form 1, 12 Nov 2026; roles set by the owner 15 Dec 2026)
+Official title (Form 1): **منظومة تحسين استهلاك الطاقة الكهربائية باستخدام الذكاء الاصطناعي** /
+"AI-driven electrical energy optimization system". Year 5, AI specialisation, academic year 2026–2027.
+Supervisor: الأستاذ الدكتور عمار لامع جوخدار.
+
 | Person | Work |
 |---|---|
-| Owner (Mhd Khair): hardware + website lead | ESP32, sensors, wiring, backend, database, dashboard; grid log, real data |
-| AI person 1 | Model 1 (sun), Model 2 (consumption); weather data |
-| AI person 2 | Model 3 (battery safety), Model 5 (grid times); battery calibration |
-| AI person 3 | Planner (PuLP), Model 4 (decision engine); simulator, experiments, business numbers |
+| Yara Hasan (يارا حسان درويش) | Model 1 (solar forecast) |
+| Yara Ali (يارا خضر علي) | Model 2 (consumption) and Model 5 (grid times) |
+| Natalie (نتالي غيث حسين) | Model 3 (battery state) and the frontend (dashboard) |
+| Mohammad Khair (محمد خير ماهر خليفة), owner | Backend, database, planner (PuLP); also hardware (ESP32) and Model 4 (confirmed 15 Dec 2026) |
 
 Nobody on the team is strong in hardware; the owner does it. Small changes need no approval; big changes need
 the supervisor's approval. Parts are easy to buy in the owner's city (Damascus).
